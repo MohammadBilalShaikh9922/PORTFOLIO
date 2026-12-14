@@ -1,5 +1,8 @@
 
-/* Print styles for the automatically generated portfolio PDF */
+/* =========================================================
+   PORTFOLIO PDF PRINT STYLES
+   A4 layout | Featured Projects compatible
+   ========================================================= */
 
 @page {
   size: A4;
@@ -7,6 +10,11 @@
 }
 
 @media print {
+
+  /* =====================================================
+     1. GLOBAL PRINT SETTINGS
+  ===================================================== */
+
   html {
     scroll-behavior: auto !important;
   }
@@ -18,16 +26,40 @@
     print-color-adjust: exact;
   }
 
-  /* Remove interactive website controls from the PDF */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+
+  /* =====================================================
+     2. HIDE WEBSITE-ONLY CONTROLS
+  ===================================================== */
+
   .site-header,
   .menu-toggle,
   .back-top,
   .hero-actions,
-  .page-glow {
+  .page-glow,
+  .project-filters,
+  .project-filter,
+  .project-selector-grid,
+  .project-selector,
+  .certificate-controls,
+  .certificate-navigation,
+  .certificate-progress {
     display: none !important;
   }
 
-  /* Show content normally hidden until it scrolls into view */
+
+  /* =====================================================
+     3. SHOW REVEAL ELEMENTS
+  ===================================================== */
+
   .reveal {
     opacity: 1 !important;
     visibility: visible !important;
@@ -36,27 +68,112 @@
     transition: none !important;
   }
 
-  /* Prevent cards and individual entries splitting unnecessarily */
+
+  /* =====================================================
+     4. PREVENT CONTENT SPLITTING
+  ===================================================== */
+
   .timeline-item,
   .timeline-content,
-  .project-card,
+  .project-showcase,
+  .project-showcase-visual,
+  .project-showcase-details,
+  .project-preview,
   .skill-card,
   .education-card,
   .contact-card,
-  .language-card {
+  .language-card,
+  .certificate-card {
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  /* Keep headings attached to the content that follows */
+
+  /* =====================================================
+     5. PROJECT SHOWCASE PDF LAYOUT
+  ===================================================== */
+
+  .projects-section {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  #project-showcase {
+    display: block !important;
+    width: 100% !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .project-showcase-visual,
+  .project-showcase-details {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin-bottom: 12px !important;
+  }
+
+  .project-preview {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .project-preview-screen {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  #project-feature-list,
+  #project-detail-tags {
+    overflow: visible !important;
+  }
+
+  .project-tech-tag {
+    display: inline-block !important;
+    break-inside: avoid;
+  }
+
+  #project-primary-link {
+    display: none !important;
+  }
+
+  #project-note {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .projects-footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+
+  /* =====================================================
+     6. HEADINGS
+  ===================================================== */
+
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  /* Avoid clipping long text or cards */
+
+  /* =====================================================
+     7. PREVENT CONTENT CLIPPING
+  ===================================================== */
+
   main,
   section,
   .section,
@@ -64,24 +181,61 @@
   .split,
   .timeline,
   .education-list,
-  .contact-section {
+  .contact-section,
+  .projects-section,
+  #project-showcase {
     overflow: visible !important;
     height: auto !important;
     max-height: none !important;
   }
 
+  p,
+  li,
   a {
     overflow-wrap: anywhere;
   }
 
   img {
-    max-width: 100%;
+    max-width: 100% !important;
+    height: auto;
     break-inside: avoid;
+    page-break-inside: avoid;
   }
 
-  /* Keep the footer in the exported document */
+
+  /* =====================================================
+     8. CERTIFICATE GALLERY
+  ===================================================== */
+
+  #certificate-viewport {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  #certificate-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+
+  .certificate-card {
+    width: auto !important;
+    max-width: 100% !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+
+  /* =====================================================
+     9. FOOTER
+  ===================================================== */
+
   footer {
     position: static !important;
     break-inside: avoid;
+    page-break-inside: avoid;
   }
+
 }
