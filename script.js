@@ -932,3 +932,92 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+/* =========================================================
+   PREMIUM COMBINED CURSOR SYSTEM
+   Aura + Ring + Particle Trail + Click Ripple
+   ========================================================= */
+
+(() => {
+  if (
+    !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  if (document.querySelector(".custom-cursor-ring")) return;
+
+  const aura = document.createElement("div");
+  const ring = document.createElement("div");
+
+  aura.className = "custom-cursor-aura";
+  ring.className = "custom-cursor-ring";
+
+  document.body.append(aura, ring);
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+  let ringX = mouseX;
+  let ringY = mouseY;
+  let lastParticle = 0;
+
+  document.addEventListener("mousemove", (event) => {
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+
+    aura.style.left = `${mouseX}px`;
+    aura.style.top = `${mouseY}px`;
+
+    const now = performance.now();
+
+    if (now - lastParticle > 35) {
+      lastParticle = now;
+
+      const particle = document.createElement("span");
+      particle.className = "custom-cursor-particle";
+      particle.style.left = `${mouseX}px`;
+      particle.style.top = `${mouseY}px`;
+
+      document.body.appendChild(particle);
+
+      particle.addEventListener("animationend", () => {
+        particle.remove();
+      }, { once: true });
+    }
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.18;
+    ringY += (mouseY - ringY) * 0.18;
+
+    ring.style.left = `${ringX}px`;
+    ring.style.top = `${ringY}px`;
+
+    requestAnimationFrame(animateRing);
+  }
+
+  animateRing();
+
+  document.addEventListener("mouseover", (event) => {
+    if (event.target.closest("a, button, .project-selector, input, textarea")) {
+      ring.classList.add("is-hovering");
+    } else {
+      ring.classList.remove("is-hovering");
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    const ripple = document.createElement("span");
+
+    ripple.className = "custom-cursor-ripple";
+    ripple.style.left = `${event.clientX}px`;
+    ripple.style.top = `${event.clientY}px`;
+
+    document.body.appendChild(ripple);
+
+    ripple.addEventListener("animationend", () => {
+      ripple.remove();
+    }, { once: true });
+  });
+})();
+
