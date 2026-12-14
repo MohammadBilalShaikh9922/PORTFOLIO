@@ -74,7 +74,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Ensure the first skill category is active on page load.
   const initiallyActiveTab =
     document.querySelector(".skill-tab.active") || skillTabs[0];
 
@@ -84,7 +83,274 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     3. CERTIFICATE DATA AND GALLERY
+     3. PROJECT SHOWCASE
+     Category filters, project selection and live details
+  ===================================================== */
+
+  const projectSection = document.getElementById("projects");
+  const projectFilters = document.querySelectorAll(".project-filter");
+  const projectSelectors = Array.from(
+    document.querySelectorAll(".project-selector")
+  );
+
+  const projectFeatureList =
+    document.getElementById("project-feature-list");
+
+  const projectTechTags =
+    document.getElementById("project-detail-tags");
+
+  const projectPrimaryLink =
+    document.getElementById("project-primary-link");
+
+  const projectStatus =
+    document.getElementById("project-status");
+
+  const projectNote =
+    document.getElementById("project-note");
+
+  const projectFields = {
+    category: document.getElementById("project-detail-category"),
+    number: document.getElementById("project-detail-number"),
+    title: document.getElementById("project-detail-title"),
+    description: document.getElementById("project-detail-description")
+  };
+
+  const previewStatus =
+    document.getElementById("project-preview-status");
+
+  const previewTitle =
+    document.getElementById("project-preview-title");
+
+  const previewSubtitle =
+    document.getElementById("project-preview-subtitle");
+
+  let activeProjectFilter = "all";
+  let activeProject = null;
+
+  const projectCategoryNames = {
+    ai: "AI & Machine Learning",
+    web: "Web Applications",
+    emergency: "Emergency Response & IoT"
+  };
+
+  function splitProjectValues(value) {
+    return String(value || "")
+      .split("|")
+      .map(item => item.trim())
+      .filter(Boolean);
+  }
+
+  function setText(element, value) {
+    if (!element) return;
+
+    element.textContent = value || "";
+  }
+
+  function setProjectLink(element, url, label) {
+    if (!element) return;
+
+    const safeUrl = String(url || "").trim();
+
+    if (!safeUrl || !/^https?:\/\//i.test(safeUrl)) {
+      element.hidden = true;
+      element.removeAttribute("href");
+      return;
+    }
+
+    element.hidden = false;
+    element.href = safeUrl;
+    element.target = "_blank";
+    element.rel = "noopener noreferrer";
+    element.textContent = label || "View Project";
+
+    element.setAttribute(
+      "aria-label",
+      `${label || "View project"} in a new tab`
+    );
+  }
+
+  function renderProjectList(container, values, className) {
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    values.forEach(value => {
+      const item = document.createElement("li");
+      item.textContent = value;
+
+      if (className) {
+        item.className = className;
+      }
+
+      container.appendChild(item);
+    });
+  }
+
+  function renderProjectTags(container, values) {
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    values.forEach(value => {
+      const tag = document.createElement("span");
+      tag.className = "project-tech-tag";
+      tag.textContent = value;
+      container.appendChild(tag);
+    });
+  }
+
+  function updateProjectPreview(project) {
+    const previewData = project.dataset;
+
+    /*
+      Supports data-preview-* attributes in the project selector.
+      Each preview field updates the matching project-preview-* ID.
+    */
+
+    Object.entries(previewData).forEach(([key, value]) => {
+      if (!key.startsWith("preview") || !value) return;
+
+      const fieldName = key
+        .replace(/^preview/, "")
+        .replace(/([A-Z])/g, "-$1")
+        .toLowerCase()
+        .replace(/^-/, "");
+
+      const target = document.getElementById(
+        `project-preview-${fieldName}`
+      );
+
+      if (target) {
+        target.textContent = value;
+      }
+    });
+
+    // Keep the main preview title and subtitle populated.
+    setText(
+      previewTitle,
+      previewData.previewTitle || project.dataset.title
+    );
+
+    setText(
+      previewSubtitle,
+      previewData.previewSubtitle || project.dataset.description
+    );
+
+    setText(
+      previewStatus,
+      previewData.previewStatus || project.dataset.status
+    );
+  }
+
+  function selectProject(project) {
+    if (!project) return;
+
+    activeProject = project;
+
+    const data = project.dataset;
+
+    const category =
+      projectCategoryNames[data.category] || "Featured Project";
+
+    const features = splitProjectValues(data.features);
+    const technologies = splitProjectValues(data.tech);
+
+    projectSelectors.forEach(selector => {
+      const isActive = selector === project;
+
+      selector.classList.toggle("active", isActive);
+      selector.setAttribute("aria-pressed", String(isActive));
+    });
+
+    setText(projectFields.category, category);
+
+    const projectIndex = projectSelectors.indexOf(project) + 1;
+
+    setText(
+      projectFields.number,
+      String(projectIndex).padStart(2, "0")
+    );
+
+    setText(projectFields.title, data.title);
+    setText(projectFields.description, data.description);
+
+    renderProjectList(projectFeatureList, features);
+    renderProjectTags(projectTechTags, technologies);
+
+    setProjectLink(
+      projectPrimaryLink,
+      data.link,
+      data.linkLabel
+    );
+
+    setText(projectStatus, data.status);
+    setText(projectNote, data.note);
+
+    if (projectStatus) {
+      projectStatus.hidden = !data.status;
+    }
+
+    if (projectNote) {
+      projectNote.hidden = !data.note;
+    }
+
+    updateProjectPreview(project);
+  }
+
+  function applyProjectFilter(filter) {
+    activeProjectFilter = filter;
+
+    projectFilters.forEach(button => {
+      const isActive = button.dataset.filter === filter;
+
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+
+    const visibleProjects = [];
+
+    projectSelectors.forEach(project => {
+      const matches =
+        filter === "all" ||
+        project.dataset.category === filter;
+
+      project.hidden = !matches;
+      project.classList.toggle("is-filtered-out", !matches);
+
+      if (matches) {
+        visibleProjects.push(project);
+      }
+    });
+
+    // Keep a valid project selected after changing categories.
+    if (
+      !activeProject ||
+      !visibleProjects.includes(activeProject)
+    ) {
+      selectProject(visibleProjects[0]);
+    }
+  }
+
+  projectFilters.forEach(button => {
+    button.addEventListener("click", () => {
+      applyProjectFilter(button.dataset.filter || "all");
+    });
+  });
+
+  projectSelectors.forEach(project => {
+    project.addEventListener("click", () => {
+      selectProject(project);
+    });
+  });
+
+  // Initialize the showcase with the first available project.
+  if (projectSection && projectSelectors.length) {
+    applyProjectFilter("all");
+  }
+
+
+  /* =====================================================
+     4. CERTIFICATE DATA AND GALLERY
   ===================================================== */
 
   const certificateGrid =
@@ -277,7 +543,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     4. CERTIFICATE CAROUSEL
+     5. CERTIFICATE CAROUSEL
   ===================================================== */
 
   function initializeCertificateCarousel() {
@@ -302,7 +568,6 @@ document.addEventListener("DOMContentLoaded", () => {
       showCertificate(currentCertificate + 1);
     });
 
-    // Keyboard navigation.
     certificateViewport.addEventListener("keydown", event => {
       if (event.key === "ArrowRight") {
         event.preventDefault();
@@ -315,7 +580,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Update active certificate when the user scrolls or swipes.
     certificateViewport.addEventListener(
       "scroll",
       () => {
@@ -328,7 +592,6 @@ document.addEventListener("DOMContentLoaded", () => {
       { passive: true }
     );
 
-    // Desktop mouse dragging.
     certificateViewport.addEventListener("pointerdown", event => {
       if (event.pointerType !== "mouse" || event.button !== 0) {
         return;
@@ -372,7 +635,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("pointerup", stopDragging);
     window.addEventListener("pointercancel", stopDragging);
 
-    // Prevent accidental opening of a certificate after dragging.
     certificateViewport.addEventListener(
       "click",
       event => {
@@ -385,7 +647,6 @@ document.addEventListener("DOMContentLoaded", () => {
       true
     );
 
-    // Keep the active certificate correctly positioned after resizing.
     window.addEventListener("resize", () => {
       showCertificate(currentCertificate, "auto");
     });
@@ -508,7 +769,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     5. SCROLL REVEAL ANIMATIONS
+     6. SCROLL REVEAL ANIMATIONS
   ===================================================== */
 
   const revealElements =
@@ -539,7 +800,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     6. BACK TO TOP
+     7. BACK TO TOP
   ===================================================== */
 
   const backTop = document.querySelector(".back-top");
@@ -576,7 +837,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     7. AUTOMATIC FOOTER YEAR
+     8. AUTOMATIC FOOTER YEAR
   ===================================================== */
 
   document.querySelectorAll("#year").forEach(element => {
@@ -585,7 +846,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     8. INFINITE MARQUEE
+     9. INFINITE MARQUEE
   ===================================================== */
 
   document.querySelectorAll(".marquee-track").forEach(track => {
@@ -597,7 +858,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     9. SMOOTH INTERNAL NAVIGATION
+     10. SMOOTH INTERNAL NAVIGATION
   ===================================================== */
 
   document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -625,7 +886,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     10. REDUCED MOTION SUPPORT
+     11. REDUCED MOTION SUPPORT
   ===================================================== */
 
   if (
