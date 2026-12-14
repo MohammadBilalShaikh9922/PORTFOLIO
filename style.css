@@ -1,95 +1,191 @@
+.cert-list {
+    grid-template-columns: 1fr;
+  }
+
+  .sgpa-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .language-card {
+    padding: 27px 22px;
+  }
+
+  .language-card h2 {
+    font-size: 20px;
+  }
+
+  .big-arrow {
+    font-size: 32px;
+  }
+
+  .contact-card {
+    padding: 30px 22px;
+  }
+
+  .contact-copy h2 {
+    font-size: 39px;
+  }
+
+  .projects-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .back-top {
+    right: 18px;
+    bottom: 18px;
+  }
+
+}
+
 
 /* =========================================================
-   MOHAMMAD BILAL SHAIKH
-   PREMIUM PERSONAL PORTFOLIO
-   Theme: Midnight Black + Emerald Green
+   21. ACCESSIBILITY
    ========================================================= */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+}
+
 
 /* =========================================================
-   01. ROOT & RESET
+   SKILLS EXPLORER — REFERENCE-INSPIRED DESIGN
    ========================================================= */
 
-:root {
-  --bg: #080b09;
-  --bg-secondary: #0d120f;
-  --bg-card: #111914;
-  --bg-card-hover: #16221a;
-
-  --green: #8ee6a5;
-  --green-bright: #a7f3b8;
-  --green-dark: #347c49;
-
-  --text: #f2f5f2;
-  --text-secondary: #b1bdb4;
-  --muted: #77847a;
-
-  --border: rgba(142, 230, 165, 0.13);
-  --border-hover: rgba(142, 230, 165, 0.42);
-
-  --font-main: "DM Sans", sans-serif;
-  --font-heading: "Space Grotesk", sans-serif;
-
-  --container: 1180px;
-  --radius: 20px;
-
-  --transition: 0.3s ease;
+.skills-section {
+  position: relative;
+  overflow: hidden;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.skills-section .section-heading {
+  max-width: 760px;
+  margin-bottom: 48px;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 100px;
+.skills-section .section-description {
+  max-width: 600px;
+  margin-top: 18px;
+  color: var(--muted);
+  line-height: 1.8;
 }
 
-body {
-  background: var(--bg);
+/* Statistics */
+
+.skills-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  margin-bottom: 28px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.skills-stat {
+  padding: 25px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-right: 1px solid var(--border);
+}
+
+.skills-stat:last-child {
+  border-right: 0;
+}
+
+.skills-stat strong {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: var(--accent);
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.skills-stat span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* Main Explorer */
+
+.skills-explorer {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--surface);
+  min-height: 530px;
+}
+
+/* Sidebar */
+
+.skills-sidebar {
+  padding: 28px 18px;
+  background: rgba(255, 255, 255, 0.025);
+  border-right: 1px solid var(--border);
+}
+
+.skills-sidebar-label,
+.skill-panel-label,
+.skill-tools-label,
+.skill-projects > span {
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.skills-sidebar-label {
+  margin: 0 10px 23px;
+}
+
+.skill-tab {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 12px;
+  margin-bottom: 7px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.skill-tab:hover {
   color: var(--text);
-  font-family: var(--font-main);
-  font-size: 15px;
-  line-height: 1.7;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+  background: rgba(255, 255, 255, 0.045);
 }
 
-body,
-button,
-a {
-  font-family: var(--font-main);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  color: inherit;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-::selection {
-  background: var(--green);
-  color: #071009;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #355d40;
-  border-radius: 20px;
+.skill-tab.active {
+  color: var(--accent);
+  background: rgba(110, 231, 183, 0.09);
+  border-color: rgba(110, 231, 183, 0.2);
 }
