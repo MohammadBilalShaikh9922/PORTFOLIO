@@ -930,3 +930,25 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 });
+
+
+/* =========================================================
+   GLOBAL CURSOR SPOTLIGHT — MOUSE TRACKING
+   ========================================================= */
+
+(() => {
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    document.addEventListener("mousemove", (event) => {
+      document.documentElement.style.setProperty(
+        "--cursor-x",
+        `${event.clientX}px`
+      );
+
+      document.documentElement.style.setProperty(
+        "--cursor-y",
+        `${event.clientY}px`
+      );
+    });
+  }
+})();
+
