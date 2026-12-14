@@ -4388,3 +4388,85 @@ button:focus-visible {
   max-width: 900px;
   margin: 20px auto;
 }
+
+/* Visible project details beneath the 3D card deck */
+.project-deck-details {
+  display: block !important;
+  width: min(900px, 92%);
+  margin: 40px auto;
+  padding: 32px;
+  color: #edf4ef;
+  background: #0b130e;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 18px;
+}
+
+.project-details-category {
+  color: #10b981;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.project-details-title {
+  margin: 12px 0;
+  color: #10b981;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+}
+
+.project-details-description {
+  line-height: 1.8;
+  color: #c5d2c9;
+}
+
+.project-details-features {
+  padding-left: 22px;
+  line-height: 1.9;
+}
+
+.project-details-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.project-tech-tag {
+  display: inline-block;
+  padding: 7px 12px;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.project-details-status,
+.project-details-note {
+  margin-top: 15px;
+  color: #b8c8bd;
+  line-height: 1.7;
+}
+
+.project-details-demo {
+  display: inline-flex;
+  margin-top: 22px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: #10b981;
+  color: #04110b !important;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.project-details-demo:hover {
+  background: #34d399;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .project-deck-details {
+    padding: 22px;
+  }
+}
