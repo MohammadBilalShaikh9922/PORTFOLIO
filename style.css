@@ -5284,3 +5284,45 @@ button:focus-visible {
   color: #c0d0c5;
 }
 
+
+/* PROJECT CARDS — SOFTER TEXT AND NUMBER COLORS */
+
+.project-selector .selector-number {
+  color: #0fa968;
+}
+
+.project-selector .selector-category {
+  color: #91a99a;
+}
+
+.project-selector .selector-info strong {
+  color: #dce9df;
+}
+
+.project-selector .selector-info small {
+  color: #a8b9ad;
+}
+
+.project-selector .selector-tech {
+  color: #39b878;
+}
+
+.project-selector .selector-arrow {
+  color: #39b878;
+}
+
+/* Side cards */
+.project-selector.is-prev .selector-number,
+.project-selector.is-next .selector-number {
+  color: #0c925a;
+}
+
+.project-selector.is-prev .selector-info strong,
+.project-selector.is-next .selector-info strong {
+  color: #c4d2c8;
+}
+
+.project-selector.is-prev .selector-info small,
+.project-selector.is-next .selector-info small {
+  color: #98aa9e;
+}
