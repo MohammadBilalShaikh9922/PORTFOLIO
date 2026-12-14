@@ -85,7 +85,7 @@ def extract_portfolio():
     if not name:
         raise ValueError("Could not extract your name from index.html.")
 
-    # CONTACT DETAILS
+    # CONTACT
     contact = soup.select_one(".contact-links")
 
     email = soup.select_one('a[href^="mailto:"]')
@@ -170,8 +170,6 @@ def extract_portfolio():
         })
 
     # CERTIFICATIONS
-    # These are loaded directly from the JSON file because JavaScript
-    # dynamically renders them and BeautifulSoup cannot see that content.
     certifications = extract_certifications()
 
     # TECHNICAL SKILLS
@@ -204,8 +202,6 @@ def extract_portfolio():
 
 
 def paragraph_text(paragraph, value):
-    """Replace paragraph text while retaining its original formatting."""
-
     first_run = paragraph.runs[0] if paragraph.runs else None
 
     run_properties = (
@@ -222,8 +218,6 @@ def paragraph_text(paragraph, value):
 
 
 def make_paragraph(document, prototype, value):
-    """Insert a formatted paragraph before the document section properties."""
-
     element = deepcopy(prototype._p)
 
     body = document._body._body
@@ -241,8 +235,6 @@ def make_paragraph(document, prototype, value):
 
 
 def apply_document_font(document):
-    """Apply Times New Roman consistently throughout the document."""
-
     from docx.oxml import OxmlElement
 
     def apply_to_paragraph(paragraph):
@@ -293,7 +285,7 @@ def generate():
             f"Template paragraph not found: {text}"
         )
 
-    # FORMATTING PROTOTYPES FROM THE ORIGINAL WORD TEMPLATE
+    # ORIGINAL TEMPLATE FORMATTING
     heading = find("EDUCATION")
 
     education_title = find(
@@ -310,9 +302,7 @@ def generate():
         "Artificial Intelligence InternFeb. 2026 – Mar. 2026"
     )
 
-    experience_company = find(
-        "Codec Technologies IndiaRemote"
-    )
+    experience_company = find("Codec Technologies IndiaRemote")
 
     bullet = find(
         "Worked on Natural Language Processing (NLP) tasks as part of the internship project"
@@ -335,14 +325,14 @@ def generate():
         "Languages: Python, C++, SQL, HTML & CSS"
     )
 
-    # PRESERVE THE ORIGINAL NAME AND CONTACT PARAGRAPHS
+    # HEADER
     name_paragraph = original[0]
     contact_paragraph = original[1]
 
     paragraph_text(name_paragraph, data["name"])
     paragraph_text(contact_paragraph, data["contact"])
 
-    # REMOVE OLD CONTENT WHILE KEEPING THE HEADER AND SECTION PROPERTIES
+    # REMOVE OLD CONTENT
     body = document._body._body
 
     for child in list(body):
@@ -378,11 +368,7 @@ def generate():
         )
 
     # EXPERIENCE
-    make_paragraph(
-        document,
-        experience_heading,
-        "EXPERIENCE"
-    )
+    make_paragraph(document, experience_heading, "EXPERIENCE")
 
     for item in data["experience"]:
         make_paragraph(
@@ -415,40 +401,47 @@ def generate():
         )
 
     # PROJECTS
-    make_paragraph(
-        document,
-        projects_heading,
-        "PROJECTS"
-    )
+    make_paragraph(document, projects_heading, "PROJECTS")
 
     for item in data["projects"]:
         if item["name"]:
-            make_paragraph(
+            title_paragraph = make_paragraph(
                 document,
                 project_title,
                 item["name"]
             )
 
+            # Keep project title with its category.
+            title_paragraph.paragraph_format.keep_with_next = True
+
         if item["type"]:
-            make_paragraph(
+            type_paragraph = make_paragraph(
                 document,
                 project_type,
                 item["type"]
             )
 
+            # Keep category with its description.
+            type_paragraph.paragraph_format.keep_with_next = True
+
         if item["description"]:
-            make_paragraph(
+            description_paragraph = make_paragraph(
                 document,
                 project_bullet,
                 item["description"]
             )
 
+            # Do not split a project description across pages.
+            description_paragraph.paragraph_format.keep_together = True
+
         if item["tags"]:
-            make_paragraph(
+            tags_paragraph = make_paragraph(
                 document,
                 project_type,
                 "Technologies: " + ", ".join(item["tags"])
             )
+
+            tags_paragraph.paragraph_format.keep_together = True
 
     # TECHNICAL SKILLS
     make_paragraph(
@@ -464,7 +457,7 @@ def generate():
             f'{label}: {", ".join(values)}'
         )
 
-    # SPOKEN LANGUAGES
+    # LANGUAGES
     if data["languages"]:
         make_paragraph(
             document,
@@ -472,19 +465,17 @@ def generate():
             f'Spoken Languages: {data["languages"]}'
         )
 
-    # CONSISTENT FONT
+    # FONT
     apply_document_font(document)
 
-    # SAVE GENERATED WORD DOCUMENT
     document.save(OUTPUT_DOCX)
 
-    # REMOVE AN OLD INTERMEDIATE PDF IF ONE EXISTS
+    # PDF CONVERSION
     converted = ROOT / f"{OUTPUT_DOCX.stem}.pdf"
 
     if converted.exists():
         converted.unlink()
 
-    # CONVERT WORD DOCUMENT TO PDF
     subprocess.run([
         "libreoffice",
         "--headless",
@@ -502,18 +493,13 @@ def generate():
 
     converted.replace(OUTPUT_PDF)
 
-    # GENERATION SUMMARY
     print("CV GENERATED SUCCESSFULLY")
     print(f"Name: {data['name']}")
     print(f"Education records: {len(data['education'])}")
     print(f"Experience records: {len(data['experience'])}")
     print(f"Projects: {len(data['projects'])}")
-    print(f"Technical skill categories: {len(data['skills'])}")
-    print(
-        "Technical skills: "
-        + str(sum(len(items) for items in data["skills"].values()))
-    )
     print(f"Certifications: {len(data['certifications'])}")
+    print(f"Technical skill categories: {len(data['skills'])}")
     print(f"Languages: {data['languages']}")
     print(f"PDF: {OUTPUT_PDF}")
 
