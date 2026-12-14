@@ -952,3 +952,37 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 })();
 
+
+/* =========================================================
+   GLOBAL CURSOR — PARTICLE TRAIL GENERATOR
+   ========================================================= */
+
+(() => {
+  if (
+    !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
+
+  let lastParticleTime = 0;
+
+  document.addEventListener("mousemove", (event) => {
+    const now = performance.now();
+
+    if (now - lastParticleTime < 35) return;
+    lastParticleTime = now;
+
+    const particle = document.createElement("span");
+    particle.className = "cursor-particle";
+
+    particle.style.left = `${event.clientX}px`;
+    particle.style.top = `${event.clientY}px`;
+
+    document.body.appendChild(particle);
+
+    particle.addEventListener("animationend", () => {
+      particle.remove();
+    }, { once: true });
+  });
+})();
