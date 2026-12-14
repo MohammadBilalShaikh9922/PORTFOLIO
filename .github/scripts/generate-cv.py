@@ -12,7 +12,7 @@ from docx.text.paragraph import Paragraph
 from docx.shared import Pt
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[2]
 
 TEMPLATE = ROOT / "Mohammad_Bilal_Shaikh.docx"
 HTML_FILE = ROOT / "index.html"
