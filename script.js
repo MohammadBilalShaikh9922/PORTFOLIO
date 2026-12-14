@@ -932,9 +932,10 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+
 /* =========================================================
-   PREMIUM COMBINED CURSOR SYSTEM
-   Aura + Ring + Particle Trail + Click Ripple
+   FLOWING NEON GREEN MOUSE TRAIL
+   Smooth Canvas-Based Cursor Effect
    ========================================================= */
 
 (() => {
@@ -945,79 +946,118 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  if (document.querySelector(".custom-cursor-ring")) return;
+  if (document.querySelector(".cursor-trail-canvas")) return;
 
-  const aura = document.createElement("div");
-  const ring = document.createElement("div");
+  const canvas = document.createElement("canvas");
+  canvas.className = "cursor-trail-canvas";
+  canvas.setAttribute("aria-hidden", "true");
 
-  aura.className = "custom-cursor-aura";
-  ring.className = "custom-cursor-ring";
+  document.body.appendChild(canvas);
 
-  document.body.append(aura, ring);
+  const ctx = canvas.getContext("2d");
 
-  let mouseX = window.innerWidth / 2;
-  let mouseY = window.innerHeight / 2;
-  let ringX = mouseX;
-  let ringY = mouseY;
-  let lastParticle = 0;
-
-  document.addEventListener("mousemove", (event) => {
-    mouseX = event.clientX;
-    mouseY = event.clientY;
-
-    aura.style.left = `${mouseX}px`;
-    aura.style.top = `${mouseY}px`;
-
-    const now = performance.now();
-
-    if (now - lastParticle > 35) {
-      lastParticle = now;
-
-      const particle = document.createElement("span");
-      particle.className = "custom-cursor-particle";
-      particle.style.left = `${mouseX}px`;
-      particle.style.top = `${mouseY}px`;
-
-      document.body.appendChild(particle);
-
-      particle.addEventListener("animationend", () => {
-        particle.remove();
-      }, { once: true });
-    }
-  });
-
-  function animateRing() {
-    ringX += (mouseX - ringX) * 0.18;
-    ringY += (mouseY - ringY) * 0.18;
-
-    ring.style.left = `${ringX}px`;
-    ring.style.top = `${ringY}px`;
-
-    requestAnimationFrame(animateRing);
+  if (!ctx) {
+    canvas.remove();
+    return;
   }
 
-  animateRing();
+  let width = 0;
+  let height = 0;
+  let animationRunning = false;
 
-  document.addEventListener("mouseover", (event) => {
-    if (event.target.closest("a, button, .project-selector, input, textarea")) {
-      ring.classList.add("is-hovering");
-    } else {
-      ring.classList.remove("is-hovering");
+  const trail = [];
+  const MAX_POINTS = 45;
+  const TRAIL_DURATION = 650;
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  resizeCanvas();
+
+  window.addEventListener("resize", resizeCanvas);
+
+  document.addEventListener("pointermove", event => {
+    if (event.pointerType === "touch") return;
+
+    trail.push({
+      x: event.clientX,
+      y: event.clientY,
+      time: performance.now()
+    });
+
+    if (trail.length > MAX_POINTS) {
+      trail.shift();
     }
-  });
 
-  document.addEventListener("click", (event) => {
-    const ripple = document.createElement("span");
+    if (!animationRunning) {
+      animationRunning = true;
+      requestAnimationFrame(animateTrail);
+    }
+  }, { passive: true });
 
-    ripple.className = "custom-cursor-ripple";
-    ripple.style.left = `${event.clientX}px`;
-    ripple.style.top = `${event.clientY}px`;
+  function animateTrail() {
+    const now = performance.now();
 
-    document.body.appendChild(ripple);
+    ctx.clearRect(0, 0, width, height);
 
-    ripple.addEventListener("animationend", () => {
-      ripple.remove();
-    }, { once: true });
-  });
+    while (
+      trail.length &&
+      now - trail[0].time > TRAIL_DURATION
+    ) {
+      trail.shift();
+    }
+
+    if (trail.length > 1) {
+      for (let i = 1; i < trail.length; i++) {
+        const previous = trail[i - 1];
+        const current = trail[i];
+
+        const age = now - current.time;
+        const opacity = Math.max(
+          0,
+          1 - age / TRAIL_DURATION
+        );
+
+        if (opacity <= 0) continue;
+
+        const progress = i / trail.length;
+
+        ctx.beginPath();
+        ctx.moveTo(previous.x, previous.y);
+        ctx.lineTo(current.x, current.y);
+
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle =
+          `rgba(0, 255, 145, ${opacity * 0.75})`;
+
+        ctx.lineWidth = 2 + progress * 2;
+        ctx.shadowColor = "#00ff91";
+        ctx.shadowBlur = 16 * opacity;
+
+        ctx.stroke();
+      }
+    }
+
+    ctx.shadowBlur = 0;
+
+    if (trail.length > 1) {
+      requestAnimationFrame(animateTrail);
+    } else {
+      ctx.clearRect(0, 0, width, height);
+      animationRunning = false;
+    }
+  }
 })();
-
