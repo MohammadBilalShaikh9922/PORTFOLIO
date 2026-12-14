@@ -4950,3 +4950,296 @@ button:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   FINAL PROJECT DECK FIX
+   Horizontal movement only | Larger cards | No hover shake
+   Midnight Black + Emerald Green
+   ========================================================= */
+
+/* Main deck section */
+.project-deck-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+}
+
+/* Deck heading */
+.project-selector-heading {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Navigation controls */
+.project-deck-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.project-deck-control {
+  transition: background 0.25s ease, border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.project-deck-control:hover:not(:disabled) {
+  transform: none !important;
+  background: #10b981;
+  color: #050806;
+  border-color: #10b981;
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.2);
+}
+
+/* Card stage */
+.project-selector-grid {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 540px;
+  margin: 35px auto 0;
+  display: block;
+  perspective: none !important;
+  transform-style: flat !important;
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* All cards share exactly the same vertical position */
+.project-selector {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(440px, 72vw);
+  min-height: 330px;
+  margin: 0;
+  padding: 30px;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+  backface-visibility: hidden;
+  transition:
+    transform 650ms cubic-bezier(.22, .8, .25, 1),
+    opacity 450ms ease,
+    filter 450ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+  will-change: transform, opacity;
+}
+
+/* Active card — centre */
+.project-selector.is-active {
+  z-index: 5;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  filter: brightness(1.08);
+  transform: translate(-50%, -50%) translateX(0) scale(1.04);
+  border-color: #10b981;
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, 0.5),
+    0 0 35px rgba(16, 185, 129, 0.2),
+    0 30px 70px rgba(0, 0, 0, 0.55);
+}
+
+/* Previous card — left */
+.project-selector.is-prev {
+  z-index: 3;
+  opacity: 0.72;
+  visibility: visible;
+  pointer-events: auto;
+  filter: brightness(0.72);
+  transform: translate(-50%, -50%) translateX(-78%) scale(0.88);
+}
+
+/* Next card — right */
+.project-selector.is-next {
+  z-index: 3;
+  opacity: 0.72;
+  visibility: visible;
+  pointer-events: auto;
+  filter: brightness(0.72);
+  transform: translate(-50%, -50%) translateX(78%) scale(0.88);
+}
+
+/* Remaining cards */
+.project-selector.is-hidden {
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  filter: brightness(0.5);
+  transform: translate(-50%, -50%) translateX(0) scale(0.65);
+}
+
+/* Hover — visual highlight only, absolutely no movement */
+.project-selector:hover {
+  transform: translate(-50%, -50%) translateX(0) scale(1.04) !important;
+  border-color: rgba(16, 185, 129, 0.8);
+}
+
+.project-selector.is-prev:hover {
+  transform: translate(-50%, -50%) translateX(-78%) scale(0.88) !important;
+  opacity: 0.85;
+}
+
+.project-selector.is-next:hover {
+  transform: translate(-50%, -50%) translateX(78%) scale(0.88) !important;
+  opacity: 0.85;
+}
+
+.project-selector.is-hidden:hover {
+  transform: translate(-50%, -50%) scale(0.65) !important;
+}
+
+/* Prevent old active hover animation */
+.project-selector.is-active:hover {
+  transform: translate(-50%, -50%) translateX(0) scale(1.04) !important;
+}
+
+/* Prevent arrow movement */
+.project-selector .selector-arrow,
+.project-selector.is-active .selector-arrow {
+  transform: none !important;
+  transition: color 0.3s ease, background 0.3s ease;
+}
+
+/* Card content */
+.selector-number {
+  font-size: 1.1rem;
+}
+
+.selector-category {
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+}
+
+.selector-info {
+  width: 100%;
+}
+
+.selector-info strong {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+}
+
+.selector-info small {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.selector-tech {
+  font-size: 0.85rem;
+}
+
+/* Details panel */
+.project-deck-details {
+  position: relative;
+  z-index: 10;
+  width: min(900px, 92%);
+  margin: 35px auto 50px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .project-selector-grid {
+    min-height: 490px;
+  }
+
+  .project-selector {
+    width: min(390px, 76vw);
+    min-height: 310px;
+  }
+
+  .project-selector.is-prev {
+    transform: translate(-50%, -50%) translateX(-65%) scale(0.84);
+  }
+
+  .project-selector.is-next {
+    transform: translate(-50%, -50%) translateX(65%) scale(0.84);
+  }
+
+  .project-selector.is-prev:hover {
+    transform: translate(-50%, -50%) translateX(-65%) scale(0.84) !important;
+  }
+
+  .project-selector.is-next:hover {
+    transform: translate(-50%, -50%) translateX(65%) scale(0.84) !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .project-selector-heading {
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .project-selector-grid {
+    min-height: 410px;
+    overflow: hidden;
+  }
+
+  .project-selector {
+    width: min(340px, 84vw);
+    min-height: 290px;
+    padding: 23px;
+  }
+
+  .project-selector.is-active,
+  .project-selector.is-active:hover {
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+
+  .project-selector.is-prev,
+  .project-selector.is-prev:hover {
+    transform: translate(-50%, -50%) translateX(-48%) scale(0.78) !important;
+  }
+
+  .project-selector.is-next,
+  .project-selector.is-next:hover {
+    transform: translate(-50%, -50%) translateX(48%) scale(0.78) !important;
+  }
+
+  .selector-info strong {
+    font-size: 1.45rem;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+  .project-selector-grid {
+    min-height: 380px;
+  }
+
+  .project-selector {
+    width: 86vw;
+    min-height: 270px;
+    padding: 20px;
+  }
+
+  .project-selector.is-prev,
+  .project-selector.is-prev:hover {
+    transform: translate(-50%, -50%) translateX(-42%) scale(0.72) !important;
+  }
+
+  .project-selector.is-next,
+  .project-selector.is-next:hover {
+    transform: translate(-50%, -50%) translateX(42%) scale(0.72) !important;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .project-selector,
+  .project-deck-control,
+  .project-deck-details {
+    transition: none !important;
+    animation: none !important;
+  }
+}
