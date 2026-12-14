@@ -5505,3 +5505,21 @@ button:focus-visible {
 }
 
 
+/* =========================================================
+   SKILLS — IMPROVED TECHNOLOGY LOGO VISIBILITY
+   ========================================================= */
+
+.skill-tech-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none;
+}
+
+.skill-tech-logo {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
