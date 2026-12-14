@@ -5478,4 +5478,30 @@ button:focus-visible {
 }
 
 
+/* =========================================================
+   SKILLS — TECHNOLOGY LOGOS
+   ========================================================= */
+
+.skill-tech-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.skill-tech-logo img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.skill-tech:hover .skill-tech-logo img {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 6px rgba(0, 255, 145, 0.55));
+}
+
 
