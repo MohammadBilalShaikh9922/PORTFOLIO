@@ -5388,6 +5388,63 @@ button:focus-visible {
   overflow: hidden;
 }
 
+
+/* =========================================================
+   ROTATING SQUARE CUSTOM MOUSE CURSOR
+   ========================================================= */
+
+.custom-rotating-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 25px;
+  height: 25px;
+  border: 2px solid #00ff91;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 100000;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 8px rgba(0, 255, 145, 0.8),
+    0 0 18px rgba(0, 255, 145, 0.4),
+    inset 0 0 7px rgba(0, 255, 145, 0.2);
+  animation: rotatingSquareCursor 2.5s linear infinite;
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    background 0.25s ease;
+}
+
+@keyframes rotatingSquareCursor {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+.custom-rotating-cursor.is-hovering {
+  width: 36px;
+  height: 36px;
+  background: rgba(0, 255, 145, 0.12);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  body * {
+    cursor: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-rotating-cursor {
+    display: none !important;
+  }
+}
+
+
 /* =========================================================
    SKILLS — TECHNOLOGY LOGOS
    ========================================================= */
