@@ -5373,110 +5373,20 @@ button:focus-visible {
 }
 
 
+
 /* =========================================================
-   PREMIUM COMBINED CURSOR EFFECT
-   Neon Aura + Ring + Particles + Click Ripple
+   FLOWING NEON GREEN MOUSE TRAIL
    ========================================================= */
 
-.custom-cursor-aura,
-.custom-cursor-ring,
-.custom-cursor-ripple,
-.custom-cursor-particle {
+.cursor-trail-canvas {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  z-index: 99999;
+  z-index: 99998;
+  overflow: hidden;
 }
-
-.custom-cursor-aura {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
-  background: rgba(0, 255, 145, 0.12);
-  filter: blur(24px);
-  transform: translate(-50%, -50%);
-  transition: width 0.25s ease, height 0.25s ease;
-}
-
-
-/* =========================================================
-   NEON DIAMOND CURSOR
-   ========================================================= */
-
-.custom-cursor-ring {
-  width: 25px;
-  height: 25px;
-  border: 1.5px solid #00ff91;
-  border-radius: 3px;
-  transform: translate(-50%, -50%) rotate(45deg);
-  box-shadow:
-    0 0 10px rgba(0, 255, 145, 0.7),
-    inset 0 0 8px rgba(0, 255, 145, 0.2);
-  transition:
-    width 0.25s ease,
-    height 0.25s ease,
-    background 0.25s ease,
-    border-radius 0.25s ease;
-}
-
-.custom-cursor-ring.is-hovering {
-  width: 36px;
-  height: 36px;
-  background: rgba(0, 255, 145, 0.12);
-  border-radius: 5px;
-}
-
-
-.custom-cursor-ripple {
-  width: 18px;
-  height: 18px;
-  border: 2px solid #00ff91;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  animation: cursorRipple 650ms ease-out forwards;
-}
-
-.custom-cursor-particle {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #00ff91;
-  box-shadow: 0 0 12px #00ff91, 0 0 22px rgba(0, 255, 145, 0.6);
-  animation: cursorParticleFade 650ms ease-out forwards;
-}
-
-@keyframes cursorRipple {
-  from {
-    opacity: 0.9;
-    transform: translate(-50%, -50%) scale(0.5);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(5);
-  }
-}
-
-@keyframes cursorParticleFade {
-  from {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0);
-  }
-}
-
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .custom-cursor-aura,
-  .custom-cursor-ring,
-  .custom-cursor-ripple,
-  .custom-cursor-particle {
-    display: none !important;
-  }
-}
-
 
 /* =========================================================
    SKILLS — TECHNOLOGY LOGOS
