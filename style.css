@@ -5326,3 +5326,15 @@ button:focus-visible {
 .project-selector.is-next .selector-info small {
   color: #98aa9e;
 }
+
+
+/* ALL PROJECT CARDS — DARKER CATEGORY LABELS */
+
+.project-selector .selector-category,
+.project-selector.is-active .selector-category,
+.project-selector.is-prev .selector-category,
+.project-selector.is-next .selector-category {
+  color: #718579 !important;
+  font-weight: 600;
+  opacity: 1;
+}
