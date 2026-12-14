@@ -10,21 +10,21 @@
    ========================================================= */
 
 :root {
-  --bg: #080b09;
-  --bg-secondary: #0d120f;
-  --bg-card: #111914;
-  --bg-card-hover: #16221a;
+  --bg: #050806;
+  --bg-secondary: #090f0b;
+  --bg-card: #0c1510;
+  --bg-card-hover: #111d15;
 
-  --green: #8ee6a5;
-  --green-bright: #a7f3b8;
-  --green-dark: #347c49;
+  --green: #55df78;
+  --green-bright: #79f397;
+  --green-dark: #26753d;
 
   --text: #f2f5f2;
-  --text-secondary: #b1bdb4;
-  --muted: #77847a;
+  --text-secondary: #aab5ad;
+  --muted: #748078;
 
-  --border: rgba(142, 230, 165, 0.13);
-  --border-hover: rgba(142, 230, 165, 0.42);
+  --border: rgba(85, 223, 120, 0.15);
+  --border-hover: rgba(85, 223, 120, 0.42);
 
   --font-main: "DM Sans", sans-serif;
   --font-heading: "Space Grotesk", sans-serif;
@@ -100,16 +100,47 @@ img {
 
 
 /* =========================================================
-   02. BACKGROUND EFFECTS
+   02. BACKGROUND EFFECTS — REFERENCE INSPIRED
    ========================================================= */
+
+body {
+  position: relative;
+  isolation: isolate;
+  background-color: #050806;
+  background-image:
+    linear-gradient(rgba(72, 117, 81, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(72, 117, 81, 0.055) 1px, transparent 1px),
+    radial-gradient(
+      ellipse at 50% 8%,
+      rgba(24, 91, 43, 0.16),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 85% 48%,
+      rgba(20, 75, 36, 0.10),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 15% 75%,
+      rgba(16, 67, 32, 0.09),
+      transparent 38%
+    );
+  background-size:
+    48px 48px,
+    48px 48px,
+    auto,
+    auto,
+    auto;
+  background-attachment: fixed;
+}
 
 .page-glow {
   position: fixed;
   width: 520px;
   height: 520px;
   border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.09;
+  filter: blur(140px);
+  opacity: 0.13;
   pointer-events: none;
   z-index: -1;
 }
@@ -117,13 +148,13 @@ img {
 .glow-one {
   top: -200px;
   right: -150px;
-  background: #38a65b;
+  background: #258c42;
 }
 
 .glow-two {
   top: 900px;
   left: -300px;
-  background: #1d7540;
+  background: #176b35;
 }
 
 .section {
