@@ -4752,3 +4752,201 @@ button:focus-visible {
       scale(1);
   }
 }
+
+
+/* =========================================================
+   PROJECT DECK — HORIZONTAL MOVEMENT + LARGER CARDS
+   ========================================================= */
+
+/* Larger card stage */
+.project-selector-grid {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  min-height: 520px;
+  margin: 40px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  overflow: visible;
+}
+
+/* Larger cards */
+.project-selector {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(440px, 72vw);
+  min-height: 330px;
+  transform-origin: center center;
+  transition:
+    transform 650ms cubic-bezier(.22,.8,.25,1),
+    opacity 450ms ease,
+    filter 450ms ease,
+    box-shadow 450ms ease;
+}
+
+/* Active card — fixed centre */
+.project-selector.is-active {
+  z-index: 5;
+  transform:
+    translate(-50%, -50%)
+    translateZ(70px)
+    scale(1.05);
+  opacity: 1;
+  filter: brightness(1.08);
+}
+
+/* Previous card — horizontal left */
+.project-selector.is-prev {
+  z-index: 3;
+  transform:
+    translate(-50%, -50%)
+    translateX(-78%)
+    translateZ(-100px)
+    rotateY(15deg)
+    scale(.88);
+  opacity: .75;
+  filter: brightness(.72);
+}
+
+/* Next card — horizontal right */
+.project-selector.is-next {
+  z-index: 3;
+  transform:
+    translate(-50%, -50%)
+    translateX(78%)
+    translateZ(-100px)
+    rotateY(-15deg)
+    scale(.88);
+  opacity: .75;
+  filter: brightness(.72);
+}
+
+/* Hide cards outside the three visible positions */
+.project-selector.is-hidden {
+  z-index: 0;
+  transform:
+    translate(-50%, -50%)
+    translateZ(-250px)
+    scale(.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Active card glow */
+.project-selector.is-active {
+  box-shadow:
+    0 0 0 1px rgba(16,185,129,.55),
+    0 0 35px rgba(16,185,129,.22),
+    0 30px 70px rgba(0,0,0,.55);
+}
+
+/* Improve card text readability */
+.selector-number {
+  font-size: 1.1rem;
+}
+
+.selector-category {
+  font-size: .85rem;
+  letter-spacing: 1.5px;
+}
+
+.selector-info strong {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.selector-info small {
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.selector-tech {
+  font-size: .85rem;
+}
+
+/* Keep the details panel below the larger deck */
+.project-deck-details {
+  position: relative;
+  z-index: 10;
+  margin: 35px auto 50px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .project-selector-grid {
+    min-height: 470px;
+  }
+
+  .project-selector {
+    width: min(390px, 76vw);
+  }
+
+  .project-selector.is-prev {
+    transform:
+      translate(-50%, -50%)
+      translateX(-65%)
+      translateZ(-100px)
+      rotateY(12deg)
+      scale(.84);
+  }
+
+  .project-selector.is-next {
+    transform:
+      translate(-50%, -50%)
+      translateX(65%)
+      translateZ(-100px)
+      rotateY(-12deg)
+      scale(.84);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .project-selector-grid {
+    min-height: 410px;
+  }
+
+  .project-selector {
+    width: min(340px, 84vw);
+    min-height: 290px;
+  }
+
+  .project-selector.is-prev {
+    transform:
+      translate(-50%, -50%)
+      translateX(-48%)
+      translateZ(-100px)
+      rotateY(8deg)
+      scale(.78);
+  }
+
+  .project-selector.is-next {
+    transform:
+      translate(-50%, -50%)
+      translateX(48%)
+      translateZ(-100px)
+      rotateY(-8deg)
+      scale(.78);
+  }
+
+  .project-selector.is-active {
+    transform:
+      translate(-50%, -50%)
+      translateZ(45px)
+      scale(1);
+  }
+
+  .selector-info strong {
+    font-size: 1.45rem;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .project-selector {
+    transition: none !important;
+  }
+}
