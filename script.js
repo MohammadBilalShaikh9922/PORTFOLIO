@@ -350,6 +350,141 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
+     3A. INTERACTIVE 3D PROJECT CARD DECK
+     Previous / Next navigation and card positioning
+  ===================================================== */
+
+  const projectDeckGrid =
+    document.getElementById("project-selector-grid");
+
+  const projectDeckPrevious =
+    document.getElementById("project-deck-prev");
+
+  const projectDeckNext =
+    document.getElementById("project-deck-next");
+
+  const projectDeckCount =
+    document.getElementById("project-selector-count");
+
+  function getVisibleProjects() {
+    return projectSelectors.filter(project => !project.hidden);
+  }
+
+  function updateProjectDeck() {
+    if (!projectDeckGrid) return;
+
+    const visibleProjects = getVisibleProjects();
+
+    if (!visibleProjects.length) return;
+
+    let activeIndex = visibleProjects.indexOf(activeProject);
+
+    if (activeIndex < 0) {
+      activeIndex = 0;
+      selectProject(visibleProjects[activeIndex]);
+    }
+
+    visibleProjects.forEach((project, index) => {
+      const total = visibleProjects.length;
+
+      const previousIndex =
+        (activeIndex - 1 + total) % total;
+
+      const nextIndex =
+        (activeIndex + 1) % total;
+
+      const isActive = index === activeIndex;
+      const isPrevious = index === previousIndex && total > 2;
+      const isNext = index === nextIndex && total > 1;
+
+      project.classList.toggle("is-active", isActive);
+      project.classList.toggle("is-prev", isPrevious);
+      project.classList.toggle("is-next", isNext);
+
+      project.classList.toggle(
+        "is-hidden",
+        !isActive && !isPrevious && !isNext
+      );
+
+      project.setAttribute(
+        "aria-current",
+        isActive ? "true" : "false"
+      );
+
+      project.tabIndex = isActive || isPrevious || isNext ? 0 : -1;
+    });
+
+    if (projectDeckCount) {
+      projectDeckCount.textContent =
+        `${String(visibleProjects.length).padStart(2, "0")} PROJECTS`;
+    }
+
+    if (projectDeckPrevious) {
+      projectDeckPrevious.disabled = visibleProjects.length <= 1;
+    }
+
+    if (projectDeckNext) {
+      projectDeckNext.disabled = visibleProjects.length <= 1;
+    }
+  }
+
+  function moveProjectDeck(direction) {
+    const visibleProjects = getVisibleProjects();
+
+    if (visibleProjects.length <= 1) return;
+
+    let currentIndex = visibleProjects.indexOf(activeProject);
+
+    if (currentIndex < 0) currentIndex = 0;
+
+    const nextIndex =
+      (currentIndex + direction + visibleProjects.length) %
+      visibleProjects.length;
+
+    selectProject(visibleProjects[nextIndex]);
+    updateProjectDeck();
+  }
+
+  projectDeckPrevious?.addEventListener("click", () => {
+    moveProjectDeck(-1);
+  });
+
+  projectDeckNext?.addEventListener("click", () => {
+    moveProjectDeck(1);
+  });
+
+  // Update the deck after selecting an individual project card.
+  projectSelectors.forEach(project => {
+    project.addEventListener("click", () => {
+      updateProjectDeck();
+    });
+  });
+
+  // Update the deck whenever a category filter changes.
+  projectFilters.forEach(button => {
+    button.addEventListener("click", () => {
+      updateProjectDeck();
+    });
+  });
+
+  // Allow keyboard navigation while the deck is focused.
+  projectDeckGrid?.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      moveProjectDeck(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      moveProjectDeck(-1);
+    }
+  });
+
+  // Set the initial card positions.
+  updateProjectDeck();
+
+  
+  /* =====================================================
      4. CERTIFICATE DATA AND GALLERY
   ===================================================== */
 
