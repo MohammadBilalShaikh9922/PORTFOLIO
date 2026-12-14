@@ -933,9 +933,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+
 /* =========================================================
-   FLOWING NEON GREEN MOUSE TRAIL
-   Smooth Canvas-Based Cursor Effect
+   ROTATING SQUARE CURSOR + FLOWING NEON GREEN TRAIL
    ========================================================= */
 
 (() => {
@@ -948,6 +948,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (document.querySelector(".cursor-trail-canvas")) return;
 
+  /* CANVAS TRAIL */
   const canvas = document.createElement("canvas");
   canvas.className = "cursor-trail-canvas";
   canvas.setAttribute("aria-hidden", "true");
@@ -961,9 +962,24 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
+  /* ROTATING SQUARE CURSOR */
+  const cursor = document.createElement("div");
+  cursor.className = "custom-rotating-cursor";
+  cursor.setAttribute("aria-hidden", "true");
+
+  document.body.appendChild(cursor);
+
   let width = 0;
   let height = 0;
+
+  let mouseX = window.innerWidth / 2;
+  let mouseY = window.innerHeight / 2;
+
+  let cursorX = mouseX;
+  let cursorY = mouseY;
+
   let animationRunning = false;
+  let pointerActive = false;
 
   const trail = [];
   const MAX_POINTS = 45;
@@ -985,15 +1001,26 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   resizeCanvas();
-
   window.addEventListener("resize", resizeCanvas);
 
+  function startAnimation() {
+    if (animationRunning) return;
+
+    animationRunning = true;
+    requestAnimationFrame(animate);
+  }
+
+  /* TRACK MOUSE */
   document.addEventListener("pointermove", event => {
     if (event.pointerType === "touch") return;
 
+    mouseX = event.clientX;
+    mouseY = event.clientY;
+    pointerActive = true;
+
     trail.push({
-      x: event.clientX,
-      y: event.clientY,
+      x: mouseX,
+      y: mouseY,
       time: performance.now()
     });
 
@@ -1001,17 +1028,50 @@ document.addEventListener("DOMContentLoaded", () => {
       trail.shift();
     }
 
-    if (!animationRunning) {
-      animationRunning = true;
-      requestAnimationFrame(animateTrail);
-    }
+    startAnimation();
   }, { passive: true });
 
-  function animateTrail() {
+  /* HOVER INTERACTION */
+  document.addEventListener("pointerover", event => {
+    const target = event.target;
+
+    if (
+      target instanceof Element &&
+      target.closest(
+        "a, button, .project-selector, input, textarea, select, .skill-tab, .back-top"
+      )
+    ) {
+      cursor.classList.add("is-hovering");
+    } else {
+      cursor.classList.remove("is-hovering");
+    }
+  });
+
+  /* HIDE WHEN POINTER LEAVES THE WINDOW */
+  document.addEventListener("pointerleave", () => {
+    pointerActive = false;
+    cursor.style.opacity = "0";
+    trail.length = 0;
+    startAnimation();
+  });
+
+  document.addEventListener("pointerenter", () => {
+    cursor.style.opacity = "1";
+  });
+
+  function animate() {
     const now = performance.now();
 
     ctx.clearRect(0, 0, width, height);
 
+    /* SMOOTH CURSOR MOVEMENT */
+    cursorX += (mouseX - cursorX) * 0.22;
+    cursorY += (mouseY - cursorY) * 0.22;
+
+    cursor.style.left = `${cursorX}px`;
+    cursor.style.top = `${cursorY}px`;
+
+    /* REMOVE OLD TRAIL POINTS */
     while (
       trail.length &&
       now - trail[0].time > TRAIL_DURATION
@@ -1019,6 +1079,7 @@ document.addEventListener("DOMContentLoaded", () => {
       trail.shift();
     }
 
+    /* DRAW FLOWING NEON TRAIL */
     if (trail.length > 1) {
       for (let i = 1; i < trail.length; i++) {
         const previous = trail[i - 1];
@@ -1053,10 +1114,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ctx.shadowBlur = 0;
 
-    if (trail.length > 1) {
-      requestAnimationFrame(animateTrail);
+    /* CONTINUE WHILE CURSOR IS MOVING OR TRAIL EXISTS */
+    const cursorMoving =
+      Math.abs(mouseX - cursorX) > 0.3 ||
+      Math.abs(mouseY - cursorY) > 0.3;
+
+    if (cursorMoving || trail.length > 1) {
+      requestAnimationFrame(animate);
     } else {
-      ctx.clearRect(0, 0, width, height);
       animationRunning = false;
     }
   }
