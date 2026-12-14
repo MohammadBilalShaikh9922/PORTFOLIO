@@ -5386,7 +5386,7 @@ button:focus-visible {
   body {
     background-image:
       radial-gradient(
-        600px circle at var(--cursor-x) var(--cursor-y),
+        1000px circle at var(--cursor-x) var(--cursor-y),
         rgba(0, 255, 145, 0.075),
         transparent 75%
       );
