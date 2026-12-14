@@ -5,14 +5,13 @@
    ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
+
+  /* =======================================================
+     1. MOBILE NAVIGATION
+     ======================================================= */
+
   const menuToggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector(".nav");
-  const backTop = document.querySelector(".back-top");
-  const yearElement = document.getElementById("year");
-
-  /* ---------------------------------------------------------
-     1. MOBILE NAVIGATION
-  --------------------------------------------------------- */
 
   const closeMenu = () => {
     if (!menuToggle || !nav) return;
@@ -42,21 +41,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        closeMenu();
-      }
+      if (event.key === "Escape") closeMenu();
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 900) {
-        closeMenu();
-      }
+      if (window.innerWidth > 900) closeMenu();
     });
   }
 
-  /* ---------------------------------------------------------
-     2. SCROLL REVEAL ANIMATIONS
-  --------------------------------------------------------- */
+
+  /* =======================================================
+     2. INTERACTIVE SKILLS EXPLORER
+     ======================================================= */
+
+  const skillTabs = document.querySelectorAll(".skill-tab");
+  const skillPanels = document.querySelectorAll(".skill-panel");
+
+  skillTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.skill;
+
+      skillTabs.forEach((item) => {
+        const isActive = item === tab;
+
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+
+      skillPanels.forEach((panel) => {
+        const isActive = panel.dataset.panel === target;
+
+        panel.classList.toggle("active", isActive);
+        panel.setAttribute("aria-hidden", String(!isActive));
+      });
+    });
+  });
+
+
+  /* =======================================================
+     3. SCROLL REVEAL ANIMATIONS
+     ======================================================= */
 
   const revealElements = document.querySelectorAll(".reveal");
 
@@ -85,9 +109,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------------------------------------------------------
-     3. BACK TO TOP BUTTON
-  --------------------------------------------------------- */
+
+  /* =======================================================
+     4. BACK TO TOP BUTTON
+     ======================================================= */
+
+  const backTop = document.querySelector(".back-top");
 
   if (backTop) {
     const updateBackTop = () => {
@@ -108,18 +135,21 @@ document.addEventListener("DOMContentLoaded", () => {
     updateBackTop();
   }
 
-  /* ---------------------------------------------------------
-     4. AUTOMATIC FOOTER YEAR
-  --------------------------------------------------------- */
+
+  /* =======================================================
+     5. AUTOMATIC FOOTER YEAR
+     ======================================================= */
+
+  const yearElement = document.getElementById("year");
 
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
 
-  /* ---------------------------------------------------------
-     5. TECH MARQUEE
-     Duplicate the track content for seamless scrolling.
-  --------------------------------------------------------- */
+
+  /* =======================================================
+     6. INFINITE MARQUEE
+     ======================================================= */
 
   const marqueeTrack = document.querySelector(".marquee-track");
 
@@ -128,9 +158,10 @@ document.addEventListener("DOMContentLoaded", () => {
     marqueeTrack.dataset.duplicated = "true";
   }
 
-  /* ---------------------------------------------------------
-     6. SMOOTH SCROLL FOR INTERNAL LINKS
-  --------------------------------------------------------- */
+
+  /* =======================================================
+     7. SMOOTH INTERNAL NAVIGATION
+     ======================================================= */
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -138,7 +169,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (!targetId || targetId === "#") return;
 
-      const target = document.querySelector(targetId);
+      let target;
+
+      try {
+        target = document.querySelector(targetId);
+      } catch {
+        return;
+      }
 
       if (target) {
         event.preventDefault();
@@ -151,15 +188,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* ---------------------------------------------------------
-     7. REDUCED MOTION ACCESSIBILITY
-  --------------------------------------------------------- */
 
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
+  /* =======================================================
+     8. REDUCED MOTION ACCESSIBILITY
+     ======================================================= */
+
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (prefersReducedMotion) {
     document.documentElement.classList.add("reduce-motion");
   }
+
 });
