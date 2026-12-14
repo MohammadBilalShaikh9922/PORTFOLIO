@@ -5374,8 +5374,9 @@ button:focus-visible {
 
 
 
+
 /* =========================================================
-   GLOBAL CURSOR SPOTLIGHT — SAFE BACKGROUND VERSION
+   GLOBAL CURSOR SPOTLIGHT — BACKGROUND SAFE VERSION
    ========================================================= */
 
 :root {
@@ -5384,10 +5385,6 @@ button:focus-visible {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body {
-    background-color: transparent;
-  }
-
   body::after {
     content: "";
     position: fixed;
@@ -5402,8 +5399,6 @@ button:focus-visible {
     );
   }
 }
-
-
 
 /* =========================================================
    GLOBAL CURSOR — GLOWING PARTICLE TRAIL
