@@ -4348,3 +4348,43 @@ button:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   PROJECT DECK — RESTORE PROJECT DESCRIPTIONS AND LINKS
+   ========================================================= */
+
+.project-showcase-details,
+.project-showcase-visual {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.project-showcase-details {
+  width: 100%;
+  max-width: 900px;
+  margin: 35px auto 0;
+  padding: 28px;
+  background: #0b130e;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 18px;
+  color: #edf4ef;
+}
+
+.project-showcase-details a,
+.project-showcase-details button {
+  display: inline-flex;
+  margin-top: 15px;
+  padding: 11px 20px;
+  border-radius: 8px;
+  background: #10b981;
+  color: #04110b;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.project-showcase-visual {
+  max-width: 900px;
+  margin: 20px auto;
+}
