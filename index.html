@@ -1,18 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="description" content="Mohammad Bilal Shaikh — Computer Engineering student, AI enthusiast and software developer building practical technology solutions.">
-
   <meta name="theme-color" content="#080b09">
-
   <title>Mohammad Bilal Shaikh | AI & Software Developer</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
@@ -20,7 +17,6 @@
 </head>
 
 <body>
-
   <div class="page-glow glow-one"></div>
   <div class="page-glow glow-two"></div>
 
@@ -45,7 +41,6 @@
   </header>
 
   <main>
-
     <!-- HERO -->
     <section id="home" class="hero section">
       <div class="hero-copy reveal">
@@ -178,547 +173,390 @@
       </div>
     </section>
 
-    <!-- PROJECTS: FEATURED SHOWCASE -->
+    <!-- PROJECTS: INTERACTIVE 3D CARD DECK -->
     <section id="projects" class="section projects-section">
-
       <div class="section-heading reveal">
         <p class="eyebrow">03 / SELECTED WORK</p>
         <h2>Ideas transformed<br>into <span>projects.</span></h2>
         <p class="section-description">
-          A selection of projects where I explore technology, experiment
-          with ideas and develop practical solutions.
+          Explore a collection of projects through an interactive 3D card deck.
+          Select a card to open the corresponding project.
         </p>
       </div>
 
       <!-- PROJECT CATEGORY FILTERS -->
       <div class="project-filters reveal" role="group" aria-label="Filter projects by category">
-        <button class="project-filter active" type="button" data-filter="all" aria-pressed="true">
-          All Projects
-        </button>
-        <button class="project-filter" type="button" data-filter="ai" aria-pressed="false">
-          AI & Machine Learning
-        </button>
-        <button class="project-filter" type="button" data-filter="web" aria-pressed="false">
-          Web Applications
-        </button>
-        <button class="project-filter" type="button" data-filter="emergency" aria-pressed="false">
-          Emergency Response & IoT
-        </button>
+        <button class="project-filter active" type="button" data-filter="all" aria-pressed="true">All Projects</button>
+        <button class="project-filter" type="button" data-filter="ai" aria-pressed="false">AI & Machine Learning</button>
+        <button class="project-filter" type="button" data-filter="web" aria-pressed="false">Web Applications</button>
+        <button class="project-filter" type="button" data-filter="emergency" aria-pressed="false">Emergency Response & IoT</button>
       </div>
 
-      <!-- FEATURED PROJECT SHOWCASE -->
-      <div class="project-showcase reveal" id="project-showcase">
-
-        <!-- LEFT: PROJECT VISUAL -->
-        <div class="project-showcase-visual">
-
-          <div class="project-preview" id="project-preview">
-
-            <div class="project-preview-topbar">
-              <div class="preview-window-controls">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-
-              <div class="preview-address">
-                <span class="preview-lock">◆</span>
-                <span id="project-preview-address">quantuminsight.app / overview</span>
-              </div>
-
-              <span class="preview-menu-icon">⋯</span>
-            </div>
-
-            <div class="project-preview-content">
-
-              <div class="preview-sidebar">
-                <div class="preview-brand">
-                  <span class="preview-brand-mark">Q</span>
-                  <span id="project-preview-brand">QuantumInsight</span>
-                </div>
-
-                <div class="preview-nav-item active">
-                  <span>◈</span> Overview
-                </div>
-                <div class="preview-nav-item">
-                  <span>⌘</span> Analysis
-                </div>
-                <div class="preview-nav-item">
-                  <span>▤</span> Reports
-                </div>
-                <div class="preview-nav-item">
-                  <span>⚙</span> Settings
-                </div>
-              </div>
-
-              <div class="preview-main">
-                <div class="preview-main-heading">
-                  <div>
-                    <span class="preview-overline">PROJECT PREVIEW</span>
-                    <h3 id="project-preview-title">QuantumInsight</h3>
-                    <p id="project-preview-subtitle">Quantum Circuit Intelligence</p>
-                  </div>
-                  <span class="preview-live-indicator">
-                    <span></span> OVERVIEW
-                  </span>
-                </div>
-
-                <div class="preview-stat-grid">
-                  <div class="preview-stat-card">
-                    <span id="preview-stat-one-label">QUBITS</span>
-                    <strong id="preview-stat-one-value">10</strong>
-                    <small>Analysis metric</small>
-                  </div>
-                  <div class="preview-stat-card">
-                    <span id="preview-stat-two-label">GATES</span>
-                    <strong id="preview-stat-two-value">24</strong>
-                    <small>Analysis metric</small>
-                  </div>
-                  <div class="preview-stat-card">
-                    <span id="preview-stat-three-label">HEALTH</span>
-                    <strong id="preview-stat-three-value">AI</strong>
-                    <small>Intelligence insights</small>
-                  </div>
-                </div>
-
-                <div class="preview-chart-card">
-                  <div class="preview-chart-heading">
-                    <div>
-                      <span>PROJECT OVERVIEW</span>
-                      <strong id="project-preview-chart-title">Circuit analysis</strong>
-                    </div>
-                    <span class="preview-chart-period">OVERVIEW</span>
-                  </div>
-
-                  <div class="preview-chart">
-                    <div class="preview-chart-grid">
-                      <span></span><span></span><span></span><span></span>
-                    </div>
-                    <svg viewBox="0 0 500 125" preserveAspectRatio="none" role="img" aria-label="Decorative project preview chart">
-                      <defs>
-                        <linearGradient id="preview-chart-fill" x1="0" x2="0" y1="0" y2="1">
-                          <stop offset="0%" stop-color="#55df78" stop-opacity=".28"/>
-                          <stop offset="100%" stop-color="#55df78" stop-opacity="0"/>
-                        </linearGradient>
-                      </defs>
-                      <path class="preview-chart-area" d="M0 105 C35 95 45 78 80 85 S130 95 160 62 S220 80 250 53 S300 66 330 35 S390 54 420 24 S470 35 500 8 L500 125 L0 125 Z"/>
-                      <path class="preview-chart-line" d="M0 105 C35 95 45 78 80 85 S130 95 160 62 S220 80 250 53 S300 66 330 35 S390 54 420 24 S470 35 500 8"/>
-                    </svg>
-                  </div>
-                </div>
-
-                <div class="preview-bottom-row">
-                  <div class="preview-bottom-card">
-                    <span class="preview-bottom-icon">✳</span>
-                    <div>
-                      <strong id="project-preview-bottom-title">AI Insights</strong>
-                      <small id="project-preview-bottom-text">Intelligent analysis</small>
-                    </div>
-                  </div>
-                  <div class="preview-bottom-card">
-                    <span class="preview-bottom-icon">↗</span>
-                    <div>
-                      <strong>Project Status</strong>
-                      <small id="project-preview-status">In development</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="project-preview-caption">
-              <span>INTERACTIVE PROJECT SHOWCASE</span>
-              <span>01 — 09</span>
-            </div>
-
+      <!-- CARD DECK -->
+      <div class="project-deck-section reveal" id="project-showcase">
+        <div class="project-selector-heading">
+          <div>
+            <span>EXPLORE MY PROJECTS</span>
+            <span id="project-selector-count">09 PROJECTS</span>
           </div>
 
-          <!-- PROJECT SELECTOR -->
-          <div class="project-selector-heading">
-            <div>
-              <span>EXPLORE PROJECTS</span>
-              <span id="project-selector-count">09 PROJECTS</span>
-            </div>
-          
-            <div class="project-deck-controls">
-              <button
-                class="project-deck-control"
-                id="project-deck-prev"
-                type="button"
-                aria-label="Previous project"
-              >
-                ←
-              </button>
-          
-              <button
-                class="project-deck-control"
-                id="project-deck-next"
-                type="button"
-                aria-label="Next project"
-              >
-                →
-              </button>
-            </div>
-          </div>
-
-          <div class="project-selector-grid" id="project-selector-grid">
-
-            <button class="project-selector active" type="button"
-              data-project="quantuminsight"
-              data-category="ai"
-              data-title="QuantumInsight"
-              data-type="QUANTUM COMPUTING · AI FRAMEWORK"
-              data-description="An AI-powered quantum circuit intelligence framework that analyzes Qiskit circuits, evaluates circuit health, detects anomalies, generates optimization recommendations and provides quantum debugging insights."
-              data-features="Qiskit quantum circuit analysis|Circuit health evaluation|Anomaly detection|Optimization recommendations|Quantum debugging insights"
-              data-tech="Quantum Computing|Qiskit|AI/ML|FastAPI|Next.js"
-              data-link=""
-              data-link-label=""
-              data-status="Project Under Development"
-              data-note=""
-              data-preview-address="quantuminsight.app / overview"
-              data-preview-subtitle="Quantum Circuit Intelligence"
-              data-preview-stat-one-label="QUBITS"
-              data-preview-stat-one-value="10"
-              data-preview-stat-two-label="GATES"
-              data-preview-stat-two-value="24"
-              data-preview-stat-three-label="HEALTH"
-              data-preview-stat-three-value="AI"
-              data-preview-chart-title="Circuit analysis"
-              data-preview-bottom-title="AI Insights"
-              data-preview-bottom-text="Intelligent analysis">
-              <span class="selector-number">01</span>
-              <span class="selector-info">
-                <strong>QuantumInsight</strong>
-                <small>Quantum Computing · AI</small>
-              </span>
-              <span class="selector-arrow">↗</span>
-            </button>
-
-            <button class="project-selector" type="button"
-              data-project="resqroute"
-              data-category="emergency"
-              data-title="ResQRoute AI"
-              data-type="EMERGENCY RESPONSE · INTELLIGENT ROUTING"
-              data-description="A smart ambulance coordination and routing simulation platform designed to demonstrate emergency request management, intelligent resource matching, driver assignment, location updates and route visualization."
-              data-features="Emergency request management|Intelligent resource matching|Driver assignment|Location updates|Route visualization"
-              data-tech="Next.js|React|TypeScript|FastAPI|PostgreSQL|Leaflet|OSRM"
-              data-link="https://resqroute-ai.vercel.app/"
-              data-link-label="LIVE DEMO"
-              data-status="Live Demo Available"
-              data-note="Research and simulation prototype. Not intended for real emergency dispatch."
-              data-preview-address="resqroute-ai.vercel.app / dashboard"
-              data-preview-subtitle="Emergency Response Coordination"
-              data-preview-stat-one-label="PLATFORM"
-              data-preview-stat-one-value="AI"
-              data-preview-stat-two-label="ROUTING"
-              data-preview-stat-two-value="GIS"
-              data-preview-stat-three-label="MODE"
-              data-preview-stat-three-value="SIM"
-              data-preview-chart-title="Route visualization"
-              data-preview-bottom-title="Resource Matching"
-              data-preview-bottom-text="Emergency simulation">
-              <span class="selector-number">02</span>
-              <span class="selector-info">
-                <strong>ResQRoute AI</strong>
-                <small>Emergency Response · Routing</small>
-              </span>
-              <span class="selector-arrow">↗</span>
-            </button>
-
-            <button class="project-selector" type="button"
-              data-project="kanoon"
-              data-category="ai"
-              data-title="KANOON AI"
-              data-type="LEGAL TECHNOLOGY · ARTIFICIAL INTELLIGENCE"
-              data-description="An AI-powered Indian legal assistance platform designed to make legal information more accessible through an approachable digital experience."
-              data-features="Indian legal information access|AI-powered legal assistance concept|Accessible digital experience|Legal technology exploration"
-              data-tech="AI|Indian Law|Cloudflare Workers|Supabase"
-              data-link=""
-              data-link-label=""
-              data-status="Project Showcase"
-              data-note=""
-              data-preview-address="kanoon-ai / legal assistance"
-              data-preview-subtitle="Indian Legal Assistance"
-              data-preview-stat-one-label="DOMAIN"
-              data-preview-stat-one-value="LAW"
-              data-preview-stat-two-label="PLATFORM"
-              data-preview-stat-two-value="AI"
-              data-preview-stat-three-label="ACCESS"
-              data-preview-stat-three-value="WEB"
-              data-preview-chart-title="Legal assistance platform"
-              data-preview-bottom-title="Legal Technology"
-              data-preview-bottom-text="Accessible information">
-              <span class="selector-number">03</span>
-              <span class="selector-info">
-                <strong>KANOON AI</strong>
-                <small>Legal Technology · AI</small>
-              </span>
-              <span class="selector-arrow">↗</span>
-            </button>
-
-            <button class="project-selector" type="button"
-              data-project="finance"
-              data-category="web"
-              data-title="Personal Finance Tracker"
-              data-type="WEB APPLICATION"
-              data-description="A website for tracking income and expenses with systematic management of personal finances, assets and liabilities."
-              data-features="Income tracking|Expense tracking|Personal finance management|Assets and liabilities management"
-              data-tech="Web Development|Finance"
-              data-link="https://financeflow.free.je/"
-              data-link-label="LIVE DEMO"
-              data-status="Live Demo Available"
-              data-note=""
-              data-preview-address="financeflow.free.je / dashboard"
-              data-preview-subtitle="Personal Finance Management"
-              data-preview-stat-one-label="TRACKING"
-              data-preview-stat-one-value="IN"
-              data-preview-stat-two-label="EXPENSES"
-              data-preview-stat-two-value="OUT"
-              data-preview-stat-three-label="FINANCE"
-              data-preview-stat-three-value="WEB"
-              data-preview-chart-title="Financial overview"
-              data-preview-bottom-title="Finance Tracker"
-              data-preview-bottom-text="Income and expenses">
-              <span class="selector-number">04</span>
-              <span class="selector-info">
-                <strong>Personal Finance Tracker</strong>
-                <small>Web Application</small>
-              </span>
-              <span class="selector-arrow">↗</span>
-            </button>
-
-            <button class="project-selector" type="button"
-              data-project="spam"
-              data-category="ai"
-              data-title="Spam Email Classifier"
-              data-type="NLP · MACHINE LEARNING"
-              data-description="An NLP-based spam classifier using Multinomial Naive Bayes and CountVectorizer to distinguish spam messages from legitimate messages."
-              data-features="Natural Language Processing|Text vectorization with CountVectorizer|Multinomial Naive Bayes classification|Spam and legitimate message classification"
-              data-tech="Python|Pandas|Scikit-learn|NLP"
-              data-link="https://codectechnologiesspam-email-classifier-gviumnssxnwdwahrfqmhqi.streamlit.app/"
-              data-link-label="LIVE DEMO"
-              data-status="Live Demo Available"
-              data-note=""
-              data-preview-address="spam-email-classifier / application"
-              data-preview-subtitle="Email Classification"
-              data-preview-stat-one-label="METHOD"
-              data-preview-stat-one-value="NLP"
-              data-preview-stat-two-label="MODEL"
-              data-preview-stat-two-value="NB"
-              data-preview-stat-three-label="TASK"
-              data-preview-stat-three-value="AI"
-              data-preview-chart-title="Text classification"
-              data-preview-bottom-title="Spam Detection"
-              data-preview-bottom-text="Message classification">
-              <span class="selector-number">05</span>
-              <span class="selector-info">
-                <strong>Spam Email Classifier</strong>
-                <small>NLP · Machine Learning</small>
-              </span>
-              <span class="selector-arrow">↗</span>
-            </button>
-
-            <button class="project-selector" type="button"
-              data-project="movie"
-              data-category="ai"
-              data-title="Movie Recommendation System"
-              data-type="RECOMMENDER SYSTEM"
-              data-description="A genre-based movie recommendation system using a dataset and content-filtering techniques with Pandas."
-              data-features="Genre-based movie recommendations|Dataset-based analysis|Content-filtering techniques|Pandas data processing"
-              data-tech="Python|Pandas"
-              data-link="https://codectechnologiesmovie-recommendation-system-gcujrbakatmxqmqxj.streamlit.app/"
-              data-link-label="LIVE DEMO"
-              data-status="Live Demo Available"
-              data-note=""
-              data-preview-address="movie-recommendation / application"
-              data-preview-subtitle="Movie Recommendations"
-              data-preview-stat-one-label="DOMAIN"
-              data-preview-stat-one-value="FILM"
-              data-preview-stat-two-label="METHOD"
-              data-preview-stat-two-value="CF"
-              data-preview-stat-three-label="DATA"
-              data-preview-stat-three-value="ML"
-              data-preview-chart-title="Recommendation overview"
-              data-preview-bottom-title="Recommendations"
-              data-preview-bottom-text="Genre-based discovery">
-              <span class="selector-number">06</span>
-              <span class="selector-info">
-                <strong>Movie Recommendation System</strong>
-                <small>Recommender System</small>
-              </span>
-              <span class="selector-arrow">↗</span>
-            </button>
-
-            <button class="project-selector" type="button"
-              data-project="student"
-              data-category="ai"
-              data-title="Student Performance Prediction"
-              data-type="MACHINE LEARNING · STREAMLIT"
-              data-description="A Streamlit application that predicts student pass/fail outcomes with confidence scoring, risk levels and personalized study plans."
-              data-features="Student pass/fail prediction|Confidence scoring|Risk level identification|Personalized study plans"
-              data-tech="Python|Streamlit|Machine Learning"
-              data-link="https://student-performance-ml-gkgnyuie9zyfjsh29whgeo.streamlit.app/"
-              data-link-label="LIVE DEMO"
-              data-status="Live Demo Available"
-              data-note=""
-              data-preview-address="student-performance / application"
-              data-preview-subtitle="Student Performance Analysis"
-              data-preview-stat-one-label="TASK"
-              data-preview-stat-one-value="ML"
-              data-preview-stat-two-label="OUTPUT"
-              data-preview-stat-two-value="RISK"
-              data-preview-stat-three-label="APP"
-              data-preview-stat-three-value="WEB"
-              data-preview-chart-title="Performance prediction"
-              data-preview-bottom-title="Study Insights"
-              data-preview-bottom-text="Performance prediction">
-              <span class="selector-number">07</span>
-              <span class="selector-info">
-                <strong>Student Performance Prediction</strong>
-                <small>Machine Learning · Streamlit</small>
-              </span>
-              <span class="selector-arrow">↗</span>
-            </button>
-
-            <button class="project-selector" type="button"
-              data-project="salary"
-              data-category="ai"
-              data-title="Salary Prediction App"
-              data-type="REGRESSION · STREAMLIT"
-              data-description="An interactive application that predicts employee salary from years of experience using Linear Regression."
-              data-features="Salary prediction|Years of experience as input|Linear Regression model|Interactive Streamlit application"
-              data-tech="Python|Pandas|Scikit-learn|Streamlit"
-              data-link="https://salarypredictor-66bhapp9oprgoyxmmpg4hkn.streamlit.app/"
-              data-link-label="LIVE DEMO"
-              data-status="Live Demo Available"
-              data-note=""
-              data-preview-address="salary-predictor / application"
-              data-preview-subtitle="Salary Prediction"
-              data-preview-stat-one-label="MODEL"
-              data-preview-stat-one-value="LR"
-              data-preview-stat-two-label="INPUT"
-              data-preview-stat-two-value="EXP"
-              data-preview-stat-three-label="APP"
-              data-preview-stat-three-value="ML"
-              data-preview-chart-title="Salary prediction overview"
-              data-preview-bottom-title="Prediction Model"
-              data-preview-bottom-text="Linear Regression">
-              <span class="selector-number">08</span>
-              <span class="selector-info">
-                <strong>Salary Prediction App</strong>
-                <small>Regression · Streamlit</small>
-              </span>
-              <span class="selector-arrow">↗</span>
-            </button>
-
-            <button class="project-selector" type="button"
-              data-project="classroom"
-              data-category="emergency"
-              data-title="Smart Classroom Automation"
-              data-type="IoT · AUTOMATION"
-              data-description="An IoT-based system that detects classroom motion and automatically controls lights and appliances based on real-time occupancy."
-              data-features="Motion detection|Classroom occupancy awareness|Automatic lighting control|Appliance automation"
-              data-tech="IoT|Automation|Sensors"
-              data-link=""
-              data-link-label=""
-              data-status="Project Showcase"
-              data-note=""
-              data-preview-address="smart-classroom / automation"
-              data-preview-subtitle="Classroom Automation"
-              data-preview-stat-one-label="SYSTEM"
-              data-preview-stat-one-value="IoT"
-              data-preview-stat-two-label="INPUT"
-              data-preview-stat-two-value="MOTION"
-              data-preview-stat-three-label="CONTROL"
-              data-preview-stat-three-value="AUTO"
-              data-preview-chart-title="Classroom occupancy"
-              data-preview-bottom-title="Smart Automation"
-              data-preview-bottom-text="Motion-based control">
-              <span class="selector-number">09</span>
-              <span class="selector-info">
-                <strong>Smart Classroom Automation</strong>
-                <small>IoT · Automation</small>
-              </span>
-              <span class="selector-arrow">↗</span>
-            </button>
-
+          <div class="project-deck-controls">
+            <button class="project-deck-control" id="project-deck-prev" type="button" aria-label="Previous project">←</button>
+            <button class="project-deck-control" id="project-deck-next" type="button" aria-label="Next project">→</button>
           </div>
         </div>
 
-        <!-- RIGHT: PROJECT DETAILS -->
-        <div class="project-showcase-details">
+        <div class="project-selector-grid" id="project-selector-grid" tabindex="0" aria-label="Interactive project card deck. Use left and right arrow keys to browse.">
 
-          <div class="project-detail-top">
-            <span class="project-detail-label" id="project-detail-category">
-              QUANTUM COMPUTING · AI FRAMEWORK
+          <!-- 01 QUANTUMINSIGHT -->
+          <button class="project-selector active" type="button"
+            data-project="quantuminsight"
+            data-category="ai"
+            data-title="QuantumInsight"
+            data-type="QUANTUM COMPUTING · AI FRAMEWORK"
+            data-description="An AI-powered quantum circuit intelligence framework that analyzes Qiskit circuits, evaluates circuit health, detects anomalies, generates optimization recommendations and provides quantum debugging insights."
+            data-features="Qiskit quantum circuit analysis|Circuit health evaluation|Anomaly detection|Optimization recommendations|Quantum debugging insights"
+            data-tech="Quantum Computing|Qiskit|AI/ML|FastAPI|Next.js"
+            data-link=""
+            data-link-label=""
+            data-status="Project Under Development"
+            data-note=""
+            data-preview-address="quantuminsight.app / overview"
+            data-preview-subtitle="Quantum Circuit Intelligence"
+            data-preview-stat-one-label="QUBITS"
+            data-preview-stat-one-value="10"
+            data-preview-stat-two-label="GATES"
+            data-preview-stat-two-value="24"
+            data-preview-stat-three-label="HEALTH"
+            data-preview-stat-three-value="AI"
+            data-preview-chart-title="Circuit analysis"
+            data-preview-bottom-title="AI Insights"
+            data-preview-bottom-text="Intelligent analysis">
+            <span class="selector-number">01</span>
+            <span class="selector-category">AI / QUANTUM</span>
+            <span class="selector-info">
+              <strong>QuantumInsight</strong>
+              <small>Quantum Circuit Intelligence</small>
             </span>
-            <span class="project-detail-number" id="project-detail-number">01 / 09</span>
-          </div>
+            <span class="selector-tech">QISKIT · AI/ML · NEXT.JS</span>
+            <span class="selector-arrow">↗</span>
+          </button>
 
-          <h3 class="project-detail-title" id="project-detail-title">
-            QuantumInsight
-          </h3>
-
-          <p class="project-detail-description" id="project-detail-description">
-            An AI-powered quantum circuit intelligence framework that analyzes
-            Qiskit circuits, evaluates circuit health, detects anomalies,
-            generates optimization recommendations and provides quantum
-            debugging insights.
-          </p>
-
-          <div class="project-detail-divider"></div>
-
-          <div class="project-detail-block">
-            <h4><span>✳</span> KEY FEATURES</h4>
-            <ul class="project-feature-list" id="project-feature-list">
-              <li>Qiskit quantum circuit analysis</li>
-              <li>Circuit health evaluation</li>
-              <li>Anomaly detection</li>
-              <li>Optimization recommendations</li>
-              <li>Quantum debugging insights</li>
-            </ul>
-          </div>
-
-          <div class="project-detail-divider"></div>
-
-          <div class="project-detail-block">
-            <h4><span>⌘</span> TECH STACK</h4>
-            <div class="project-detail-tags" id="project-detail-tags">
-              <span>Quantum Computing</span>
-              <span>Qiskit</span>
-              <span>AI/ML</span>
-              <span>FastAPI</span>
-              <span>Next.js</span>
-            </div>
-          </div>
-
-          <div class="project-detail-divider"></div>
-
-          <div class="project-detail-actions">
-            <a class="btn primary project-primary-link" id="project-primary-link"
-              href="#" target="_blank" rel="noopener noreferrer" hidden>
-              VIEW LIVE PROJECT ↗
-            </a>
-
-            <span class="project-status" id="project-status">
-              Project Under Development
+          <!-- 02 RESQROUTE -->
+          <button class="project-selector" type="button"
+            data-project="resqroute"
+            data-category="emergency"
+            data-title="ResQRoute AI"
+            data-type="EMERGENCY RESPONSE · INTELLIGENT ROUTING"
+            data-description="A smart ambulance coordination and routing simulation platform designed to demonstrate emergency request management, intelligent resource matching, driver assignment, location updates and route visualization."
+            data-features="Emergency request management|Intelligent resource matching|Driver assignment|Location updates|Route visualization"
+            data-tech="Next.js|React|TypeScript|FastAPI|PostgreSQL|Leaflet|OSRM"
+            data-link="https://resqroute-ai.vercel.app/"
+            data-link-label="LIVE DEMO"
+            data-status="Live Demo Available"
+            data-note="Research and simulation prototype. Not intended for real emergency dispatch."
+            data-preview-address="resqroute-ai.vercel.app / dashboard"
+            data-preview-subtitle="Emergency Response Coordination"
+            data-preview-stat-one-label="PLATFORM"
+            data-preview-stat-one-value="AI"
+            data-preview-stat-two-label="ROUTING"
+            data-preview-stat-two-value="GIS"
+            data-preview-stat-three-label="MODE"
+            data-preview-stat-three-value="SIM"
+            data-preview-chart-title="Route visualization"
+            data-preview-bottom-title="Resource Matching"
+            data-preview-bottom-text="Emergency simulation">
+            <span class="selector-number">02</span>
+            <span class="selector-category">EMERGENCY / AI</span>
+            <span class="selector-info">
+              <strong>ResQRoute AI</strong>
+              <small>Smart Ambulance Coordination</small>
             </span>
-          </div>
+            <span class="selector-tech">NEXT.JS · FASTAPI · LEAFLET</span>
+            <span class="selector-arrow">↗</span>
+          </button>
 
-          <p class="project-note" id="project-note" hidden></p>
+          <!-- 03 KANOON AI -->
+          <button class="project-selector" type="button"
+            data-project="kanoon"
+            data-category="ai"
+            data-title="KANOON AI"
+            data-type="LEGAL TECHNOLOGY · ARTIFICIAL INTELLIGENCE"
+            data-description="An AI-powered Indian legal assistance platform designed to make legal information more accessible through an approachable digital experience."
+            data-features="Indian legal information access|AI-powered legal assistance concept|Accessible digital experience|Legal technology exploration"
+            data-tech="AI|Indian Law|Cloudflare Workers|Supabase"
+            data-link=""
+            data-link-label=""
+            data-status="Project Showcase"
+            data-note=""
+            data-preview-address="kanoon-ai / legal assistance"
+            data-preview-subtitle="Indian Legal Assistance"
+            data-preview-stat-one-label="DOMAIN"
+            data-preview-stat-one-value="LAW"
+            data-preview-stat-two-label="PLATFORM"
+            data-preview-stat-two-value="AI"
+            data-preview-stat-three-label="ACCESS"
+            data-preview-stat-three-value="WEB"
+            data-preview-chart-title="Legal assistance platform"
+            data-preview-bottom-title="Legal Technology"
+            data-preview-bottom-text="Accessible information">
+            <span class="selector-number">03</span>
+            <span class="selector-category">LEGAL TECHNOLOGY</span>
+            <span class="selector-info">
+              <strong>KANOON AI</strong>
+              <small>Indian Legal Assistance</small>
+            </span>
+            <span class="selector-tech">AI · INDIAN LAW · SUPABASE</span>
+            <span class="selector-arrow">↗</span>
+          </button>
 
-          <p class="project-detail-hint">
-            Select another project from the list to explore its details.
-          </p>
+          <!-- 04 FINANCE TRACKER -->
+          <button class="project-selector" type="button"
+            data-project="finance"
+            data-category="web"
+            data-title="Personal Finance Tracker"
+            data-type="WEB APPLICATION"
+            data-description="A website for tracking income and expenses with systematic management of personal finances, assets and liabilities."
+            data-features="Income tracking|Expense tracking|Personal finance management|Assets and liabilities management"
+            data-tech="Web Development|Finance"
+            data-link="https://financeflow.free.je/"
+            data-link-label="LIVE DEMO"
+            data-status="Live Demo Available"
+            data-note=""
+            data-preview-address="financeflow.free.je / dashboard"
+            data-preview-subtitle="Personal Finance Management"
+            data-preview-stat-one-label="TRACKING"
+            data-preview-stat-one-value="IN"
+            data-preview-stat-two-label="EXPENSES"
+            data-preview-stat-two-value="OUT"
+            data-preview-stat-three-label="FINANCE"
+            data-preview-stat-three-value="WEB"
+            data-preview-chart-title="Financial overview"
+            data-preview-bottom-title="Finance Tracker"
+            data-preview-bottom-text="Income and expenses">
+            <span class="selector-number">04</span>
+            <span class="selector-category">WEB APPLICATION</span>
+            <span class="selector-info">
+              <strong>Personal Finance Tracker</strong>
+              <small>Personal Finance Management</small>
+            </span>
+            <span class="selector-tech">WEB DEVELOPMENT · FINANCE</span>
+            <span class="selector-arrow">↗</span>
+          </button>
+
+          <!-- 05 SPAM CLASSIFIER -->
+          <button class="project-selector" type="button"
+            data-project="spam"
+            data-category="ai"
+            data-title="Spam Email Classifier"
+            data-type="NLP · MACHINE LEARNING"
+            data-description="An NLP-based spam classifier using Multinomial Naive Bayes and CountVectorizer to distinguish spam messages from legitimate messages."
+            data-features="Natural Language Processing|Text vectorization with CountVectorizer|Multinomial Naive Bayes classification|Spam and legitimate message classification"
+            data-tech="Python|Pandas|Scikit-learn|NLP"
+            data-link="https://codectechnologiesspam-email-classifier-gviumnssxnwdwahrfqmhqi.streamlit.app/"
+            data-link-label="LIVE DEMO"
+            data-status="Live Demo Available"
+            data-note=""
+            data-preview-address="spam-email-classifier / application"
+            data-preview-subtitle="Email Classification"
+            data-preview-stat-one-label="METHOD"
+            data-preview-stat-one-value="NLP"
+            data-preview-stat-two-label="MODEL"
+            data-preview-stat-two-value="NB"
+            data-preview-stat-three-label="TASK"
+            data-preview-stat-three-value="AI"
+            data-preview-chart-title="Text classification"
+            data-preview-bottom-title="Spam Detection"
+            data-preview-bottom-text="Message classification">
+            <span class="selector-number">05</span>
+            <span class="selector-category">MACHINE LEARNING</span>
+            <span class="selector-info">
+              <strong>Spam Email Classifier</strong>
+              <small>Intelligent Email Classification</small>
+            </span>
+            <span class="selector-tech">PYTHON · NLP · SCIKIT-LEARN</span>
+            <span class="selector-arrow">↗</span>
+          </button>
+
+          <!-- 06 MOVIE RECOMMENDATION -->
+          <button class="project-selector" type="button"
+            data-project="movie"
+            data-category="ai"
+            data-title="Movie Recommendation System"
+            data-type="RECOMMENDER SYSTEM"
+            data-description="A genre-based movie recommendation system using a dataset and content-filtering techniques with Pandas."
+            data-features="Genre-based movie recommendations|Dataset-based analysis|Content-filtering techniques|Pandas data processing"
+            data-tech="Python|Pandas"
+            data-link="https://codectechnologiesmovie-recommendation-system-gcujrbakatmxqmqxj.streamlit.app/"
+            data-link-label="LIVE DEMO"
+            data-status="Live Demo Available"
+            data-note=""
+            data-preview-address="movie-recommendation / application"
+            data-preview-subtitle="Movie Recommendations"
+            data-preview-stat-one-label="DOMAIN"
+            data-preview-stat-one-value="FILM"
+            data-preview-stat-two-label="METHOD"
+            data-preview-stat-two-value="CF"
+            data-preview-stat-three-label="DATA"
+            data-preview-stat-three-value="ML"
+            data-preview-chart-title="Recommendation overview"
+            data-preview-bottom-title="Recommendations"
+            data-preview-bottom-text="Genre-based discovery">
+            <span class="selector-number">06</span>
+            <span class="selector-category">AI / RECOMMENDER</span>
+            <span class="selector-info">
+              <strong>Movie Recommendation System</strong>
+              <small>Personalized Movie Discovery</small>
+            </span>
+            <span class="selector-tech">PYTHON · PANDAS</span>
+            <span class="selector-arrow">↗</span>
+          </button>
+
+          <!-- 07 STUDENT PERFORMANCE -->
+          <button class="project-selector" type="button"
+            data-project="student"
+            data-category="ai"
+            data-title="Student Performance Prediction"
+            data-type="MACHINE LEARNING · STREAMLIT"
+            data-description="A Streamlit application that predicts student pass/fail outcomes with confidence scoring, risk levels and personalized study plans."
+            data-features="Student pass/fail prediction|Confidence scoring|Risk level identification|Personalized study plans"
+            data-tech="Python|Streamlit|Machine Learning"
+            data-link="https://student-performance-ml-gkgnyuie9zyfjsh29whgeo.streamlit.app/"
+            data-link-label="LIVE DEMO"
+            data-status="Live Demo Available"
+            data-note=""
+            data-preview-address="student-performance / application"
+            data-preview-subtitle="Student Performance Analysis"
+            data-preview-stat-one-label="TASK"
+            data-preview-stat-one-value="ML"
+            data-preview-stat-two-label="OUTPUT"
+            data-preview-stat-two-value="RISK"
+            data-preview-stat-three-label="APP"
+            data-preview-stat-three-value="WEB"
+            data-preview-chart-title="Performance prediction"
+            data-preview-bottom-title="Study Insights"
+            data-preview-bottom-text="Performance prediction">
+            <span class="selector-number">07</span>
+            <span class="selector-category">PREDICTIVE ANALYTICS</span>
+            <span class="selector-info">
+              <strong>Student Performance Prediction</strong>
+              <small>Student Outcome Analysis</small>
+            </span>
+            <span class="selector-tech">PYTHON · STREAMLIT · ML</span>
+            <span class="selector-arrow">↗</span>
+          </button>
+
+          <!-- 08 SALARY PREDICTION -->
+          <button class="project-selector" type="button"
+            data-project="salary"
+            data-category="ai"
+            data-title="Salary Prediction App"
+            data-type="REGRESSION · STREAMLIT"
+            data-description="An interactive application that predicts employee salary from years of experience using Linear Regression."
+            data-features="Salary prediction|Years of experience as input|Linear Regression model|Interactive Streamlit application"
+            data-tech="Python|Pandas|Scikit-learn|Streamlit"
+            data-link="https://salarypredictor-66bhapp9oprgoyxmmpg4hkn.streamlit.app/"
+            data-link-label="LIVE DEMO"
+            data-status="Live Demo Available"
+            data-note=""
+            data-preview-address="salary-predictor / application"
+            data-preview-subtitle="Salary Prediction"
+            data-preview-stat-one-label="MODEL"
+            data-preview-stat-one-value="LR"
+            data-preview-stat-two-label="INPUT"
+            data-preview-stat-two-value="EXP"
+            data-preview-stat-three-label="APP"
+            data-preview-stat-three-value="ML"
+            data-preview-chart-title="Salary prediction overview"
+            data-preview-bottom-title="Prediction Model"
+            data-preview-bottom-text="Linear Regression">
+            <span class="selector-number">08</span>
+            <span class="selector-category">MACHINE LEARNING</span>
+            <span class="selector-info">
+              <strong>Salary Prediction App</strong>
+              <small>Experience-Based Prediction</small>
+            </span>
+            <span class="selector-tech">PYTHON · PANDAS · SCIKIT-LEARN</span>
+            <span class="selector-arrow">↗</span>
+          </button>
+
+          <!-- 09 SMART CLASSROOM -->
+          <button class="project-selector" type="button"
+            data-project="classroom"
+            data-category="emergency"
+            data-title="Smart Classroom Automation"
+            data-type="IoT · AUTOMATION"
+            data-description="An IoT-based system that detects classroom motion and automatically controls lights and appliances based on real-time occupancy."
+            data-features="Motion detection|Classroom occupancy awareness|Automatic lighting control|Appliance automation"
+            data-tech="IoT|Automation|Sensors"
+            data-link=""
+            data-link-label=""
+            data-status="Project Showcase"
+            data-note=""
+            data-preview-address="smart-classroom / automation"
+            data-preview-subtitle="Classroom Automation"
+            data-preview-stat-one-label="SYSTEM"
+            data-preview-stat-one-value="IoT"
+            data-preview-stat-two-label="INPUT"
+            data-preview-stat-two-value="MOTION"
+            data-preview-stat-three-label="CONTROL"
+            data-preview-stat-three-value="AUTO"
+            data-preview-chart-title="Classroom occupancy"
+            data-preview-bottom-title="Smart Automation"
+            data-preview-bottom-text="Motion-based control">
+            <span class="selector-number">09</span>
+            <span class="selector-category">IoT / AUTOMATION</span>
+            <span class="selector-info">
+              <strong>Smart Classroom Automation</strong>
+              <small>Intelligent Classroom Control</small>
+            </span>
+            <span class="selector-tech">IoT · SENSORS · AUTOMATION</span>
+            <span class="selector-arrow">↗</span>
+          </button>
 
         </div>
+
+        <div class="project-deck-instructions">
+          <span>←</span> USE THE ARROWS OR SELECT A CARD <span>→</span>
+        </div>
+      </div>
+
+      <!-- HIDDEN LEGACY PROJECT ELEMENTS
+           Retained for compatibility with the existing project JavaScript.
+           These elements are not displayed as a dashboard. -->
+      <div hidden aria-hidden="true">
+        <div id="project-preview">
+          <span id="project-preview-address"></span>
+          <span id="project-preview-brand"></span>
+          <span id="project-preview-title"></span>
+          <span id="project-preview-subtitle"></span>
+          <span id="preview-stat-one-label"></span>
+          <span id="preview-stat-one-value"></span>
+          <span id="preview-stat-two-label"></span>
+          <span id="preview-stat-two-value"></span>
+          <span id="preview-stat-three-label"></span>
+          <span id="preview-stat-three-value"></span>
+          <span id="project-preview-chart-title"></span>
+          <span id="project-preview-bottom-title"></span>
+          <span id="project-preview-bottom-text"></span>
+          <span id="project-preview-status"></span>
+        </div>
+
+        <span id="project-detail-category"></span>
+        <span id="project-detail-number"></span>
+        <span id="project-detail-title"></span>
+        <span id="project-detail-description"></span>
+        <ul id="project-feature-list"></ul>
+        <div id="project-detail-tags"></div>
+        <a id="project-primary-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <span id="project-status"></span>
+        <p id="project-note"></p>
       </div>
 
       <div class="projects-footer reveal">
         <p>Interested in exploring more of my work?</p>
         <a class="btn ghost" href="https://github.com/MohammadBilalShaikh9922" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
       </div>
-
     </section>
 
     <!-- SKILLS & TECHNICAL STACK -->
@@ -757,8 +595,6 @@
         </aside>
 
         <div class="skills-content">
-
-          <!-- PROGRAMMING -->
           <article class="skill-panel active" data-panel="programming">
             <p class="skill-panel-label">DOMAIN 01 / DEVELOPMENT</p>
             <h3>Programming & Web Development</h3>
@@ -786,7 +622,6 @@
             </div>
           </article>
 
-          <!-- AI & MACHINE LEARNING -->
           <article class="skill-panel" data-panel="ai" hidden>
             <p class="skill-panel-label">DOMAIN 02 / INTELLIGENCE</p>
             <h3>Artificial Intelligence & Machine Learning</h3>
@@ -815,7 +650,6 @@
             </div>
           </article>
 
-          <!-- BACKEND & DATABASES -->
           <article class="skill-panel" data-panel="backend" hidden>
             <p class="skill-panel-label">DOMAIN 03 / SERVER & DATA</p>
             <h3>Backend & Databases</h3>
@@ -840,7 +674,6 @@
             </div>
           </article>
 
-          <!-- TOOLS & PLATFORMS -->
           <article class="skill-panel" data-panel="tools" hidden>
             <p class="skill-panel-label">DOMAIN 04 / ENGINEERING</p>
             <h3>Tools & Platforms</h3>
@@ -867,7 +700,6 @@
             </div>
           </article>
 
-          <!-- PROFESSIONAL SKILLS -->
           <article class="skill-panel" data-panel="professional" hidden>
             <p class="skill-panel-label">DOMAIN 05 / COLLABORATION</p>
             <h3>Professional Skills</h3>
@@ -884,7 +716,6 @@
               <div class="skill-tech"><span>PR</span><strong>Presentation Skills</strong></div>
             </div>
           </article>
-
         </div>
       </div>
 
@@ -998,7 +829,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- FOOTER -->
