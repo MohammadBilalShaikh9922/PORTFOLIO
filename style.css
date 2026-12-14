@@ -5328,13 +5328,15 @@ button:focus-visible {
 }
 
 
-/* ALL PROJECT CARDS — DARKER CATEGORY LABELS */
+
+/* ALL PROJECT CARDS — DARK EMERALD CATEGORY LABELS */
 
 .project-selector .selector-category,
 .project-selector.is-active .selector-category,
 .project-selector.is-prev .selector-category,
 .project-selector.is-next .selector-category {
-  color: #718579 !important;
-  font-weight: 600;
-  opacity: 1;
+  color: #168653 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
 }
