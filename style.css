@@ -5243,3 +5243,44 @@ button:focus-visible {
     animation: none !important;
   }
 }
+
+
+/* PROJECT CARDS — IMPROVE TEXT READABILITY */
+
+.project-selector .selector-number {
+  color: #34d399;
+}
+
+.project-selector .selector-category {
+  color: #b7c9bd;
+}
+
+.project-selector .selector-info strong {
+  color: #f4fff7;
+}
+
+.project-selector .selector-info small {
+  color: #c5d5ca;
+}
+
+.project-selector .selector-tech {
+  color: #6ee7a5;
+}
+
+/* Improve text visibility on side cards */
+.project-selector.is-prev,
+.project-selector.is-next {
+  opacity: 0.9;
+  filter: brightness(0.9);
+}
+
+.project-selector.is-prev .selector-info strong,
+.project-selector.is-next .selector-info strong {
+  color: #e8f5ec;
+}
+
+.project-selector.is-prev .selector-info small,
+.project-selector.is-next .selector-info small {
+  color: #c0d0c5;
+}
+
