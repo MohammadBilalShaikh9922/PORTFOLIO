@@ -5340,3 +5340,34 @@ button:focus-visible {
   opacity: 1 !important;
   text-shadow: none !important;
 }
+
+
+/* PROJECT CARDS — WHITE CATEGORY + NEON GREEN NUMBERS */
+
+/* Category labels */
+.project-selector .selector-category {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+/* Project numbers */
+.project-selector .selector-number {
+  color: #00ff91 !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: 0 0 10px rgba(0, 255, 145, 0.35);
+}
+
+/* Ensure consistent styling on every card */
+.project-selector.is-active .selector-category,
+.project-selector.is-prev .selector-category,
+.project-selector.is-next .selector-category {
+  color: #ffffff !important;
+}
+
+.project-selector.is-active .selector-number,
+.project-selector.is-prev .selector-number,
+.project-selector.is-next .selector-number {
+  color: #00ff91 !important;
+}
