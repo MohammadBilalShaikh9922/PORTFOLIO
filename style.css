@@ -5741,3 +5741,144 @@ button:focus-visible {
     animation: none;
   }
 }
+
+
+/* =========================================================
+   TECHNOLOGY SHOWCASE — INFINITE HORIZONTAL LOGO LOOP
+   ========================================================= */
+
+.technology-showcase {
+  width: 100%;
+  overflow: hidden;
+}
+
+.tech-loop-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  margin: 55px auto 20px;
+  padding: 25px 0;
+}
+
+/* Smooth edge fade */
+.tech-loop-container::before,
+.tech-loop-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 100px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tech-loop-container::before {
+  left: 0;
+  background: linear-gradient(to right, #080b09, transparent);
+}
+
+.tech-loop-container::after {
+  right: 0;
+  background: linear-gradient(to left, #080b09, transparent);
+}
+
+/* Moving track */
+.tech-loop-track {
+  display: flex;
+  width: max-content;
+  animation: technologyLoop 45s linear infinite;
+  will-change: transform;
+}
+
+/* Each identical logo group */
+.tech-loop-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+/* Individual logo cards */
+.tech-loop-logo {
+  width: 92px;
+  height: 92px;
+  flex: 0 0 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(0, 255, 145, 0.13);
+  border-radius: 18px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tech-loop-logo img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.tech-loop-logo:hover {
+  transform: translateY(-8px);
+  border-color: #00ff91;
+  background: rgba(0, 255, 145, 0.09);
+  box-shadow: 0 0 24px rgba(0, 255, 145, 0.16);
+}
+
+.tech-loop-logo:hover img {
+  transform: scale(1.15);
+}
+
+/* Right-to-left seamless movement */
+@keyframes technologyLoop {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause when hovering over the showcase */
+.tech-loop-container:hover .tech-loop-track {
+  animation-play-state: paused;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tech-loop-group {
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .tech-loop-logo {
+    width: 72px;
+    height: 72px;
+    flex-basis: 72px;
+    border-radius: 14px;
+  }
+
+  .tech-loop-logo img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tech-loop-container::before,
+  .tech-loop-container::after {
+    width: 35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-loop-track {
+    animation: none;
+  }
+}
