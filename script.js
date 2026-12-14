@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   menuToggle?.addEventListener("click", () => {
     const isOpen = nav?.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+    menuToggle?.setAttribute("aria-expanded", String(Boolean(isOpen)));
   });
 
   nav?.querySelectorAll("a").forEach(link => {
@@ -33,11 +33,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape") {
+      closeMenu();
+    }
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) closeMenu();
+    if (window.innerWidth > 900) {
+      closeMenu();
+    }
   });
 
 
@@ -48,39 +52,76 @@ document.addEventListener("DOMContentLoaded", () => {
   const skillTabs = document.querySelectorAll(".skill-tab");
   const skillPanels = document.querySelectorAll(".skill-panel");
 
+  function activateSkill(selectedSkill) {
+    skillTabs.forEach(tab => {
+      const isActive = tab.dataset.skill === selectedSkill;
+
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+    });
+
+    skillPanels.forEach(panel => {
+      const isActive = panel.dataset.panel === selectedSkill;
+
+      panel.classList.toggle("active", isActive);
+      panel.hidden = !isActive;
+    });
+  }
+
   skillTabs.forEach(tab => {
     tab.addEventListener("click", () => {
-      const selectedSkill = tab.dataset.skill;
-
-      skillTabs.forEach(item => {
-        const active = item === tab;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-selected", String(active));
-      });
-
-      skillPanels.forEach(panel => {
-        const active = panel.dataset.panel === selectedSkill;
-        panel.classList.toggle("active", active);
-        panel.hidden = !active;
-      });
+      activateSkill(tab.dataset.skill);
     });
   });
+
+  // Ensure the first skill category is active on page load.
+  const initiallyActiveTab =
+    document.querySelector(".skill-tab.active") || skillTabs[0];
+
+  if (initiallyActiveTab) {
+    activateSkill(initiallyActiveTab.dataset.skill);
+  }
 
 
   /* =====================================================
      3. CERTIFICATE DATA AND GALLERY
   ===================================================== */
 
-  const certificateGrid = document.getElementById("certificate-grid");
-  const certificateCount = document.querySelector(".certificate-count");
-  const certificateViewport = document.getElementById("certificate-viewport");
-  const previousButton = document.getElementById("certificate-prev");
-  const nextButton = document.getElementById("certificate-next");
-  const progressBar = document.getElementById("certificate-progress-bar");
-  const positionLabel = document.getElementById("certificate-position");
+  const certificateGrid =
+    document.getElementById("certificate-grid");
+
+  const certificateCount =
+    document.querySelector(".certificate-count");
+
+  const certificateViewport =
+    document.getElementById("certificate-viewport");
+
+  const previousButton =
+    document.getElementById("certificate-prev");
+
+  const nextButton =
+    document.getElementById("certificate-next");
+
+  const progressBar =
+    document.getElementById("certificate-progress-bar");
+
+  const progressContainer =
+    document.querySelector(".certificate-progress");
+
+  const positionLabel =
+    document.getElementById("certificate-position");
 
   let certificateCards = [];
   let currentCertificate = 0;
+
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  let dragDistance = 0;
+  let suppressNextClick = false;
+
+  let scrollTimeout = null;
+  let carouselInitialized = false;
 
   const escapeHTML = value => {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -107,16 +148,20 @@ document.addEventListener("DOMContentLoaded", () => {
     return `assets/assets/${value}`;
   };
 
+
   async function loadCertificates() {
     if (!certificateGrid) return;
 
     try {
-      const response = await fetch("/assets/assets/certificates.json", {
-        cache: "no-cache"
-      });
+      const response = await fetch(
+        "/assets/assets/certificates.json",
+        { cache: "no-cache" }
+      );
 
       if (!response.ok) {
-        throw new Error(`Certificate request failed: ${response.status}`);
+        throw new Error(
+          `Certificate request failed: ${response.status}`
+        );
       }
 
       const certificates = await response.json();
@@ -130,10 +175,17 @@ document.addEventListener("DOMContentLoaded", () => {
       certificates.forEach(certificate => {
         const title = escapeHTML(certificate.title);
         const issuer = escapeHTML(certificate.issuer);
+
         const filePath = safeAssetPath(certificate.file);
         const previewPath = safeAssetPath(certificate.preview);
 
-        if (!title || !filePath || !previewPath) return;
+        if (!title || !filePath || !previewPath) {
+          console.warn(
+            "Skipping invalid certificate entry:",
+            certificate
+          );
+          return;
+        }
 
         const card = document.createElement("article");
         card.className = "certificate-card";
@@ -180,12 +232,26 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       if (!certificateCards.length) {
-        throw new Error("No valid certificate cards could be displayed.");
+        throw new Error(
+          "No valid certificate cards could be displayed."
+        );
       }
 
       if (certificateCount) {
         certificateCount.textContent =
           `${certificateCards.length} CERTIFICATES`;
+      }
+
+      if (positionLabel) {
+        positionLabel.textContent =
+          `01 / ${String(certificateCards.length).padStart(2, "0")}`;
+      }
+
+      if (progressContainer) {
+        progressContainer.setAttribute(
+          "aria-valuemax",
+          String(certificateCards.length)
+        );
       }
 
       initializeCertificateCarousel();
@@ -199,6 +265,13 @@ document.addEventListener("DOMContentLoaded", () => {
           assets/assets/certificates.json and the certificate files.
         </p>
       `;
+
+      if (positionLabel) {
+        positionLabel.textContent = "00 / 00";
+      }
+
+      if (previousButton) previousButton.disabled = true;
+      if (nextButton) nextButton.disabled = true;
     }
   }
 
@@ -208,8 +281,15 @@ document.addEventListener("DOMContentLoaded", () => {
   ===================================================== */
 
   function initializeCertificateCarousel() {
-    if (!certificateViewport || !certificateCards.length) return;
+    if (
+      !certificateViewport ||
+      !certificateCards.length ||
+      carouselInitialized
+    ) {
+      return;
+    }
 
+    carouselInitialized = true;
     currentCertificate = 0;
 
     updateCertificateCarousel();
@@ -222,6 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
       showCertificate(currentCertificate + 1);
     });
 
+    // Keyboard navigation.
     certificateViewport.addEventListener("keydown", event => {
       if (event.key === "ArrowRight") {
         event.preventDefault();
@@ -234,30 +315,29 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    let scrollTimeout;
+    // Update active certificate when the user scrolls or swipes.
+    certificateViewport.addEventListener(
+      "scroll",
+      () => {
+        clearTimeout(scrollTimeout);
 
-    certificateViewport.addEventListener("scroll", () => {
-      clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          updateCurrentFromScroll();
+        }, 80);
+      },
+      { passive: true }
+    );
 
-      scrollTimeout = setTimeout(() => {
-        updateCurrentFromScroll();
-      }, 80);
-    }, { passive: true });
-
-    // Mouse dragging on desktop
-
-    let isDragging = false;
-    let startX = 0;
-    let startScrollLeft = 0;
-    let dragDistance = 0;
-
+    // Desktop mouse dragging.
     certificateViewport.addEventListener("pointerdown", event => {
-      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      if (event.pointerType !== "mouse" || event.button !== 0) {
+        return;
+      }
 
       isDragging = true;
       dragDistance = 0;
-      startX = event.clientX;
-      startScrollLeft = certificateViewport.scrollLeft;
+      dragStartX = event.clientX;
+      dragStartScroll = certificateViewport.scrollLeft;
 
       certificateViewport.classList.add("is-dragging");
     });
@@ -265,41 +345,57 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("pointermove", event => {
       if (!isDragging) return;
 
-      const distance = event.clientX - startX;
-      dragDistance = Math.max(dragDistance, Math.abs(distance));
+      const distance = event.clientX - dragStartX;
+
+      dragDistance = Math.max(
+        dragDistance,
+        Math.abs(distance)
+      );
 
       certificateViewport.scrollLeft =
-        startScrollLeft - distance;
+        dragStartScroll - distance;
     });
 
-    window.addEventListener("pointerup", () => {
+    const stopDragging = () => {
       if (!isDragging) return;
 
       isDragging = false;
+
       certificateViewport.classList.remove("is-dragging");
 
       if (dragDistance > 5) {
+        suppressNextClick = true;
         updateCurrentFromScroll();
       }
-    });
+    };
 
-    certificateViewport.addEventListener("click", event => {
-      if (dragDistance > 5) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
+    window.addEventListener("pointerup", stopDragging);
+    window.addEventListener("pointercancel", stopDragging);
 
-      dragDistance = 0;
-    }, true);
+    // Prevent accidental opening of a certificate after dragging.
+    certificateViewport.addEventListener(
+      "click",
+      event => {
+        if (suppressNextClick) {
+          event.preventDefault();
+          event.stopPropagation();
+          suppressNextClick = false;
+        }
+      },
+      true
+    );
 
+    // Keep the active certificate correctly positioned after resizing.
     window.addEventListener("resize", () => {
-      updateCertificateCarousel();
+      showCertificate(currentCertificate, "auto");
     });
   }
 
 
-  function showCertificate(index) {
-    if (!certificateCards.length) return;
+  function showCertificate(index, behavior) {
+    if (!certificateCards.length || !certificateViewport) {
+      return;
+    }
 
     currentCertificate = Math.max(
       0,
@@ -308,11 +404,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const card = certificateCards[currentCertificate];
 
+    const cardRect = card.getBoundingClientRect();
+    const viewportRect = certificateViewport.getBoundingClientRect();
+
+    const cardLeft =
+      cardRect.left -
+      viewportRect.left +
+      certificateViewport.scrollLeft;
+
+    const centeredPosition =
+      cardLeft -
+      (certificateViewport.clientWidth - card.clientWidth) / 2;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     certificateViewport.scrollTo({
-      left: card.offsetLeft - certificateViewport.offsetLeft,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth"
+      left: Math.max(0, centeredPosition),
+      behavior: behavior || (reducedMotion ? "auto" : "smooth")
     });
 
     updateCertificateCarousel();
@@ -320,7 +430,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   function updateCurrentFromScroll() {
-    if (!certificateCards.length) return;
+    if (
+      !certificateCards.length ||
+      !certificateViewport
+    ) {
+      return;
+    }
 
     const viewportCenter =
       certificateViewport.getBoundingClientRect().left +
@@ -331,6 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     certificateCards.forEach((card, index) => {
       const rect = card.getBoundingClientRect();
+
       const cardCenter = rect.left + rect.width / 2;
       const distance = Math.abs(viewportCenter - cardCenter);
 
@@ -341,6 +457,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     currentCertificate = closestIndex;
+
     updateCertificateCarousel();
   }
 
@@ -356,8 +473,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (progressBar) {
-      progressBar.style.width =
-        `${((currentCertificate + 1) / total) * 100}%`;
+      const progress =
+        ((currentCertificate + 1) / total) * 100;
+
+      progressBar.style.width = `${progress}%`;
+    }
+
+    if (progressContainer) {
+      progressContainer.setAttribute(
+        "aria-valuenow",
+        String(currentCertificate + 1)
+      );
     }
 
     if (previousButton) {
@@ -365,13 +491,18 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (nextButton) {
-      nextButton.disabled = currentCertificate === total - 1;
+      nextButton.disabled =
+        currentCertificate === total - 1;
     }
 
     certificateCards.forEach((card, index) => {
-      card.classList.toggle("is-active", index === currentCertificate);
+      card.classList.toggle(
+        "is-active",
+        index === currentCertificate
+      );
     });
   }
+
 
   loadCertificates();
 
@@ -380,7 +511,8 @@ document.addEventListener("DOMContentLoaded", () => {
      5. SCROLL REVEAL ANIMATIONS
   ===================================================== */
 
-  const revealElements = document.querySelectorAll(".reveal");
+  const revealElements =
+    document.querySelectorAll(".reveal");
 
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
@@ -398,6 +530,7 @@ document.addEventListener("DOMContentLoaded", () => {
     revealElements.forEach(element => {
       revealObserver.observe(element);
     });
+
   } else {
     revealElements.forEach(element => {
       element.classList.add("visible");
@@ -414,12 +547,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const updateBackTop = () => {
     if (!backTop) return;
 
-    backTop.classList.toggle("visible", window.scrollY > 450);
+    backTop.classList.toggle(
+      "visible",
+      window.scrollY > 450
+    );
   };
 
-  window.addEventListener("scroll", updateBackTop, {
-    passive: true
-  });
+  window.addEventListener(
+    "scroll",
+    updateBackTop,
+    { passive: true }
+  );
 
   updateBackTop();
 
@@ -428,7 +566,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.scrollTo({
       top: 0,
-      behavior: "smooth"
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+        ? "auto"
+        : "smooth"
     });
   });
 
@@ -470,8 +612,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       event.preventDefault();
 
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
       target.scrollIntoView({
-        behavior: "smooth",
+        behavior: reducedMotion ? "auto" : "smooth",
         block: "start"
       });
     });
@@ -482,7 +628,9 @@ document.addEventListener("DOMContentLoaded", () => {
      10. REDUCED MOTION SUPPORT
   ===================================================== */
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
     document.documentElement.classList.add("reduced-motion");
   }
 
