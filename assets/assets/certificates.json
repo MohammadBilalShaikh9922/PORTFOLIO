@@ -1,0 +1,86 @@
+[
+  {
+    "title": "Getting Started with Artificial Intelligence",
+    "issuer": "IBM SkillsBuild",
+    "file": "certificates/getting-started-with-artificial-intelligence.pdf",
+    "preview": "previews/getting-started-with-artificial-intelligence.jpg"
+  },
+  {
+    "title": "What is Open Source?",
+    "issuer": "IBM SkillsBuild",
+    "file": "certificates/what-is-open-source.pdf",
+    "preview": "previews/what-is-open-source.jpg"
+  },
+  {
+    "title": "MySQL for Beginners",
+    "issuer": "Alison",
+    "file": "certificates/mysql-for-beginners.jpeg",
+    "preview": "previews/mysql-for-beginners.jpg"
+  },
+  {
+    "title": "Introduction to Agentic AI on AWS",
+    "issuer": "AWS Training & Certification",
+    "file": "certificates/introduction-to-agentic-ai-on-aws.pdf",
+    "preview": "previews/introduction-to-agentic-ai-on-aws.jpg"
+  },
+  {
+    "title": "GitHub Tutorial: Beginner’s Training Guide",
+    "issuer": "IBM SkillsBuild",
+    "file": "certificates/github-tutorial-beginners-training-guide.pdf",
+    "preview": "previews/github-tutorial-beginners-training-guide.jpg"
+  },
+  {
+    "title": "Introduction to AWS Cloud Game Development",
+    "issuer": "AWS Training & Certification",
+    "file": "certificates/introduction-to-aws-cloud-game-development.pdf",
+    "preview": "previews/introduction-to-aws-cloud-game-development.jpg"
+  },
+  {
+    "title": "HTML5 & CSS3 Complete Course: Build Websites like a Pro",
+    "issuer": "Udemy",
+    "file": "certificates/html5-css3-complete-course-build-websites-like-a-pro.pdf",
+    "preview": "previews/html5-css3-complete-course-build-websites-like-a-pro.jpg"
+  },
+  {
+    "title": "Web Development Basics",
+    "issuer": "IBM SkillsBuild",
+    "file": "certificates/web-development-basics.pdf",
+    "preview": "previews/web-development-basics.jpg"
+  },
+  {
+    "title": "Earn it! Accept it! Share it!",
+    "issuer": "IBM SkillsBuild",
+    "file": "certificates/earn-it-accept-it-share-it.pdf",
+    "preview": "previews/earn-it-accept-it-share-it.jpg"
+  },
+  {
+    "title": "Introduction to Artificial Intelligence",
+    "issuer": "IBM SkillsBuild",
+    "file": "certificates/introduction-to-artificial-intelligence.pdf",
+    "preview": "previews/introduction-to-artificial-intelligence.jpg"
+  },
+  {
+    "title": "Getting Started with AWS Cloud Essentials",
+    "issuer": "AWS Training & Certification",
+    "file": "certificates/getting-started-with-aws-cloud-essentials.pdf",
+    "preview": "previews/getting-started-with-aws-cloud-essentials.jpg"
+  },
+  {
+    "title": "Introduction to Large Language Models",
+    "issuer": "IBM SkillsBuild",
+    "file": "certificates/introduction-to-large-language-models.pdf",
+    "preview": "previews/introduction-to-large-language-models.jpg"
+  },
+  {
+    "title": "Mastering the Art of Prompting",
+    "issuer": "IBM SkillsBuild",
+    "file": "certificates/mastering-the-art-of-prompting.pdf",
+    "preview": "previews/mastering-the-art-of-prompting.jpg"
+  },
+  {
+    "title": "SQL (Basic)",
+    "issuer": "HackerRank",
+    "file": "certificates/sql-basic-hackerrank.pdf",
+    "preview": "previews/sql-basic-hackerrank.jpg"
+  }
+]
