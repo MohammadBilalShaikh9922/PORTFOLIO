@@ -920,7 +920,9 @@
 
     </div>
   </div>
-<!-- CERTIFICATE GALLERY -->
+
+<!-- CERTIFICATE SHOWCASE -->
+
 <div class="certifications-area reveal">
 
   <div class="certifications-heading">
@@ -928,25 +930,69 @@
       <p class="eyebrow">CONTINUOUS LEARNING</p>
       <h3>Certifications & Achievements</h3>
       <p>
-        A collection of courses and certifications that reflect
-        my continuous learning journey.
+        Every certificate represents a new skill,
+        a new challenge, and another step forward.
       </p>
     </div>
 
     <span class="certificate-count">14 CERTIFICATES</span>
   </div>
 
-  <div
-    id="certificate-grid"
-    class="certificate-grid"
-    aria-live="polite"
-  >
-    <p class="certificate-loading">Loading certificates...</p>
+  <div class="certificate-showcase">
+
+    <div class="certificate-showcase-viewport" id="certificate-viewport">
+
+      <div
+        id="certificate-grid"
+        class="certificate-track"
+        aria-live="polite"
+      >
+        <p class="certificate-loading">
+          Loading certificates...
+        </p>
+      </div>
+
+    </div>
+
+    <div class="certificate-showcase-footer">
+
+      <button
+        type="button"
+        class="certificate-scroll-btn"
+        id="certificate-prev"
+        aria-label="Previous certificate"
+      >
+        &#8592;
+      </button>
+
+      <div class="certificate-progress">
+        <div
+          class="certificate-progress-bar"
+          id="certificate-progress-bar"
+        ></div>
+      </div>
+
+      <span
+        class="certificate-position"
+        id="certificate-position"
+      >
+        01 / 14
+      </span>
+
+      <button
+        type="button"
+        class="certificate-scroll-btn"
+        id="certificate-next"
+        aria-label="Next certificate"
+      >
+        &#8594;
+      </button>
+
+    </div>
+
   </div>
 
 </div>
-
-
 
     <!-- EDUCATION -->
     <section id="education" class="section">
