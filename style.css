@@ -5371,3 +5371,25 @@ button:focus-visible {
 .project-selector.is-next .selector-number {
   color: #00ff91 !important;
 }
+
+
+/* =========================================================
+   GLOBAL CURSOR SPOTLIGHT — ENTIRE WEBSITE
+   ========================================================= */
+
+:root {
+  --cursor-x: 50%;
+  --cursor-y: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    background-image:
+      radial-gradient(
+        420px circle at var(--cursor-x) var(--cursor-y),
+        rgba(0, 255, 145, 0.075),
+        transparent 75%
+      );
+    background-attachment: fixed;
+  }
+}
