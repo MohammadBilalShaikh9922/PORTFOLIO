@@ -4630,3 +4630,125 @@ button:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   PROJECT DECK — CENTERING AND OVERLAP FIX
+   ========================================================= */
+
+.project-deck-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+}
+
+.project-selector-heading {
+  width: 100%;
+  text-align: center;
+}
+
+.project-deck-controls {
+  justify-content: center;
+  width: 100%;
+}
+
+/* Give the cards a dedicated centred stage */
+.project-selector-grid {
+  position: relative;
+  width: 100%;
+  max-width: 1050px;
+  min-height: 440px;
+  margin: 35px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* Keep all cards centred in the same stage */
+.project-selector {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  transform-origin: center center;
+}
+
+/* Correct centre positioning */
+.project-selector.is-active {
+  transform:
+    translate(-50%, -50%)
+    translateZ(80px)
+    scale(1.04);
+}
+
+.project-selector.is-prev {
+  transform:
+    translate(-50%, -50%)
+    translateX(-42%)
+    translateZ(-100px)
+    rotateY(22deg)
+    scale(.84);
+}
+
+.project-selector.is-next {
+  transform:
+    translate(-50%, -50%)
+    translateX(42%)
+    translateZ(-100px)
+    rotateY(-22deg)
+    scale(.84);
+}
+
+.project-selector.is-hidden {
+  transform:
+    translate(-50%, -50%)
+    translateZ(-250px)
+    scale(.65);
+}
+
+/* Keep the description panel below the entire deck */
+.project-deck-details {
+  position: relative;
+  z-index: 10;
+  width: min(900px, 92%);
+  margin: 35px auto 50px;
+  clear: both;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+  .project-selector-grid {
+    min-height: 360px;
+    max-width: 100%;
+  }
+
+  .project-selector.is-prev {
+    transform:
+      translate(-50%, -50%)
+      translateX(-28%)
+      translateZ(-100px)
+      rotateY(15deg)
+      scale(.78);
+  }
+
+  .project-selector.is-next {
+    transform:
+      translate(-50%, -50%)
+      translateX(28%)
+      translateZ(-100px)
+      rotateY(-15deg)
+      scale(.78);
+  }
+
+  .project-selector.is-active {
+    transform:
+      translate(-50%, -50%)
+      translateZ(55px)
+      scale(1);
+  }
+}
