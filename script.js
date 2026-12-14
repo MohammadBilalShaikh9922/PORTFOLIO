@@ -82,9 +82,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
+  
   /* =====================================================
      3. PROJECT SHOWCASE
-     Category filters, project selection and live details
+     Visible project details + category filters
   ===================================================== */
 
   const projectSection = document.getElementById("projects");
@@ -92,40 +93,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const projectSelectors = Array.from(
     document.querySelectorAll(".project-selector")
   );
-
-  const projectFeatureList =
-    document.getElementById("project-feature-list");
-
-  const projectTechTags =
-    document.getElementById("project-detail-tags");
-
-  const projectPrimaryLink =
-    document.getElementById("project-primary-link");
-
-  const projectStatus =
-    document.getElementById("project-status");
-
-  const projectNote =
-    document.getElementById("project-note");
-
-  const projectFields = {
-    category: document.getElementById("project-detail-category"),
-    number: document.getElementById("project-detail-number"),
-    title: document.getElementById("project-detail-title"),
-    description: document.getElementById("project-detail-description")
-  };
-
-  const previewStatus =
-    document.getElementById("project-preview-status");
-
-  const previewTitle =
-    document.getElementById("project-preview-title");
-
-  const previewSubtitle =
-    document.getElementById("project-preview-subtitle");
-
-  let activeProjectFilter = "all";
-  let activeProject = null;
 
   const projectCategoryNames = {
     ai: "AI & Machine Learning",
@@ -140,106 +107,117 @@ document.addEventListener("DOMContentLoaded", () => {
       .filter(Boolean);
   }
 
-  function setText(element, value) {
-    if (!element) return;
+  /* Create a visible details panel beneath the card deck. */
+  let projectDetails = document.getElementById("project-deck-details");
 
-    element.textContent = value || "";
+  const projectDeckGrid =
+    document.getElementById("project-selector-grid");
+
+  if (!projectDetails && projectDeckGrid) {
+    projectDetails = document.createElement("section");
+    projectDetails.id = "project-deck-details";
+    projectDetails.className = "project-deck-details";
+    projectDetails.setAttribute("aria-live", "polite");
+
+    projectDeckGrid.insertAdjacentElement("afterend", projectDetails);
   }
 
-  function setProjectLink(element, url, label) {
-    if (!element) return;
+  let activeProject = null;
 
-    const safeUrl = String(url || "").trim();
+  function renderSelectedProject(project) {
+    if (!project || !projectDetails) return;
 
-    if (!safeUrl || !/^https?:\/\//i.test(safeUrl)) {
-      element.hidden = true;
-      element.removeAttribute("href");
-      return;
+    const data = project.dataset;
+    const technologies = splitProjectValues(data.tech);
+    const features = splitProjectValues(data.features);
+
+    const category =
+      projectCategoryNames[data.category] || "Featured Project";
+
+    const projectNumber =
+      String(projectSelectors.indexOf(project) + 1).padStart(2, "0");
+
+    const validLink =
+      /^https?:\/\//i.test(String(data.link || "").trim());
+
+    projectDetails.innerHTML = "";
+
+    const content = document.createElement("div");
+    content.className = "project-deck-details-content";
+
+    const categoryLabel = document.createElement("p");
+    categoryLabel.className = "project-details-category";
+    categoryLabel.textContent = `${projectNumber} / 09  ·  ${category}`;
+
+    const title = document.createElement("h3");
+    title.className = "project-details-title";
+    title.textContent = data.title || "Project";
+
+    const description = document.createElement("p");
+    description.className = "project-details-description";
+    description.textContent =
+      data.description || "Project description coming soon.";
+
+    content.append(categoryLabel, title, description);
+
+    if (features.length) {
+      const featureHeading = document.createElement("h4");
+      featureHeading.textContent = "Key Features";
+
+      const featureList = document.createElement("ul");
+      featureList.className = "project-details-features";
+
+      features.forEach(feature => {
+        const item = document.createElement("li");
+        item.textContent = feature;
+        featureList.appendChild(item);
+      });
+
+      content.append(featureHeading, featureList);
     }
 
-    element.hidden = false;
-    element.href = safeUrl;
-    element.target = "_blank";
-    element.rel = "noopener noreferrer";
-    element.textContent = label || "View Project";
+    if (technologies.length) {
+      const techHeading = document.createElement("h4");
+      techHeading.textContent = "Technologies";
 
-    element.setAttribute(
-      "aria-label",
-      `${label || "View project"} in a new tab`
-    );
-  }
+      const techList = document.createElement("div");
+      techList.className = "project-details-tags";
 
-  function renderProjectList(container, values, className) {
-    if (!container) return;
+      technologies.forEach(technology => {
+        const tag = document.createElement("span");
+        tag.className = "project-tech-tag";
+        tag.textContent = technology;
+        techList.appendChild(tag);
+      });
 
-    container.innerHTML = "";
+      content.append(techHeading, techList);
+    }
 
-    values.forEach(value => {
-      const item = document.createElement("li");
-      item.textContent = value;
+    if (data.status) {
+      const status = document.createElement("p");
+      status.className = "project-details-status";
+      status.textContent = `Status: ${data.status}`;
+      content.appendChild(status);
+    }
 
-      if (className) {
-        item.className = className;
-      }
+    if (data.note) {
+      const note = document.createElement("p");
+      note.className = "project-details-note";
+      note.textContent = data.note;
+      content.appendChild(note);
+    }
 
-      container.appendChild(item);
-    });
-  }
+    if (validLink) {
+      const link = document.createElement("a");
+      link.className = "project-details-demo";
+      link.href = data.link;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = data.linkLabel || "Live Demo ↗";
+      content.appendChild(link);
+    }
 
-  function renderProjectTags(container, values) {
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    values.forEach(value => {
-      const tag = document.createElement("span");
-      tag.className = "project-tech-tag";
-      tag.textContent = value;
-      container.appendChild(tag);
-    });
-  }
-
-  function updateProjectPreview(project) {
-    const previewData = project.dataset;
-
-    /*
-      Supports data-preview-* attributes in the project selector.
-      Each preview field updates the matching project-preview-* ID.
-    */
-
-    Object.entries(previewData).forEach(([key, value]) => {
-      if (!key.startsWith("preview") || !value) return;
-
-      const fieldName = key
-        .replace(/^preview/, "")
-        .replace(/([A-Z])/g, "-$1")
-        .toLowerCase()
-        .replace(/^-/, "");
-
-      const target = document.getElementById(
-        `project-preview-${fieldName}`
-      );
-
-      if (target) {
-        target.textContent = value;
-      }
-    });
-
-    // Keep the main preview title and subtitle populated.
-    setText(
-      previewTitle,
-      previewData.previewTitle || project.dataset.title
-    );
-
-    setText(
-      previewSubtitle,
-      previewData.previewSubtitle || project.dataset.description
-    );
-
-    setText(
-      previewStatus,
-      previewData.previewStatus || project.dataset.status
-    );
+    projectDetails.appendChild(content);
   }
 
   function selectProject(project) {
@@ -247,59 +225,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
     activeProject = project;
 
-    const data = project.dataset;
-
-    const category =
-      projectCategoryNames[data.category] || "Featured Project";
-
-    const features = splitProjectValues(data.features);
-    const technologies = splitProjectValues(data.tech);
-
     projectSelectors.forEach(selector => {
       const isActive = selector === project;
 
       selector.classList.toggle("active", isActive);
+      selector.classList.toggle("is-active", isActive);
       selector.setAttribute("aria-pressed", String(isActive));
     });
 
-    setText(projectFields.category, category);
+    renderSelectedProject(project);
+    updateProjectDeck();
+  }
 
-    const projectIndex = projectSelectors.indexOf(project) + 1;
-
-    setText(
-      projectFields.number,
-      String(projectIndex).padStart(2, "0")
-    );
-
-    setText(projectFields.title, data.title);
-    setText(projectFields.description, data.description);
-
-    renderProjectList(projectFeatureList, features);
-    renderProjectTags(projectTechTags, technologies);
-
-    setProjectLink(
-      projectPrimaryLink,
-      data.link,
-      data.linkLabel
-    );
-
-    setText(projectStatus, data.status);
-    setText(projectNote, data.note);
-
-    if (projectStatus) {
-      projectStatus.hidden = !data.status;
-    }
-
-    if (projectNote) {
-      projectNote.hidden = !data.note;
-    }
-
-    updateProjectPreview(project);
+  function getVisibleProjects() {
+    return projectSelectors.filter(project => !project.hidden);
   }
 
   function applyProjectFilter(filter) {
-    activeProjectFilter = filter;
-
     projectFilters.forEach(button => {
       const isActive = button.dataset.filter === filter;
 
@@ -307,55 +249,26 @@ document.addEventListener("DOMContentLoaded", () => {
       button.setAttribute("aria-pressed", String(isActive));
     });
 
-    const visibleProjects = [];
-
     projectSelectors.forEach(project => {
       const matches =
-        filter === "all" ||
-        project.dataset.category === filter;
+        filter === "all" || project.dataset.category === filter;
 
       project.hidden = !matches;
       project.classList.toggle("is-filtered-out", !matches);
-
-      if (matches) {
-        visibleProjects.push(project);
-      }
     });
 
-    // Keep a valid project selected after changing categories.
-    if (
-      !activeProject ||
-      !visibleProjects.includes(activeProject)
-    ) {
+    const visibleProjects = getVisibleProjects();
+
+    if (!visibleProjects.includes(activeProject)) {
       selectProject(visibleProjects[0]);
+    } else {
+      updateProjectDeck();
     }
   }
 
-  projectFilters.forEach(button => {
-    button.addEventListener("click", () => {
-      applyProjectFilter(button.dataset.filter || "all");
-    });
-  });
-
-  projectSelectors.forEach(project => {
-    project.addEventListener("click", () => {
-      selectProject(project);
-    });
-  });
-
-  // Initialize the showcase with the first available project.
-  if (projectSection && projectSelectors.length) {
-    applyProjectFilter("all");
-  }
-
-
   /* =====================================================
      3A. INTERACTIVE 3D PROJECT CARD DECK
-     Previous / Next navigation and card positioning
   ===================================================== */
-
-  const projectDeckGrid =
-    document.getElementById("project-selector-grid");
 
   const projectDeckPrevious =
     document.getElementById("project-deck-prev");
@@ -366,32 +279,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const projectDeckCount =
     document.getElementById("project-selector-count");
 
-  function getVisibleProjects() {
-    return projectSelectors.filter(project => !project.hidden);
-  }
-
   function updateProjectDeck() {
-    if (!projectDeckGrid) return;
-
     const visibleProjects = getVisibleProjects();
 
     if (!visibleProjects.length) return;
 
     let activeIndex = visibleProjects.indexOf(activeProject);
 
-    if (activeIndex < 0) {
-      activeIndex = 0;
-      selectProject(visibleProjects[activeIndex]);
-    }
+    if (activeIndex < 0) activeIndex = 0;
+
+    const total = visibleProjects.length;
 
     visibleProjects.forEach((project, index) => {
-      const total = visibleProjects.length;
-
-      const previousIndex =
-        (activeIndex - 1 + total) % total;
-
-      const nextIndex =
-        (activeIndex + 1) % total;
+      const previousIndex = (activeIndex - 1 + total) % total;
+      const nextIndex = (activeIndex + 1) % total;
 
       const isActive = index === activeIndex;
       const isPrevious = index === previousIndex && total > 2;
@@ -411,20 +312,21 @@ document.addEventListener("DOMContentLoaded", () => {
         isActive ? "true" : "false"
       );
 
-      project.tabIndex = isActive || isPrevious || isNext ? 0 : -1;
+      project.tabIndex =
+        isActive || isPrevious || isNext ? 0 : -1;
     });
 
     if (projectDeckCount) {
       projectDeckCount.textContent =
-        `${String(visibleProjects.length).padStart(2, "0")} PROJECTS`;
+        `${String(total).padStart(2, "0")} PROJECTS`;
     }
 
     if (projectDeckPrevious) {
-      projectDeckPrevious.disabled = visibleProjects.length <= 1;
+      projectDeckPrevious.disabled = total <= 1;
     }
 
     if (projectDeckNext) {
-      projectDeckNext.disabled = visibleProjects.length <= 1;
+      projectDeckNext.disabled = total <= 1;
     }
   }
 
@@ -442,8 +344,19 @@ document.addEventListener("DOMContentLoaded", () => {
       visibleProjects.length;
 
     selectProject(visibleProjects[nextIndex]);
-    updateProjectDeck();
   }
+
+  projectFilters.forEach(button => {
+    button.addEventListener("click", () => {
+      applyProjectFilter(button.dataset.filter || "all");
+    });
+  });
+
+  projectSelectors.forEach(project => {
+    project.addEventListener("click", () => {
+      selectProject(project);
+    });
+  });
 
   projectDeckPrevious?.addEventListener("click", () => {
     moveProjectDeck(-1);
@@ -453,21 +366,6 @@ document.addEventListener("DOMContentLoaded", () => {
     moveProjectDeck(1);
   });
 
-  // Update the deck after selecting an individual project card.
-  projectSelectors.forEach(project => {
-    project.addEventListener("click", () => {
-      updateProjectDeck();
-    });
-  });
-
-  // Update the deck whenever a category filter changes.
-  projectFilters.forEach(button => {
-    button.addEventListener("click", () => {
-      updateProjectDeck();
-    });
-  });
-
-  // Allow keyboard navigation while the deck is focused.
   projectDeckGrid?.addEventListener("keydown", event => {
     if (event.key === "ArrowRight") {
       event.preventDefault();
@@ -480,8 +378,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Set the initial card positions.
-  updateProjectDeck();
+  if (projectSection && projectSelectors.length) {
+    applyProjectFilter("all");
+  }
 
   
   /* =====================================================
