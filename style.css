@@ -5523,3 +5523,221 @@ button:focus-visible {
   visibility: visible !important;
 }
 
+
+/* =========================================================
+   TECHNOLOGY SHOWCASE — CIRCULAR ROTATING ORBIT
+   ========================================================= */
+
+.technology-showcase {
+  overflow: hidden;
+}
+
+.tech-orbit-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 65px 20px;
+}
+
+.tech-orbit {
+  width: 520px;
+  height: 520px;
+  max-width: 85vw;
+  max-height: 85vw;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.orbit-circle {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  border: 1px solid rgba(0, 255, 145, 0.25);
+  border-radius: 50%;
+  box-shadow:
+    0 0 25px rgba(0, 255, 145, 0.06),
+    inset 0 0 25px rgba(0, 255, 145, 0.04);
+}
+
+.orbit-circle::before,
+.orbit-circle::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 255, 145, 0.12);
+}
+
+.orbit-circle::before {
+  inset: -18px;
+}
+
+.orbit-circle::after {
+  inset: 18px;
+}
+
+.orbit-center {
+  position: absolute;
+  width: 135px;
+  height: 135px;
+  border-radius: 50%;
+  background: rgba(0, 255, 145, 0.07);
+  border: 1px solid rgba(0, 255, 145, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+  box-shadow: 0 0 40px rgba(0, 255, 145, 0.13);
+}
+
+.orbit-center span {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  color: #00ff91;
+}
+
+.orbit-center small {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #ffffff;
+  margin-top: 5px;
+}
+
+.orbit-logos {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: technologyOrbitRotate 35s linear infinite;
+}
+
+.orbit-logo {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  left: 50%;
+  top: 50%;
+  margin: -29px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  background: #101713;
+  border: 1px solid rgba(0, 255, 145, 0.2);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  transform:
+    rotate(calc(var(--i) * 16.3636deg))
+    translateY(-195px)
+    rotate(calc(var(--i) * -16.3636deg));
+}
+
+/* Keep every logo upright as the orbit rotates */
+.orbit-logo img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+  animation: technologyLogoCounterRotate 35s linear infinite;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.orbit-logo:hover img {
+  transform: scale(1.35);
+  filter: drop-shadow(0 0 9px #00ff91);
+}
+
+@keyframes technologyOrbitRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes technologyLogoCounterRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.tech-orbit:hover .orbit-logos,
+.tech-orbit:hover .orbit-logo img {
+  animation-play-state: paused;
+}
+
+/* Individual logo positions */
+.orbit-logo:nth-child(1)  { --i: 0; }
+.orbit-logo:nth-child(2)  { --i: 1; }
+.orbit-logo:nth-child(3)  { --i: 2; }
+.orbit-logo:nth-child(4)  { --i: 3; }
+.orbit-logo:nth-child(5)  { --i: 4; }
+.orbit-logo:nth-child(6)  { --i: 5; }
+.orbit-logo:nth-child(7)  { --i: 6; }
+.orbit-logo:nth-child(8)  { --i: 7; }
+.orbit-logo:nth-child(9)  { --i: 8; }
+.orbit-logo:nth-child(10) { --i: 9; }
+.orbit-logo:nth-child(11) { --i: 10; }
+.orbit-logo:nth-child(12) { --i: 11; }
+.orbit-logo:nth-child(13) { --i: 12; }
+.orbit-logo:nth-child(14) { --i: 13; }
+.orbit-logo:nth-child(15) { --i: 14; }
+.orbit-logo:nth-child(16) { --i: 15; }
+.orbit-logo:nth-child(17) { --i: 16; }
+.orbit-logo:nth-child(18) { --i: 17; }
+.orbit-logo:nth-child(19) { --i: 18; }
+.orbit-logo:nth-child(20) { --i: 19; }
+.orbit-logo:nth-child(21) { --i: 20; }
+.orbit-logo:nth-child(22) { --i: 21; }
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .tech-orbit-container {
+    padding: 35px 10px;
+  }
+
+  .tech-orbit {
+    width: 360px;
+    height: 360px;
+  }
+
+  .orbit-logo {
+    width: 42px;
+    height: 42px;
+    margin: -21px;
+    transform:
+      rotate(calc(var(--i) * 16.3636deg))
+      translateY(-132px)
+      rotate(calc(var(--i) * -16.3636deg));
+  }
+
+  .orbit-logo img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .orbit-center {
+    width: 100px;
+    height: 100px;
+  }
+
+  .orbit-center span {
+    font-size: 29px;
+  }
+
+  .orbit-center small {
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-logos,
+  .orbit-logo img {
+    animation: none;
+  }
+}
