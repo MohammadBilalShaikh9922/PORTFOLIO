@@ -4470,3 +4470,163 @@ button:focus-visible {
     padding: 22px;
   }
 }
+
+
+/* =========================================================
+   PROJECT DECK — PREMIUM 3D VISUAL POLISH
+   Midnight Black + Emerald Green
+   ========================================================= */
+
+.project-selector-grid {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+.project-selector {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  transition:
+    transform 650ms cubic-bezier(.2,.8,.2,1),
+    opacity 450ms ease,
+    filter 450ms ease,
+    box-shadow 450ms ease;
+}
+
+/* Active card */
+.project-selector.is-active {
+  z-index: 5;
+  transform:
+    translate3d(0, 0, 80px)
+    rotateY(0deg)
+    scale(1.04);
+  opacity: 1;
+  filter: brightness(1.12);
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, .45),
+    0 0 28px rgba(16, 185, 129, .22),
+    0 30px 65px rgba(0, 0, 0, .55);
+}
+
+/* Previous card */
+.project-selector.is-prev {
+  z-index: 3;
+  transform:
+    translate3d(-42%, 0, -100px)
+    rotateY(22deg)
+    scale(.84);
+  opacity: .72;
+  filter: brightness(.72);
+}
+
+/* Next card */
+.project-selector.is-next {
+  z-index: 3;
+  transform:
+    translate3d(42%, 0, -100px)
+    rotateY(-22deg)
+    scale(.84);
+  opacity: .72;
+  filter: brightness(.72);
+}
+
+/* Other cards */
+.project-selector.is-hidden {
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, -250px) scale(.65);
+}
+
+/* Hover effect */
+.project-selector.is-active:hover {
+  transform:
+    translate3d(0, -8px, 95px)
+    rotateY(0deg)
+    scale(1.06);
+  box-shadow:
+    0 0 0 1px rgba(16, 185, 129, .7),
+    0 0 40px rgba(16, 185, 129, .3),
+    0 35px 75px rgba(0, 0, 0, .6);
+}
+
+/* Emerald accent */
+.project-selector.is-active .selector-number {
+  color: #10b981;
+  text-shadow: 0 0 15px rgba(16, 185, 129, .45);
+}
+
+.project-selector.is-active .selector-arrow {
+  color: #34d399;
+}
+
+/* Navigation controls */
+.project-deck-control {
+  transition:
+    transform .25s ease,
+    background .25s ease,
+    border-color .25s ease;
+}
+
+.project-deck-control:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: #10b981;
+  box-shadow: 0 0 18px rgba(16, 185, 129, .18);
+}
+
+.project-deck-control:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+/* Project detail panel entrance */
+.project-deck-details {
+  animation: projectDetailsEnter .45s ease both;
+}
+
+@keyframes projectDetailsEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 700px) {
+  .project-selector.is-prev {
+    transform:
+      translate3d(-28%, 0, -100px)
+      rotateY(15deg)
+      scale(.78);
+  }
+
+  .project-selector.is-next {
+    transform:
+      translate3d(28%, 0, -100px)
+      rotateY(-15deg)
+      scale(.78);
+  }
+
+  .project-selector.is-active {
+    transform: translate3d(0, 0, 55px) scale(1);
+  }
+
+  .project-selector.is-active:hover {
+    transform: translate3d(0, -4px, 65px) scale(1.02);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .project-selector,
+  .project-deck-control,
+  .project-deck-details {
+    animation: none !important;
+    transition: none !important;
+  }
+}
