@@ -6272,9 +6272,8 @@ button:focus-visible {
 
 
 /* =========================================================
-   GLOBAL CARDS — SHARED ROTATING NEON GREEN BORDER
-   Applies across the portfolio without replacing
-   the existing project-card animation.
+   GLOBAL CARDS — HYBRID NEON BORDER
+   Subtle normally + bright pointer on hover
    ========================================================= */
 
 @property --site-card-angle {
@@ -6283,7 +6282,6 @@ button:focus-visible {
   inherits: false;
 }
 
-/* Cards receiving the shared effect */
 .hero-card,
 .fact-grid div,
 .timeline-content,
@@ -6301,7 +6299,6 @@ button:focus-visible {
   isolation: isolate;
 }
 
-/* Rotating neon border */
 .hero-card::after,
 .fact-grid div::after,
 .timeline-content::after,
@@ -6327,11 +6324,11 @@ button:focus-visible {
     from var(--site-card-angle),
     transparent 0deg,
     transparent 275deg,
-    #005c25 305deg,
-    #00a83c 325deg,
-    #00ff55 340deg,
-    #dfffe8 348deg,
-    #00ff55 355deg,
+    #004d20 305deg,
+    #008b35 325deg,
+    #00d94b 340deg,
+    #aaffc2 348deg,
+    #00e64d 355deg,
     transparent 360deg
   );
 
@@ -6345,16 +6342,16 @@ button:focus-visible {
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
 
-  opacity: .78;
+  opacity: .48;
 
   filter:
-    drop-shadow(0 0 3px rgba(0, 255, 80, .65))
-    drop-shadow(0 0 7px rgba(0, 190, 55, .35));
+    drop-shadow(0 0 2px rgba(0, 255, 80, .35));
 
-  animation: site-card-border-spin 4s linear infinite;
+  animation: site-card-border-spin 7s linear infinite;
+  transition: opacity .3s ease, filter .3s ease;
 }
 
-/* Stronger illumination on hover */
+/* Bright pointer and stronger trail on hover */
 .hero-card:hover::after,
 .fact-grid div:hover::after,
 .timeline-content:hover::after,
@@ -6371,18 +6368,19 @@ button:focus-visible {
   opacity: 1;
 
   filter:
-    drop-shadow(0 0 5px rgba(0, 255, 80, .9))
-    drop-shadow(0 0 12px rgba(0, 200, 60, .55));
+    drop-shadow(0 0 4px rgba(0, 255, 80, .9))
+    drop-shadow(0 0 10px rgba(0, 200, 60, .7))
+    drop-shadow(0 0 18px rgba(0, 150, 45, .4));
+
+  animation-duration: 2.8s;
 }
 
-/* Shared animation */
 @keyframes site-card-border-spin {
   to {
     --site-card-angle: 360deg;
   }
 }
 
-/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
   .hero-card::after,
   .fact-grid div::after,
