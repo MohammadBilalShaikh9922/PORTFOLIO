@@ -5,6 +5,24 @@
    Projects: Featured Showcase Layout
    ========================================================= */
 
+/*
+   STYLESHEET MAP AND CASCADE NOTES
+   --------------------------------
+   01–24  Core design system, page sections, responsive layouts and accessibility.
+   25     Project showcase structure and HTML alignment.
+   26–32  Project deck styling, interaction states, sizing and responsive refinements.
+   33     Pointer/cursor effects and technology showcases.
+   34–35  Final three-card project layout and responsive behavior.
+   36–37  Rotating neon borders for project cards and shared site cards.
+
+   IMPORTANT:
+   - The later project-deck sections intentionally refine earlier base styles.
+   - Keep the order of these override sections; CSS source order is part of the design.
+   - Legacy .project-select-card and .project-card rules are retained for existing HTML
+     compatibility and are not the active .project-selector 3D deck.
+   - Exact repeated rule blocks have been removed only where doing so preserves the cascade.
+*/
+
 /* =========================================================
    01. DESIGN SYSTEM
    ========================================================= */
@@ -3530,31 +3548,8 @@ button:focus-visible {
   color: var(--green);
 }
 
-.project-feature-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 16px;
-  list-style: none;
-}
 
-.project-feature-list li {
-  position: relative;
-  min-width: 0;
-  padding-left: 17px;
-  color: var(--text-secondary);
-  font-size: 11px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
 
-.project-feature-list li::before {
-  content: "✓";
-  position: absolute;
-  top: 0;
-  left: 0;
-  color: var(--green);
-  font-weight: 800;
-}
 
 .project-detail-tags {
   display: flex;
@@ -3617,9 +3612,6 @@ button:focus-visible {
     padding-right: 2px;
   }
 
-  .project-feature-list {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Mobile */
@@ -4037,10 +4029,6 @@ button:focus-visible {
   letter-spacing: 1px;
 }
 
-.project-deck-controls {
-  display: flex;
-  gap: 10px;
-}
 
 .project-deck-control {
   width: 46px;
@@ -4959,13 +4947,6 @@ button:focus-visible {
    ========================================================= */
 
 /* Main deck section */
-.project-deck-section {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: visible;
-}
 
 /* Deck heading */
 .project-selector-heading {
@@ -5110,9 +5091,6 @@ button:focus-visible {
 }
 
 /* Card content */
-.selector-number {
-  font-size: 1.1rem;
-}
 
 .selector-category {
   font-size: 0.85rem;
@@ -5206,9 +5184,6 @@ button:focus-visible {
     transform: translate(-50%, -50%) translateX(48%) scale(0.78) !important;
   }
 
-  .selector-info strong {
-    font-size: 1.45rem;
-  }
 }
 
 /* Small mobile */
@@ -5863,28 +5838,8 @@ button:focus-visible {
   inherits: false;
 }
 
-.project-deck-section {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: visible;
-}
 
-.project-selector-heading {
-  width: 100%;
-  max-width: 1100px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
 
-.project-deck-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
 
 /* Three-card stage */
 .project-selector-grid {
@@ -6195,9 +6150,6 @@ button:focus-visible {
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .project-selector {
-    transition: none !important;
-  }
 }
 
 
