@@ -5851,10 +5851,17 @@ button:focus-visible {
 }
 
 
+
 /* =========================================================
-   FINAL PROJECT DECK FIX
-   Overrides conflicting legacy project-card styles
+   PROJECT SHOWCASE — CLEAN THREE-CARD CAROUSEL
+   Center featured | Side cards softly illuminated
    ========================================================= */
+
+@property --project-edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
 
 .project-deck-section {
   width: 100%;
@@ -5867,7 +5874,10 @@ button:focus-visible {
 .project-selector-heading {
   width: 100%;
   max-width: 1100px;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 20px;
 }
 
 .project-deck-controls {
@@ -5876,21 +5886,18 @@ button:focus-visible {
   gap: 12px;
 }
 
-.project-deck-control:hover:not(:disabled) {
-  transform: none !important;
-}
-
-/* Desktop card stage */
+/* Three-card stage */
 .project-selector-grid {
   position: relative;
+  display: block;
   width: 100%;
   max-width: 1180px;
-  min-height: 390px;
-  margin: 20px auto;
-  display: block;
+  height: 430px;
+  margin: 25px auto 35px;
   overflow: visible;
-  perspective: none;
-  transform-style: flat;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  isolation: isolate;
   touch-action: pan-y pinch-zoom;
 }
 
@@ -5902,68 +5909,161 @@ button:focus-visible {
   width: 340px;
   min-height: 285px;
   padding: 27px;
-  transform: translate(-50%, -50%);
-  transform-origin: center;
-  filter: none !important;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+
+  border-radius: 20px;
+  transform-origin: center center;
+  transform-style: preserve-3d;
   backface-visibility: hidden;
+
   transition:
-    transform 450ms ease,
-    opacity 350ms ease,
-    border-color 250ms ease,
-    box-shadow 250ms ease;
+    transform 650ms cubic-bezier(.22,.8,.25,1),
+    opacity 450ms ease,
+    filter 450ms ease,
+    box-shadow 450ms ease,
+    border-color 450ms ease;
+
+  will-change: transform, opacity;
+  cursor: pointer;
 }
 
-/* Selected card */
-.project-selector.is-active,
-.project-selector.is-active:hover {
+/* Center card — strongest emphasis */
+.project-selector.is-active {
+  z-index: 10;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform:
+    translate(-50%, -50%)
+    translateZ(65px)
+    scale(1.06);
+
+  filter: brightness(1.12);
+
+  border: 1px solid rgba(0, 220, 75, .85);
+
+  box-shadow:
+    0 0 0 1px rgba(0, 180, 55, .25),
+    0 0 24px rgba(0, 180, 55, .20),
+    0 25px 60px rgba(0, 0, 0, .48);
+}
+
+/* Left card — visible, softer illumination */
+.project-selector.is-prev {
   z-index: 5;
-  opacity: 1;
+  opacity: .78;
   visibility: visible;
   pointer-events: auto;
-  transform: translate(-50%, -50%) !important;
-  filter: none !important;
-  border-color: #00ff91;
+
+  transform:
+    translate(-50%, -50%)
+    translateX(-370px)
+    translateZ(-45px)
+    rotateY(8deg)
+    scale(.93);
+
+  filter: brightness(.84);
+
+  box-shadow:
+    0 0 16px rgba(0, 135, 45, .12),
+    0 18px 40px rgba(0, 0, 0, .35);
 }
 
-/* Previous card */
-.project-selector.is-prev,
-.project-selector.is-prev:hover {
-  z-index: 3;
-  opacity: 1;
+/* Right card — visible, softer illumination */
+.project-selector.is-next {
+  z-index: 5;
+  opacity: .78;
   visibility: visible;
   pointer-events: auto;
-  transform: translate(-50%, -50%) translateX(-365px) !important;
-  filter: none !important;
+
+  transform:
+    translate(-50%, -50%)
+    translateX(370px)
+    translateZ(-45px)
+    rotateY(-8deg)
+    scale(.93);
+
+  filter: brightness(.84);
+
+  box-shadow:
+    0 0 16px rgba(0, 135, 45, .12),
+    0 18px 40px rgba(0, 0, 0, .35);
 }
 
-/* Next card */
-.project-selector.is-next,
-.project-selector.is-next:hover {
-  z-index: 3;
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translate(-50%, -50%) translateX(365px) !important;
-  filter: none !important;
-}
-
-/* Other cards */
+/* Hide all cards outside the three visible positions */
 .project-selector.is-hidden {
   z-index: 0;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translate(-50%, -50%) !important;
+  transform: translate(-50%, -50%) scale(.8);
 }
 
-/* Readability */
+/* Moving dark-neon-green pointer border */
+.project-selector::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+
+  background: conic-gradient(
+    from var(--project-edge-angle),
+    transparent 0deg,
+    transparent 285deg,
+    rgba(0, 100, 35, .25) 310deg,
+    #00c944 330deg,
+    #8dffad 339deg,
+    #d0ffdc 342deg,
+    #00e94c 346deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  animation: project-edge-rotation 5s linear infinite;
+  opacity: .65;
+}
+
+.project-selector.is-active::after {
+  opacity: 1;
+  filter:
+    drop-shadow(0 0 4px rgba(0, 255, 75, .8))
+    drop-shadow(0 0 9px rgba(0, 180, 50, .4));
+}
+
+@keyframes project-edge-rotation {
+  from { --project-edge-angle: 0deg; }
+  to { --project-edge-angle: 360deg; }
+}
+
+/* Keep card content above the moving border */
+.project-selector > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Card text */
 .project-selector .selector-number {
-  color: #00ff91 !important;
+  color: #00e94c !important;
   opacity: 1 !important;
 }
 
 .project-selector .selector-category {
-  color: #ffffff !important;
+  color: #fff !important;
   opacity: 1 !important;
 }
 
@@ -5982,522 +6082,168 @@ button:focus-visible {
   opacity: 1 !important;
 }
 
-/* No diagonal or vertical movement on hover */
-.project-selector:hover {
-  transform: inherit;
+/* Instructions stay below the cards */
+.project-deck-instructions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -27px;
+  margin: 0;
+  z-index: 20;
+  text-align: center;
 }
 
-/* Tablet: show one complete card */
-@media (max-width: 1100px) {
-  .project-selector.is-prev,
-  .project-selector.is-next {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transform: translate(-50%, -50%) !important;
-  }
-
-  .project-selector.is-active,
-  .project-selector.is-active:hover {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, -50%) !important;
-  }
+/* Details panel */
+.project-deck-details {
+  display: block;
+  width: min(900px, 92%);
+  margin: 35px auto 45px;
+  padding: 30px;
+  color: #edf4ef;
+  background: #0b130e;
+  border: 1px solid rgba(0, 190, 65, .25);
+  border-radius: 18px;
 }
 
-/* Mobile: swipe navigation */
-@media (max-width: 760px) {
-  .project-deck-controls {
-    display: none !important;
-  }
+.project-details-category {
+  color: #00d94b;
+}
 
+.project-details-title {
+  color: #eaffef;
+}
+
+.project-details-demo {
+  display: inline-flex;
+  margin-top: 20px;
+}
+
+/* Tablet */
+@media (max-width: 1100px) and (min-width: 761px) {
   .project-selector-grid {
-    width: 100%;
-    min-height: 380px;
-    overflow: hidden;
-    touch-action: pan-y pinch-zoom;
+    height: 390px;
   }
 
   .project-selector {
-    width: min(440px, calc(100vw - 36px));
-    min-height: 300px;
-    padding: 23px;
+    width: 29vw;
+    min-height: 270px;
+    padding: 22px;
   }
 
-  .project-selector.is-prev,
+  .project-selector.is-prev {
+    transform:
+      translate(-50%, -50%)
+      translateX(-31vw)
+      scale(.91);
+  }
+
   .project-selector.is-next {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transform: translate(-50%, -50%) !important;
+    transform:
+      translate(-50%, -50%)
+      translateX(31vw)
+      scale(.91);
+  }
+}
+
+/* Mobile — center card with visible side previews */
+@media (max-width: 760px) {
+  .project-selector-grid {
+    height: 335px;
+    overflow: hidden;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    perspective: 900px;
   }
 
-  .project-selector.is-active,
-  .project-selector.is-active:hover {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translate(-50%, -50%) !important;
+  .project-deck-controls {
+    display: none;
+  }
+
+  .project-selector {
+    width: 76vw;
+    min-height: 245px;
+    padding: 18px;
+  }
+
+  .project-selector.is-active {
+    transform:
+      translate(-50%, -50%)
+      scale(1);
+  }
+
+  .project-selector.is-prev {
+    opacity: .48;
+    transform:
+      translate(-50%, -50%)
+      translateX(-72vw)
+      scale(.78);
+  }
+
+  .project-selector.is-next {
+    opacity: .48;
+    transform:
+      translate(-50%, -50%)
+      translateX(72vw)
+      scale(.78);
   }
 
   .project-selector .selector-info strong {
-    font-size: clamp(20px, 5vw, 25px);
+    font-size: 19px;
+    line-height: 1.3;
   }
 
   .project-selector .selector-info small {
-    font-size: 12px;
+    font-size: 11px;
+  }
+
+  .project-deck-details {
+    padding: 22px;
   }
 }
 
 /* Small mobile */
 @media (max-width: 380px) {
   .project-selector-grid {
-    min-height: 360px;
+    height: 310px;
   }
 
   .project-selector {
-    width: calc(100vw - 32px);
-    min-height: 285px;
-    padding: 20px;
+    width: 78vw;
+    min-height: 230px;
+    padding: 15px;
+  }
+
+  .project-selector.is-prev {
+    transform:
+      translate(-50%, -50%)
+      translateX(-73vw)
+      scale(.75);
+  }
+
+  .project-selector.is-next {
+    transform:
+      translate(-50%, -50%)
+      translateX(73vw)
+      scale(.75);
   }
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .project-selector {
-    transition: none !important;
-  }
-}
-
-
-/* =========================================================
-   MOBILE PROJECT CARD — COMPACT SIZE ADJUSTMENT
-   ========================================================= */
-
-@media (max-width: 760px) {
-  .project-selector-grid {
-    min-height: 310px !important;
-    margin-top: 12px;
-  }
-
-  .project-selector {
-    width: min(340px, calc(100vw - 64px)) !important;
-    min-height: 245px !important;
-    padding: 18px !important;
-    gap: 10px !important;
-    border-radius: 17px;
-  }
-
-  .project-selector .selector-number {
-    font-size: 14px;
-  }
-
-  .project-selector .selector-category {
-    font-size: 9px;
-    letter-spacing: 1.2px;
-  }
-
-  .project-selector .selector-info {
-    gap: 7px;
-    padding-top: 12px;
-  }
-
-  .project-selector .selector-info strong {
-    font-size: 19px !important;
-    line-height: 1.3;
-  }
-
-  .project-selector .selector-info small {
-    font-size: 11px !important;
-    line-height: 1.5;
-  }
-
-  .project-selector .selector-tech {
-    font-size: 9px;
-    line-height: 1.5;
-  }
-
-  .project-selector .selector-arrow {
-    width: 29px;
-    height: 29px;
-    right: 15px;
-    top: 15px;
-    font-size: 15px;
-  }
-
-  .project-deck-instructions {
-    margin-top: 8px;
-    font-size: 8px;
-  }
-}
-
-@media (max-width: 380px) {
-  .project-selector-grid {
-    min-height: 285px !important;
-  }
-
-  .project-selector {
-    width: calc(100vw - 48px) !important;
-    min-height: 230px !important;
-    padding: 15px !important;
-  }
-
-  .project-selector .selector-info strong {
-    font-size: 17px !important;
-  }
-}
-
-
-/* =========================================================
-   PROJECT CARD — EMERALD TRANSITION EFFECT
-   Triggers whenever a new project becomes active
-   ========================================================= */
-
-.project-selector.is-active {
-  animation: project-card-glow-in 550ms ease-out both;
-}
-
-.project-selector.is-active::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  pointer-events: none;
-
-  background: linear-gradient(
-    110deg,
-    transparent 0%,
-    rgba(0, 255, 145, 0.04) 35%,
-    rgba(0, 255, 145, 0.22) 50%,
-    rgba(0, 255, 145, 0.04) 65%,
-    transparent 100%
-  );
-
-  transform: translateX(-130%);
-  animation: project-card-energy-sweep 650ms ease-out both;
-}
-
-@keyframes project-card-glow-in {
-  0% {
-    opacity: 0.55;
-    box-shadow: 0 0 0 rgba(0, 255, 145, 0);
-  }
-
-  100% {
-    opacity: 1;
-    box-shadow:
-      0 0 25px rgba(0, 255, 145, 0.16),
-      0 20px 50px rgba(0, 0, 0, 0.4);
-  }
-}
-
-@keyframes project-card-energy-sweep {
-  0% {
-    transform: translateX(-130%);
-    opacity: 0;
-  }
-
-  20% {
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateX(130%);
-    opacity: 0;
-  }
-}
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .project-selector.is-active,
-  .project-selector.is-active::after {
-    animation: none !important;
-  }
-}
-
-
-/* =========================================================
-   CINEMATIC 3D PROJECT-TO-PROJECT TRANSITION
-   Horizontal movement + subtle Y-axis rotation
-   ========================================================= */
-
-.project-selector-grid {
-  perspective: 1200px;
-  perspective-origin: center center;
-  transform-style: preserve-3d;
-}
-
-.project-selector {
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  will-change: transform, opacity;
-}
-
-/* Outgoing project */
+/* Transition states */
 .project-selector.project-transition-outgoing {
   z-index: 20 !important;
   pointer-events: none !important;
-  backface-visibility: hidden;
-  filter: brightness(0.8);
 }
 
-/* Incoming project */
 .project-selector.project-transition-incoming {
   z-index: 21 !important;
   pointer-events: none !important;
-  backface-visibility: hidden;
-  filter: brightness(1.15);
 }
 
-/* Emerald glow during the transition */
-.project-selector.project-transition-incoming::before {
-  opacity: 1;
-  box-shadow:
-    0 0 35px rgba(0, 255, 145, 0.18),
-    0 0 70px rgba(0, 255, 145, 0.08);
-}
-
-/* Keep mobile cards within the viewport */
-@media (max-width: 760px) {
-  .project-selector-grid {
-    perspective: 900px;
-    overflow: hidden;
-  }
-
-  .project-selector.project-transition-outgoing,
-  .project-selector.project-transition-incoming {
-    max-width: calc(100vw - 48px);
-  }
-}
-
-/* Reduced-motion accessibility */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .project-selector {
-    will-change: auto;
-  }
-}
-
-
-/* =========================================================
-   GLOBAL CARD EFFECT — CONTINUOUS MOVING EMERALD EDGE LIGHT
-   Applies across the portfolio without replacing existing
-   card backgrounds or existing hover animations.
-   ========================================================= */
-
-@property --card-edge-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-:root {
-  --card-edge-color: #55df78;
-  --card-edge-bright: #a5ffb9;
-}
-
-/* All major portfolio card types */
-.hero-card,
-.timeline-content,
-.skill-tech,
-.skill-panel,
-.skills-stat,
-.project-selector,
-.certificate-card,
-.education-card,
-.language-card,
-.contact-card,
-.fact-grid > div,
-.mini-stats > div {
-  position: relative;
-  isolation: isolate;
-}
-
-/* Moving light around each card's perimeter */
-.hero-card::after,
-.timeline-content::after,
-.skill-tech::after,
-.skill-panel::after,
-.skills-stat::after,
-.project-selector::after,
-.certificate-card::after,
-.education-card::after,
-.language-card::after,
-.contact-card::after,
-.fact-grid > div::after,
-.mini-stats > div::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  padding: 1.5px;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 2;
-
-  background: conic-gradient(
-    from var(--card-edge-angle),
-    transparent 0deg,
-    transparent 245deg,
-    rgba(85, 223, 120, 0.18) 275deg,
-    rgba(85, 223, 120, 0.85) 310deg,
-    #c0ffd0 325deg,
-    rgba(85, 223, 120, 0.25) 345deg,
-    transparent 360deg
-  );
-
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-
-  animation: card-edge-light-rotation 5s linear infinite;
-  opacity: 0.9;
-}
-
-/* Soft emerald aura */
-.hero-card,
-.timeline-content,
-.skill-tech,
-.skill-panel,
-.skills-stat,
-.project-selector,
-.certificate-card,
-.education-card,
-.language-card,
-.contact-card,
-.fact-grid > div,
-.mini-stats > div {
-  animation:
-    card-edge-aura 4s ease-in-out infinite;
-}
-
-/* Keep card content above the moving border */
-.hero-card > *,
-.timeline-content > *,
-.skill-tech > *,
-.skill-panel > *,
-.skills-stat > *,
-.project-selector > *,
-.certificate-card > *,
-.education-card > *,
-.language-card > *,
-.contact-card > *,
-.fact-grid > *,
-.mini-stats > * {
-  position: relative;
-  z-index: 3;
-}
-
-/* Continuous perimeter movement */
-@keyframes card-edge-light-rotation {
-  from {
-    --card-edge-angle: 0deg;
-  }
-  to {
-    --card-edge-angle: 360deg;
-  }
-}
-
-/* Gentle surrounding glow */
-@keyframes card-edge-aura {
-  0%, 100% {
-    box-shadow:
-      0 0 8px rgba(85, 223, 120, 0.035);
-  }
-  50% {
-    box-shadow:
-      0 0 17px rgba(85, 223, 120, 0.11);
-  }
-}
-
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .hero-card,
-  .timeline-content,
-  .skill-tech,
-  .skill-panel,
-  .skills-stat,
   .project-selector,
-  .certificate-card,
-  .education-card,
-  .language-card,
-  .contact-card,
-  .fact-grid > div,
-  .mini-stats > div {
+  .project-selector::after {
     animation: none !important;
-  }
-
-  .hero-card::after,
-  .timeline-content::after,
-  .skill-tech::after,
-  .skill-panel::after,
-  .skills-stat::after,
-  .project-selector::after,
-  .certificate-card::after,
-  .education-card::after,
-  .language-card::after,
-  .contact-card::after,
-  .fact-grid > div::after,
-  .mini-stats > div::after {
-    animation: none !important;
-    opacity: 0.5;
-  }
-}
-
-
-/* =========================================================
-   DARK NEON GREEN — MOVING LASER POINTER EDGE
-   Overrides the previous global card glow colours.
-   ========================================================= */
-
-:root {
-  --card-edge-color: #008f32;
-  --card-edge-bright: #39ff70;
-}
-
-/* Dark neon trail with a distinct glowing pointer head */
-.hero-card::after,
-.timeline-content::after,
-.skill-tech::after,
-.skill-panel::after,
-.skills-stat::after,
-.project-selector::after,
-.certificate-card::after,
-.education-card::after,
-.language-card::after,
-.contact-card::after,
-.fact-grid > div::after,
-.mini-stats > div::after {
-  background: conic-gradient(
-    from var(--card-edge-angle),
-    transparent 0deg,
-    transparent 285deg,
-    rgba(0, 100, 35, 0.2) 305deg,
-    rgba(0, 150, 48, 0.65) 320deg,
-    #00d94b 333deg,
-    #8dffad 339deg,
-    #d0ffdc 342deg,
-    #00ff55 345deg,
-    rgba(0, 130, 42, 0.55) 352deg,
-    transparent 360deg
-  );
-
-  filter:
-    drop-shadow(0 0 3px rgba(0, 255, 75, 0.75))
-    drop-shadow(0 0 7px rgba(0, 180, 55, 0.35));
-}
-
-/* Darker surrounding neon aura */
-@keyframes card-edge-aura {
-  0%, 100% {
-    box-shadow: 0 0 7px rgba(0, 130, 40, 0.06);
-  }
-
-  50% {
-    box-shadow:
-      0 0 12px rgba(0, 170, 50, 0.14),
-      0 0 22px rgba(0, 100, 30, 0.08);
+    transition: none !important;
   }
 }
