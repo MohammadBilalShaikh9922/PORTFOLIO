@@ -6517,56 +6517,53 @@ button:focus-visible {
 }
 
 
+
 /* =========================================================
-   PROJECT CARDS — ROTATING NEON POINTER FIX
+   PROJECT CARDS — ROTATING NEON POINTER
+   Mask-free border rendering
    ========================================================= */
 
 .project-selector {
+  position: absolute !important;
+  isolation: isolate !important;
   overflow: visible !important;
 }
 
 .project-selector::after {
-  content: "" !important;
-  position: absolute !important;
-  inset: -2px !important;
-  padding: 2px !important;
-  border-radius: 22px !important;
-  pointer-events: none !important;
-  z-index: 20 !important;
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 20;
+  pointer-events: none;
+  border-radius: 23px;
+  padding: 2px;
 
   background: conic-gradient(
     from 0deg,
-    transparent 0deg,
-    transparent 275deg,
+    transparent 0deg 275deg,
     #005c25 305deg,
     #00a83c 325deg,
     #00ff55 340deg,
-    #d9ffe3 348deg,
+    #e0ffe8 348deg,
     #00ff55 355deg,
     transparent 360deg
   );
 
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  /* Keep the centre transparent without CSS masking */
+  clip-path: inset(0 round 23px);
 
-  transform-origin: center;
-  animation: project-pointer-spin 3s linear infinite !important;
-
+  animation: project-pointer-spin 3s linear infinite;
   filter:
     drop-shadow(0 0 5px rgba(0,255,75,.9))
-    drop-shadow(0 0 12px rgba(0,200,60,.55));
+    drop-shadow(0 0 12px rgba(0,200,60,.6));
+}
 
-  opacity: 1 !important;
+/* Draw the inner card surface over the gradient centre */
+.project-selector::before {
+  z-index: 1;
 }
 
 @keyframes project-pointer-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
