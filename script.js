@@ -286,22 +286,130 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  function selectProject(project) {
-    if (!project || project.hidden) return;
+  
+function selectProject(project, direction = 1) {
+  if (!project || project.hidden) return;
+  if (project === activeProject) return;
 
-    activeProject = project;
+  const outgoingProject = activeProject;
 
-    projectSelectors.forEach(selector => {
-      const isActive = selector === project;
+  // Prepare the incoming card.
+  project.classList.add("project-transition-incoming");
 
-      selector.classList.toggle("active", isActive);
-      selector.classList.toggle("is-active", isActive);
-      selector.setAttribute("aria-pressed", String(isActive));
+  // Prepare the outgoing card.
+  if (outgoingProject) {
+    outgoingProject.classList.add("project-transition-outgoing");
+    outgoingProject.style.setProperty(
+      "z-index",
+      "20",
+      "important"
+    );
+    outgoingProject.style.setProperty(
+      "visibility",
+      "visible",
+      "important"
+    );
+    outgoingProject.style.setProperty(
+      "opacity",
+      "1",
+      "important"
+    );
+  }
+
+  activeProject = project;
+
+  projectSelectors.forEach(selector => {
+    const isActive = selector === project;
+
+    selector.classList.toggle("active", isActive);
+    selector.classList.toggle("is-active", isActive);
+    selector.setAttribute("aria-pressed", String(isActive));
+  });
+
+  renderSelectedProject(project);
+  updateProjectDeck();
+
+  const incomingStart = direction >= 0 ? 110 : -110;
+  const outgoingEnd = direction >= 0 ? -110 : 110;
+
+  // Position both cards before starting the transition.
+  project.style.setProperty(
+    "transition",
+    "none",
+    "important"
+  );
+
+  project.style.setProperty(
+    "transform",
+    `translate(-50%, -50%) translateX(${incomingStart}%) rotateY(${direction >= 0 ? 12 : -12}deg)`,
+    "important"
+  );
+
+  if (outgoingProject) {
+    outgoingProject.style.setProperty(
+      "transition",
+      "none",
+      "important"
+    );
+
+    outgoingProject.style.setProperty(
+      "transform",
+      "translate(-50%, -50%)",
+      "important"
+    );
+  }
+
+  // Force the browser to register the starting positions.
+  void project.offsetWidth;
+
+  requestAnimationFrame(() => {
+    project.style.setProperty(
+      "transition",
+      "transform 650ms cubic-bezier(0.22, 0.8, 0.25, 1), opacity 650ms ease",
+      "important"
+    );
+
+    project.style.setProperty(
+      "transform",
+      "translate(-50%, -50%) rotateY(0deg)",
+      "important"
+    );
+
+    if (outgoingProject) {
+      outgoingProject.style.setProperty(
+        "transition",
+        "transform 650ms cubic-bezier(0.22, 0.8, 0.25, 1), opacity 650ms ease",
+        "important"
+      );
+
+      outgoingProject.style.setProperty(
+        "transform",
+        `translate(-50%, -50%) translateX(${outgoingEnd}%) rotateY(${direction >= 0 ? -12 : 12}deg)`,
+        "important"
+      );
+
+      outgoingProject.style.setProperty(
+        "opacity",
+        "0",
+        "important"
+      );
+    }
+  });
+
+  window.setTimeout(() => {
+    [project, outgoingProject].filter(Boolean).forEach(card => {
+      card.classList.remove(
+        "project-transition-incoming",
+        "project-transition-outgoing"
+      );
+
+      card.removeAttribute("style");
     });
 
-    renderSelectedProject(project);
     updateProjectDeck();
-  }
+  }, 700);
+}
+
 
 
   function moveProjectDeck(direction) {
