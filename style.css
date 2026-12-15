@@ -6201,56 +6201,6 @@ button:focus-visible {
 }
 
 
-/* =========================================================
-   PROJECT CARDS — BRIGHT ROTATING NEON POINTER
-   ========================================================= */
-
-.project-selector::after {
-  content: "" !important;
-  position: absolute !important;
-  inset: -2px !important;
-  padding: 2px !important;
-  border-radius: inherit !important;
-  pointer-events: none !important;
-  z-index: 5 !important;
-
-  background: conic-gradient(
-    from var(--project-edge-angle),
-    transparent 0deg,
-    transparent 260deg,
-    rgba(0, 90, 35, .35) 295deg,
-    #008f32 320deg,
-    #00ed55 335deg,
-    #a4ffba 342deg,
-    #e0ffe8 346deg,
-    #00ed55 351deg,
-    transparent 360deg
-  );
-
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-
-  animation: project-edge-rotation 4s linear infinite !important;
-  opacity: 1 !important;
-
-  filter:
-    drop-shadow(0 0 3px rgba(0, 255, 80, .8))
-    drop-shadow(0 0 8px rgba(0, 190, 55, .45));
-}
-
-.project-selector.is-active::after {
-  opacity: 1 !important;
-  filter:
-    drop-shadow(0 0 5px rgba(0, 255, 80, 1))
-    drop-shadow(0 0 13px rgba(0, 200, 60, .7))
-    drop-shadow(0 0 22px rgba(0, 150, 45, .35));
-}
-
-
-
 
 
 
