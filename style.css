@@ -6278,3 +6278,170 @@ button:focus-visible {
     will-change: auto;
   }
 }
+
+
+/* =========================================================
+   GLOBAL CARD EFFECT — CONTINUOUS MOVING EMERALD EDGE LIGHT
+   Applies across the portfolio without replacing existing
+   card backgrounds or existing hover animations.
+   ========================================================= */
+
+@property --card-edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --card-edge-color: #55df78;
+  --card-edge-bright: #a5ffb9;
+}
+
+/* All major portfolio card types */
+.hero-card,
+.timeline-content,
+.skill-tech,
+.skill-panel,
+.skills-stat,
+.project-selector,
+.certificate-card,
+.education-card,
+.language-card,
+.contact-card,
+.fact-grid > div,
+.mini-stats > div {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Moving light around each card's perimeter */
+.hero-card::after,
+.timeline-content::after,
+.skill-tech::after,
+.skill-panel::after,
+.skills-stat::after,
+.project-selector::after,
+.certificate-card::after,
+.education-card::after,
+.language-card::after,
+.contact-card::after,
+.fact-grid > div::after,
+.mini-stats > div::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+
+  background: conic-gradient(
+    from var(--card-edge-angle),
+    transparent 0deg,
+    transparent 245deg,
+    rgba(85, 223, 120, 0.18) 275deg,
+    rgba(85, 223, 120, 0.85) 310deg,
+    #c0ffd0 325deg,
+    rgba(85, 223, 120, 0.25) 345deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  animation: card-edge-light-rotation 5s linear infinite;
+  opacity: 0.9;
+}
+
+/* Soft emerald aura */
+.hero-card,
+.timeline-content,
+.skill-tech,
+.skill-panel,
+.skills-stat,
+.project-selector,
+.certificate-card,
+.education-card,
+.language-card,
+.contact-card,
+.fact-grid > div,
+.mini-stats > div {
+  animation:
+    card-edge-aura 4s ease-in-out infinite;
+}
+
+/* Keep card content above the moving border */
+.hero-card > *,
+.timeline-content > *,
+.skill-tech > *,
+.skill-panel > *,
+.skills-stat > *,
+.project-selector > *,
+.certificate-card > *,
+.education-card > *,
+.language-card > *,
+.contact-card > *,
+.fact-grid > *,
+.mini-stats > * {
+  position: relative;
+  z-index: 3;
+}
+
+/* Continuous perimeter movement */
+@keyframes card-edge-light-rotation {
+  from {
+    --card-edge-angle: 0deg;
+  }
+  to {
+    --card-edge-angle: 360deg;
+  }
+}
+
+/* Gentle surrounding glow */
+@keyframes card-edge-aura {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(85, 223, 120, 0.035);
+  }
+  50% {
+    box-shadow:
+      0 0 17px rgba(85, 223, 120, 0.11);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-card,
+  .timeline-content,
+  .skill-tech,
+  .skill-panel,
+  .skills-stat,
+  .project-selector,
+  .certificate-card,
+  .education-card,
+  .language-card,
+  .contact-card,
+  .fact-grid > div,
+  .mini-stats > div {
+    animation: none !important;
+  }
+
+  .hero-card::after,
+  .timeline-content::after,
+  .skill-tech::after,
+  .skill-panel::after,
+  .skills-stat::after,
+  .project-selector::after,
+  .certificate-card::after,
+  .education-card::after,
+  .language-card::after,
+  .contact-card::after,
+  .fact-grid > div::after,
+  .mini-stats > div::after {
+    animation: none !important;
+    opacity: 0.5;
+  }
+}
