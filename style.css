@@ -6006,25 +6006,36 @@ button:focus-visible {
   transform: translate(-50%, -50%) scale(.8);
 }
 
-/* Moving dark-neon-green pointer border */
+
+/* =========================================================
+   PROJECT CARD — CONTINUOUS ROTATING NEON POINTER
+   ========================================================= */
+
+.project-selector {
+  position: absolute;
+  overflow: visible !important;
+  isolation: isolate;
+}
+
 .project-selector::after {
   content: "";
   position: absolute;
-  inset: -1px;
-  padding: 1.5px;
+  inset: -2px;
+  padding: 2px;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 2;
+  z-index: 10;
 
   background: conic-gradient(
     from var(--project-edge-angle),
     transparent 0deg,
-    transparent 285deg,
-    rgba(0, 100, 35, .25) 310deg,
-    #00c944 330deg,
-    #8dffad 339deg,
-    #d0ffdc 342deg,
-    #00e94c 346deg,
+    transparent 270deg,
+    rgba(0, 75, 25, .35) 300deg,
+    #008f32 325deg,
+    #00e94c 338deg,
+    #a4ffba 345deg,
+    #ffffff 350deg,
+    #00e94c 355deg,
     transparent 360deg
   );
 
@@ -6034,20 +6045,28 @@ button:focus-visible {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 
-  animation: project-edge-rotation 5s linear infinite;
-  opacity: .65;
+  animation: project-edge-rotation 4s linear infinite !important;
+  opacity: 1 !important;
+
+  filter:
+    drop-shadow(0 0 4px rgba(0, 255, 80, .9))
+    drop-shadow(0 0 10px rgba(0, 190, 55, .65));
 }
 
 .project-selector.is-active::after {
-  opacity: 1;
+  opacity: 1 !important;
   filter:
-    drop-shadow(0 0 4px rgba(0, 255, 75, .8))
-    drop-shadow(0 0 9px rgba(0, 180, 50, .4));
+    drop-shadow(0 0 5px rgba(0, 255, 80, 1))
+    drop-shadow(0 0 15px rgba(0, 220, 65, .8));
 }
 
 @keyframes project-edge-rotation {
-  from { --project-edge-angle: 0deg; }
-  to { --project-edge-angle: 360deg; }
+  from {
+    --project-edge-angle: 0deg;
+  }
+  to {
+    --project-edge-angle: 360deg;
+  }
 }
 
 /* Keep card content above the moving border */
