@@ -6269,3 +6269,134 @@ button:focus-visible {
     animation: none;
   }
 }
+
+
+/* =========================================================
+   GLOBAL CARDS — SHARED ROTATING NEON GREEN BORDER
+   Applies across the portfolio without replacing
+   the existing project-card animation.
+   ========================================================= */
+
+@property --site-card-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Cards receiving the shared effect */
+.hero-card,
+.fact-grid div,
+.timeline-content,
+.project-thumb,
+.project-preview,
+.project-preview-metric,
+.skill-tech,
+.certificate-card,
+.education-card,
+.language-card,
+.contact-card,
+.tech-loop-logo,
+.projects-footer {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Rotating neon border */
+.hero-card::after,
+.fact-grid div::after,
+.timeline-content::after,
+.project-thumb::after,
+.project-preview::after,
+.project-preview-metric::after,
+.skill-tech::after,
+.certificate-card::after,
+.education-card::after,
+.language-card::after,
+.contact-card::after,
+.tech-loop-logo::after,
+.projects-footer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+
+  background: conic-gradient(
+    from var(--site-card-angle),
+    transparent 0deg,
+    transparent 275deg,
+    #005c25 305deg,
+    #00a83c 325deg,
+    #00ff55 340deg,
+    #dfffe8 348deg,
+    #00ff55 355deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  opacity: .78;
+
+  filter:
+    drop-shadow(0 0 3px rgba(0, 255, 80, .65))
+    drop-shadow(0 0 7px rgba(0, 190, 55, .35));
+
+  animation: site-card-border-spin 4s linear infinite;
+}
+
+/* Stronger illumination on hover */
+.hero-card:hover::after,
+.fact-grid div:hover::after,
+.timeline-content:hover::after,
+.project-thumb:hover::after,
+.project-preview:hover::after,
+.project-preview-metric:hover::after,
+.skill-tech:hover::after,
+.certificate-card:hover::after,
+.education-card:hover::after,
+.language-card:hover::after,
+.contact-card:hover::after,
+.tech-loop-logo:hover::after,
+.projects-footer:hover::after {
+  opacity: 1;
+
+  filter:
+    drop-shadow(0 0 5px rgba(0, 255, 80, .9))
+    drop-shadow(0 0 12px rgba(0, 200, 60, .55));
+}
+
+/* Shared animation */
+@keyframes site-card-border-spin {
+  to {
+    --site-card-angle: 360deg;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-card::after,
+  .fact-grid div::after,
+  .timeline-content::after,
+  .project-thumb::after,
+  .project-preview::after,
+  .project-preview-metric::after,
+  .skill-tech::after,
+  .certificate-card::after,
+  .education-card::after,
+  .language-card::after,
+  .contact-card::after,
+  .tech-loop-logo::after,
+  .projects-footer::after {
+    animation: none;
+  }
+}
