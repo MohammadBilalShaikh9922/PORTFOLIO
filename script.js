@@ -2,6 +2,61 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================================================
+     HERO PROFILE CARD — FLIP + DIGITAL CONTACT QR
+  ===================================================== */
+
+  const profileCard = document.querySelector("#profile-flip-card");
+  const profileQR = document.querySelector("#profile-contact-qr");
+
+  if (profileCard && profileQR) {
+
+    // Professional contact information in vCard format
+    const contactCard = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:Shaikh;Mohammad Bilal;;;",
+      "FN:Mohammad Bilal Shaikh",
+      "ORG:Independent",
+      "TITLE:AI & Software Developer",
+      "TEL;TYPE=CELL:+919922690596",
+      "EMAIL:bilalshaikh1339@gmail.com",
+      "URL:https://mohammad-bilal-portfolio.onrender.com/",
+      "URL:https://github.com/MohammadBilalShaikh9922",
+      "URL:https://www.linkedin.com/in/mohammad-bilal-shaikh-2a73b3327",
+      "NOTE:AI and Software Developer. Portfolio, GitHub and LinkedIn links included.",
+      "END:VCARD"
+    ].join("\r\n");
+
+    // Generate the QR code
+    profileQR.src =
+      "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=" +
+      encodeURIComponent(contactCard);
+
+    // Flip the card
+    const toggleProfileCard = () => {
+      const flipped = profileCard.classList.toggle("is-flipped");
+      profileCard.setAttribute("aria-pressed", String(flipped));
+    };
+
+    profileCard.addEventListener("click", (event) => {
+      // Do not flip when a social link is clicked
+      if (event.target.closest("a")) return;
+
+      toggleProfileCard();
+    });
+
+    // Keyboard accessibility
+    profileCard.addEventListener("keydown", (event) => {
+      if (event.target !== profileCard) return;
+
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        toggleProfileCard();
+      }
+    });
+  }
+
+  /* =====================================================
      1. MOBILE NAVIGATION
   ===================================================== */
 
