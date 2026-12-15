@@ -6215,3 +6215,66 @@ button:focus-visible {
     animation: none !important;
   }
 }
+
+
+/* =========================================================
+   CINEMATIC 3D PROJECT-TO-PROJECT TRANSITION
+   Horizontal movement + subtle Y-axis rotation
+   ========================================================= */
+
+.project-selector-grid {
+  perspective: 1200px;
+  perspective-origin: center center;
+  transform-style: preserve-3d;
+}
+
+.project-selector {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Outgoing project */
+.project-selector.project-transition-outgoing {
+  z-index: 20 !important;
+  pointer-events: none !important;
+  backface-visibility: hidden;
+  filter: brightness(0.8);
+}
+
+/* Incoming project */
+.project-selector.project-transition-incoming {
+  z-index: 21 !important;
+  pointer-events: none !important;
+  backface-visibility: hidden;
+  filter: brightness(1.15);
+}
+
+/* Emerald glow during the transition */
+.project-selector.project-transition-incoming::before {
+  opacity: 1;
+  box-shadow:
+    0 0 35px rgba(0, 255, 145, 0.18),
+    0 0 70px rgba(0, 255, 145, 0.08);
+}
+
+/* Keep mobile cards within the viewport */
+@media (max-width: 760px) {
+  .project-selector-grid {
+    perspective: 900px;
+    overflow: hidden;
+  }
+
+  .project-selector.project-transition-outgoing,
+  .project-selector.project-transition-incoming {
+    max-width: calc(100vw - 48px);
+  }
+}
+
+/* Reduced-motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .project-selector {
+    will-change: auto;
+  }
+}
