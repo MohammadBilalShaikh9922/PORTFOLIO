@@ -6247,3 +6247,196 @@ button:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   PROJECT DECK — FINAL RESPONSIVE THREE-CARD LAYOUT
+   Centre card highlighted | Side cards softly illuminated
+   ========================================================= */
+
+.project-deck-section {
+  width: 100%;
+  overflow: visible !important;
+}
+
+.project-selector-grid {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  min-height: 460px !important;
+  margin: 35px auto 0 !important;
+  overflow: visible !important;
+  perspective: 1200px !important;
+  transform-style: preserve-3d !important;
+  isolation: isolate;
+}
+
+.project-selector {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: min(360px, 32vw) !important;
+  min-height: 320px !important;
+  margin: 0 !important;
+  transform-origin: center center !important;
+  transition:
+    transform 650ms cubic-bezier(.22,.8,.25,1),
+    opacity 450ms ease,
+    filter 450ms ease,
+    box-shadow 450ms ease !important;
+}
+
+/* Centre card */
+.project-selector.is-active,
+.project-selector.is-active:hover {
+  z-index: 10 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, -50%) scale(1.06) !important;
+  filter: brightness(1.12) !important;
+  border-color: #55df78 !important;
+  box-shadow:
+    0 0 0 1px rgba(85,223,120,.65),
+    0 0 32px rgba(85,223,120,.30),
+    0 25px 65px rgba(0,0,0,.55) !important;
+}
+
+/* Left card */
+.project-selector.is-prev,
+.project-selector.is-prev:hover {
+  z-index: 5 !important;
+  opacity: .88 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, -50%) translateX(-350px) scale(.88) !important;
+  filter: brightness(.84) !important;
+  box-shadow:
+    0 0 18px rgba(85,223,120,.13),
+    0 18px 45px rgba(0,0,0,.4) !important;
+}
+
+/* Right card */
+.project-selector.is-next,
+.project-selector.is-next:hover {
+  z-index: 5 !important;
+  opacity: .88 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, -50%) translateX(350px) scale(.88) !important;
+  filter: brightness(.84) !important;
+  box-shadow:
+    0 0 18px rgba(85,223,120,.13),
+    0 18px 45px rgba(0,0,0,.4) !important;
+}
+
+/* All remaining cards */
+.project-selector.is-hidden {
+  z-index: 0 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translate(-50%, -50%) scale(.65) !important;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .project-selector-grid {
+    min-height: 420px !important;
+  }
+
+  .project-selector {
+    width: min(320px, 38vw) !important;
+  }
+
+  .project-selector.is-prev,
+  .project-selector.is-prev:hover {
+    opacity: .85 !important;
+    visibility: visible !important;
+    transform: translate(-50%, -50%) translateX(-285px) scale(.82) !important;
+  }
+
+  .project-selector.is-next,
+  .project-selector.is-next:hover {
+    opacity: .85 !important;
+    visibility: visible !important;
+    transform: translate(-50%, -50%) translateX(285px) scale(.82) !important;
+  }
+}
+
+/* Mobile — centre card with visible side previews */
+@media (max-width: 760px) {
+  .project-selector-grid {
+    min-height: 330px !important;
+    margin-top: 18px !important;
+    overflow: hidden !important;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .project-deck-controls {
+    display: flex !important;
+  }
+
+  .project-selector {
+    width: min(300px, 78vw) !important;
+    min-height: 245px !important;
+    padding: 18px !important;
+  }
+
+  .project-selector.is-active,
+  .project-selector.is-active:hover {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+
+  .project-selector.is-prev,
+  .project-selector.is-prev:hover {
+    opacity: .62 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate(-50%, -50%) translateX(-72vw) scale(.78) !important;
+  }
+
+  .project-selector.is-next,
+  .project-selector.is-next:hover {
+    opacity: .62 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate(-50%, -50%) translateX(72vw) scale(.78) !important;
+  }
+
+  .project-selector.is-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+
+  .project-selector .selector-info strong {
+    font-size: 19px !important;
+  }
+
+  .project-selector .selector-info small {
+    font-size: 11px !important;
+  }
+}
+
+/* Very small mobile screens */
+@media (max-width: 380px) {
+  .project-selector-grid {
+    min-height: 300px !important;
+  }
+
+  .project-selector {
+    width: 78vw !important;
+    min-height: 225px !important;
+    padding: 15px !important;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .project-selector {
+    transition: none !important;
+  }
+}
