@@ -6506,3 +6506,170 @@ background: conic-gradient(
     transition: none;
   }
 }
+
+
+/* =========================================================
+   HERO SECTION — COMPACT LAYOUT REFINEMENT
+   Desktop + Tablet + Mobile
+   Preserves existing buttons and flip-card functionality
+   ========================================================= */
+
+/* Main hero layout */
+.hero {
+  min-height: auto;
+  padding-top: 75px;
+  padding-bottom: 75px;
+  gap: 55px;
+}
+
+/* Hero heading */
+.hero h1 {
+  margin-top: 18px;
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -3.5px;
+}
+
+/* Introductory text */
+.hero-intro {
+  margin-top: 20px;
+  line-height: 1.75;
+}
+
+/* Spacing around existing buttons */
+.hero-actions {
+  margin-top: 25px;
+  gap: 12px;
+}
+
+/* Social links */
+.social-row {
+  margin-top: 25px;
+}
+
+/* Availability indicator */
+.availability {
+  margin-bottom: 22px;
+}
+
+/* =========================================================
+   PROFILE CARD — REDUCED HEIGHT
+   ========================================================= */
+
+.hero-card,
+.profile-card-inner,
+.profile-card-face {
+  min-height: 460px;
+}
+
+.profile-card-face {
+  padding: 28px 25px;
+}
+
+.profile-orbit {
+  width: 165px;
+  height: 165px;
+  margin-bottom: 20px;
+}
+
+.mini-stats {
+  margin-top: 22px;
+  padding-top: 18px;
+}
+
+/* QR code */
+.profile-qr-container {
+  width: 135px;
+  height: 135px;
+  margin: 12px auto;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .hero {
+    gap: 40px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 6vw, 60px);
+    letter-spacing: -2.5px;
+  }
+
+  .hero-card,
+  .profile-card-inner,
+  .profile-card-face {
+    min-height: 450px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: auto;
+    padding-top: 45px;
+    padding-bottom: 50px;
+    gap: 38px;
+  }
+
+  .availability {
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    margin-top: 15px;
+    font-size: clamp(39px, 10vw, 52px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+  }
+
+  .hero-intro {
+    margin-top: 17px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    margin-top: 23px;
+    gap: 10px;
+  }
+
+  .social-row {
+    margin-top: 22px;
+    gap: 20px;
+  }
+
+  .hero-card,
+  .profile-card-inner,
+  .profile-card-face {
+    min-height: 440px;
+  }
+
+  .profile-card-face {
+    padding: 25px 20px;
+  }
+
+  .profile-orbit {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 17px;
+  }
+
+  .mini-stats {
+    margin-top: 18px;
+    padding-top: 15px;
+  }
+
+  .profile-qr-container {
+    width: 125px;
+    height: 125px;
+    margin: 10px auto;
+  }
+}
