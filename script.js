@@ -33,15 +33,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeMenu();
-    }
+    if (event.key === "Escape") closeMenu();
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 900) {
-      closeMenu();
-    }
+    if (window.innerWidth > 900) closeMenu();
   });
 
 
@@ -55,14 +51,12 @@ document.addEventListener("DOMContentLoaded", () => {
   function activateSkill(selectedSkill) {
     skillTabs.forEach(tab => {
       const isActive = tab.dataset.skill === selectedSkill;
-
       tab.classList.toggle("active", isActive);
       tab.setAttribute("aria-selected", String(isActive));
     });
 
     skillPanels.forEach(panel => {
       const isActive = panel.dataset.panel === selectedSkill;
-
       panel.classList.toggle("active", isActive);
       panel.hidden = !isActive;
     });
@@ -82,14 +76,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  
   /* =====================================================
      3. PROJECT SHOWCASE
-     Visible project details + category filters
   ===================================================== */
 
   const projectSection = document.getElementById("projects");
   const projectFilters = document.querySelectorAll(".project-filter");
+
   const projectSelectors = Array.from(
     document.querySelectorAll(".project-selector")
   );
@@ -107,11 +100,11 @@ document.addEventListener("DOMContentLoaded", () => {
       .filter(Boolean);
   }
 
-  /* Create a visible details panel beneath the card deck. */
-  let projectDetails = document.getElementById("project-deck-details");
-
   const projectDeckGrid =
     document.getElementById("project-selector-grid");
+
+  let projectDetails =
+    document.getElementById("project-deck-details");
 
   if (!projectDetails && projectDeckGrid) {
     projectDetails = document.createElement("section");
@@ -119,7 +112,10 @@ document.addEventListener("DOMContentLoaded", () => {
     projectDetails.className = "project-deck-details";
     projectDetails.setAttribute("aria-live", "polite");
 
-    projectDeckGrid.insertAdjacentElement("afterend", projectDetails);
+    projectDeckGrid.insertAdjacentElement(
+      "afterend",
+      projectDetails
+    );
   }
 
   let activeProject = null;
@@ -220,54 +216,9 @@ document.addEventListener("DOMContentLoaded", () => {
     projectDetails.appendChild(content);
   }
 
-  function selectProject(project) {
-    if (!project) return;
-
-    activeProject = project;
-
-    projectSelectors.forEach(selector => {
-      const isActive = selector === project;
-
-      selector.classList.toggle("active", isActive);
-      selector.classList.toggle("is-active", isActive);
-      selector.setAttribute("aria-pressed", String(isActive));
-    });
-
-    renderSelectedProject(project);
-    updateProjectDeck();
-  }
-
-  function getVisibleProjects() {
-    return projectSelectors.filter(project => !project.hidden);
-  }
-
-  function applyProjectFilter(filter) {
-    projectFilters.forEach(button => {
-      const isActive = button.dataset.filter === filter;
-
-      button.classList.toggle("active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-    });
-
-    projectSelectors.forEach(project => {
-      const matches =
-        filter === "all" || project.dataset.category === filter;
-
-      project.hidden = !matches;
-      project.classList.toggle("is-filtered-out", !matches);
-    });
-
-    const visibleProjects = getVisibleProjects();
-
-    if (!visibleProjects.includes(activeProject)) {
-      selectProject(visibleProjects[0]);
-    } else {
-      updateProjectDeck();
-    }
-  }
 
   /* =====================================================
-     3A. INTERACTIVE 3D PROJECT CARD DECK
+     3A. PROJECT CARD NAVIGATION
   ===================================================== */
 
   const projectDeckPrevious =
@@ -278,6 +229,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const projectDeckCount =
     document.getElementById("project-selector-count");
+
+  function getVisibleProjects() {
+    return projectSelectors.filter(project => !project.hidden);
+  }
 
   function updateProjectDeck() {
     const visibleProjects = getVisibleProjects();
@@ -330,6 +285,25 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+
+  function selectProject(project) {
+    if (!project || project.hidden) return;
+
+    activeProject = project;
+
+    projectSelectors.forEach(selector => {
+      const isActive = selector === project;
+
+      selector.classList.toggle("active", isActive);
+      selector.classList.toggle("is-active", isActive);
+      selector.setAttribute("aria-pressed", String(isActive));
+    });
+
+    renderSelectedProject(project);
+    updateProjectDeck();
+  }
+
+
   function moveProjectDeck(direction) {
     const visibleProjects = getVisibleProjects();
 
@@ -345,6 +319,37 @@ document.addEventListener("DOMContentLoaded", () => {
 
     selectProject(visibleProjects[nextIndex]);
   }
+
+
+  function applyProjectFilter(filter) {
+    projectFilters.forEach(button => {
+      const isActive = button.dataset.filter === filter;
+
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
+
+    projectSelectors.forEach(project => {
+      const matches =
+        filter === "all" || project.dataset.category === filter;
+
+      project.hidden = !matches;
+      project.classList.toggle("is-filtered-out", !matches);
+    });
+
+    const visibleProjects = getVisibleProjects();
+
+    if (!visibleProjects.includes(activeProject)) {
+      selectProject(visibleProjects[0]);
+    } else {
+      updateProjectDeck();
+    }
+  }
+
+
+  /* =====================================================
+     3B. DESKTOP BUTTONS AND KEYBOARD NAVIGATION
+  ===================================================== */
 
   projectFilters.forEach(button => {
     button.addEventListener("click", () => {
@@ -378,11 +383,101 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+
+  /* =====================================================
+     3C. MOBILE SWIPE NAVIGATION
+  ===================================================== */
+
+  if (projectDeckGrid) {
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swipePointerId = null;
+    let swipeStarted = false;
+    let horizontalSwipe = false;
+
+    const SWIPE_THRESHOLD = 55;
+    const VERTICAL_TOLERANCE = 1.2;
+
+    projectDeckGrid.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "touch") return;
+
+      swipeStartX = event.clientX;
+      swipeStartY = event.clientY;
+      swipePointerId = event.pointerId;
+
+      swipeStarted = true;
+      horizontalSwipe = false;
+    }, { passive: true });
+
+    projectDeckGrid.addEventListener("pointermove", event => {
+      if (!swipeStarted || event.pointerId !== swipePointerId) {
+        return;
+      }
+
+      const deltaX = event.clientX - swipeStartX;
+      const deltaY = event.clientY - swipeStartY;
+
+      if (
+        Math.abs(deltaX) > 10 &&
+        Math.abs(deltaX) > Math.abs(deltaY) * VERTICAL_TOLERANCE
+      ) {
+        horizontalSwipe = true;
+      }
+    }, { passive: true });
+
+    function finishProjectSwipe(event) {
+      if (!swipeStarted || event.pointerId !== swipePointerId) {
+        return;
+      }
+
+      const deltaX = event.clientX - swipeStartX;
+      const deltaY = event.clientY - swipeStartY;
+
+      if (
+        horizontalSwipe &&
+        Math.abs(deltaX) >= SWIPE_THRESHOLD &&
+        Math.abs(deltaX) > Math.abs(deltaY) * VERTICAL_TOLERANCE
+      ) {
+        moveProjectDeck(deltaX < 0 ? 1 : -1);
+      }
+
+      swipeStarted = false;
+      horizontalSwipe = false;
+      swipePointerId = null;
+    }
+
+    projectDeckGrid.addEventListener(
+      "pointerup",
+      finishProjectSwipe,
+      { passive: true }
+    );
+
+    projectDeckGrid.addEventListener(
+      "pointercancel",
+      () => {
+        swipeStarted = false;
+        horizontalSwipe = false;
+        swipePointerId = null;
+      },
+      { passive: true }
+    );
+
+    projectDeckGrid.addEventListener(
+      "lostpointercapture",
+      () => {
+        swipeStarted = false;
+        horizontalSwipe = false;
+        swipePointerId = null;
+      }
+    );
+  }
+
+
   if (projectSection && projectSelectors.length) {
     applyProjectFilter("all");
   }
 
-  
+
   /* =====================================================
      4. CERTIFICATE DATA AND GALLERY
   ===================================================== */
@@ -507,11 +602,8 @@ document.addEventListener("DOMContentLoaded", () => {
           </a>
 
           <div class="certificate-card-body">
-
             <p class="certificate-issuer">${issuer}</p>
-
             <h4>${title}</h4>
-
             <a
               class="certificate-view-link"
               href="${filePath}"
@@ -520,7 +612,6 @@ document.addEventListener("DOMContentLoaded", () => {
             >
               View Certificate <span aria-hidden="true">↗</span>
             </a>
-
           </div>
         `;
 
@@ -725,10 +816,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   function updateCurrentFromScroll() {
-    if (
-      !certificateCards.length ||
-      !certificateViewport
-    ) {
+    if (!certificateCards.length || !certificateViewport) {
       return;
     }
 
@@ -741,7 +829,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     certificateCards.forEach((card, index) => {
       const rect = card.getBoundingClientRect();
-
       const cardCenter = rect.left + rect.width / 2;
       const distance = Math.abs(viewportCenter - cardCenter);
 
@@ -752,7 +839,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     currentCertificate = closestIndex;
-
     updateCertificateCarousel();
   }
 
@@ -932,8 +1018,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-
-
 /* =========================================================
    ROTATING SQUARE CURSOR + FLOWING NEON GREEN TRAIL
    ========================================================= */
@@ -948,7 +1032,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (document.querySelector(".cursor-trail-canvas")) return;
 
-  /* CANVAS TRAIL */
   const canvas = document.createElement("canvas");
   canvas.className = "cursor-trail-canvas";
   canvas.setAttribute("aria-hidden", "true");
@@ -962,7 +1045,6 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  /* ROTATING SQUARE CURSOR */
   const cursor = document.createElement("div");
   cursor.className = "custom-rotating-cursor";
   cursor.setAttribute("aria-hidden", "true");
@@ -1010,7 +1092,6 @@ document.addEventListener("DOMContentLoaded", () => {
     requestAnimationFrame(animate);
   }
 
-  /* TRACK MOUSE */
   document.addEventListener("pointermove", event => {
     if (event.pointerType === "touch") return;
 
@@ -1031,7 +1112,6 @@ document.addEventListener("DOMContentLoaded", () => {
     startAnimation();
   }, { passive: true });
 
-  /* HOVER INTERACTION */
   document.addEventListener("pointerover", event => {
     const target = event.target;
 
@@ -1047,7 +1127,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* HIDE WHEN POINTER LEAVES THE WINDOW */
   document.addEventListener("pointerleave", () => {
     pointerActive = false;
     cursor.style.opacity = "0";
@@ -1064,14 +1143,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ctx.clearRect(0, 0, width, height);
 
-    /* SMOOTH CURSOR MOVEMENT */
     cursorX += (mouseX - cursorX) * 0.22;
     cursorY += (mouseY - cursorY) * 0.22;
 
     cursor.style.left = `${cursorX}px`;
     cursor.style.top = `${cursorY}px`;
 
-    /* REMOVE OLD TRAIL POINTS */
     while (
       trail.length &&
       now - trail[0].time > TRAIL_DURATION
@@ -1079,7 +1156,6 @@ document.addEventListener("DOMContentLoaded", () => {
       trail.shift();
     }
 
-    /* DRAW FLOWING NEON TRAIL */
     if (trail.length > 1) {
       for (let i = 1; i < trail.length; i++) {
         const previous = trail[i - 1];
@@ -1114,7 +1190,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ctx.shadowBlur = 0;
 
-    /* CONTINUE WHILE CURSOR IS MOVING OR TRAIL EXISTS */
     const cursorMoving =
       Math.abs(mouseX - cursorX) > 0.3 ||
       Math.abs(mouseY - cursorY) > 0.3;
