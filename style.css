@@ -6515,3 +6515,58 @@ button:focus-visible {
     animation: project-edge-rotation 4s linear infinite !important;
   }
 }
+
+
+/* =========================================================
+   PROJECT CARDS — ROTATING NEON POINTER FIX
+   ========================================================= */
+
+.project-selector {
+  overflow: visible !important;
+}
+
+.project-selector::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -2px !important;
+  padding: 2px !important;
+  border-radius: 22px !important;
+  pointer-events: none !important;
+  z-index: 20 !important;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 275deg,
+    #005c25 305deg,
+    #00a83c 325deg,
+    #00ff55 340deg,
+    #d9ffe3 348deg,
+    #00ff55 355deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  transform-origin: center;
+  animation: project-pointer-spin 3s linear infinite !important;
+
+  filter:
+    drop-shadow(0 0 5px rgba(0,255,75,.9))
+    drop-shadow(0 0 12px rgba(0,200,60,.55));
+
+  opacity: 1 !important;
+}
+
+@keyframes project-pointer-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
