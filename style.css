@@ -6537,6 +6537,7 @@ button:focus-visible {
   pointer-events: none;
   border-radius: 23px;
   padding: 2px;
+   
 
   background: conic-gradient(
     from 0deg,
@@ -6552,6 +6553,7 @@ button:focus-visible {
   /* Keep the centre transparent without CSS masking */
   clip-path: inset(0 round 23px);
 
+  background-size: 200% 200%;
   animation: project-pointer-spin 3s linear infinite;
   filter:
     drop-shadow(0 0 5px rgba(0,255,75,.9))
@@ -6564,6 +6566,13 @@ button:focus-visible {
 }
 
 @keyframes project-pointer-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    background-position: 0% 50%;
+    transform: rotate(0deg);
+  }
+
+  to {
+    background-position: 100% 50%;
+    transform: rotate(360deg);
+  }
 }
