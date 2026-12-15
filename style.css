@@ -6510,11 +6510,7 @@ button:focus-visible {
     drop-shadow(0 0 22px rgba(0, 150, 45, .35));
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .project-selector::after {
-    animation: project-edge-rotation 4s linear infinite !important;
-  }
-}
+
 
 
 
