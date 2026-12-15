@@ -6445,3 +6445,59 @@ button:focus-visible {
     opacity: 0.5;
   }
 }
+
+
+/* =========================================================
+   DARK NEON GREEN — MOVING LASER POINTER EDGE
+   Overrides the previous global card glow colours.
+   ========================================================= */
+
+:root {
+  --card-edge-color: #008f32;
+  --card-edge-bright: #39ff70;
+}
+
+/* Dark neon trail with a distinct glowing pointer head */
+.hero-card::after,
+.timeline-content::after,
+.skill-tech::after,
+.skill-panel::after,
+.skills-stat::after,
+.project-selector::after,
+.certificate-card::after,
+.education-card::after,
+.language-card::after,
+.contact-card::after,
+.fact-grid > div::after,
+.mini-stats > div::after {
+  background: conic-gradient(
+    from var(--card-edge-angle),
+    transparent 0deg,
+    transparent 285deg,
+    rgba(0, 100, 35, 0.2) 305deg,
+    rgba(0, 150, 48, 0.65) 320deg,
+    #00d94b 333deg,
+    #8dffad 339deg,
+    #d0ffdc 342deg,
+    #00ff55 345deg,
+    rgba(0, 130, 42, 0.55) 352deg,
+    transparent 360deg
+  );
+
+  filter:
+    drop-shadow(0 0 3px rgba(0, 255, 75, 0.75))
+    drop-shadow(0 0 7px rgba(0, 180, 55, 0.35));
+}
+
+/* Darker surrounding neon aura */
+@keyframes card-edge-aura {
+  0%, 100% {
+    box-shadow: 0 0 7px rgba(0, 130, 40, 0.06);
+  }
+
+  50% {
+    box-shadow:
+      0 0 12px rgba(0, 170, 50, 0.14),
+      0 0 22px rgba(0, 100, 30, 0.08);
+  }
+}
