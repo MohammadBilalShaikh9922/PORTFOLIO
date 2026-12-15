@@ -5849,3 +5849,222 @@ button:focus-visible {
     animation: none;
   }
 }
+
+
+/* =========================================================
+   FINAL PROJECT DECK FIX
+   Overrides conflicting legacy project-card styles
+   ========================================================= */
+
+.project-deck-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: visible;
+}
+
+.project-selector-heading {
+  width: 100%;
+  max-width: 1100px;
+  justify-content: space-between;
+}
+
+.project-deck-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.project-deck-control:hover:not(:disabled) {
+  transform: none !important;
+}
+
+/* Desktop card stage */
+.project-selector-grid {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  min-height: 390px;
+  margin: 20px auto;
+  display: block;
+  overflow: visible;
+  perspective: none;
+  transform-style: flat;
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Base card */
+.project-selector {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 340px;
+  min-height: 285px;
+  padding: 27px;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  filter: none !important;
+  backface-visibility: hidden;
+  transition:
+    transform 450ms ease,
+    opacity 350ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+/* Selected card */
+.project-selector.is-active,
+.project-selector.is-active:hover {
+  z-index: 5;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) !important;
+  filter: none !important;
+  border-color: #00ff91;
+}
+
+/* Previous card */
+.project-selector.is-prev,
+.project-selector.is-prev:hover {
+  z-index: 3;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) translateX(-365px) !important;
+  filter: none !important;
+}
+
+/* Next card */
+.project-selector.is-next,
+.project-selector.is-next:hover {
+  z-index: 3;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) translateX(365px) !important;
+  filter: none !important;
+}
+
+/* Other cards */
+.project-selector.is-hidden {
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%) !important;
+}
+
+/* Readability */
+.project-selector .selector-number {
+  color: #00ff91 !important;
+  opacity: 1 !important;
+}
+
+.project-selector .selector-category {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+.project-selector .selector-info strong {
+  color: #f4fff7 !important;
+  opacity: 1 !important;
+}
+
+.project-selector .selector-info small {
+  color: #c5d5ca !important;
+  opacity: 1 !important;
+}
+
+.project-selector .selector-tech {
+  color: #6ee7a5 !important;
+  opacity: 1 !important;
+}
+
+/* No diagonal or vertical movement on hover */
+.project-selector:hover {
+  transform: inherit;
+}
+
+/* Tablet: show one complete card */
+@media (max-width: 1100px) {
+  .project-selector.is-prev,
+  .project-selector.is-next {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .project-selector.is-active,
+  .project-selector.is-active:hover {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) !important;
+  }
+}
+
+/* Mobile: swipe navigation */
+@media (max-width: 760px) {
+  .project-deck-controls {
+    display: none !important;
+  }
+
+  .project-selector-grid {
+    width: 100%;
+    min-height: 380px;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .project-selector {
+    width: min(440px, calc(100vw - 36px));
+    min-height: 300px;
+    padding: 23px;
+  }
+
+  .project-selector.is-prev,
+  .project-selector.is-next {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .project-selector.is-active,
+  .project-selector.is-active:hover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) !important;
+  }
+
+  .project-selector .selector-info strong {
+    font-size: clamp(20px, 5vw, 25px);
+  }
+
+  .project-selector .selector-info small {
+    font-size: 12px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+  .project-selector-grid {
+    min-height: 360px;
+  }
+
+  .project-selector {
+    width: calc(100vw - 32px);
+    min-height: 285px;
+    padding: 20px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .project-selector {
+    transition: none !important;
+  }
+}
