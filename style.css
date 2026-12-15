@@ -6518,10 +6518,16 @@ button:focus-visible {
 
 
 
+
 /* =========================================================
-   PROJECT CARDS — ROTATING NEON POINTER
-   Mask-free border rendering
+   PROJECT CARDS — FINAL ROTATING NEON BORDER
    ========================================================= */
+
+@property --project-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
 
 .project-selector {
   position: absolute !important;
@@ -6532,16 +6538,16 @@ button:focus-visible {
 .project-selector::after {
   content: "";
   position: absolute;
-  inset: -3px;
-  z-index: 20;
-  pointer-events: none;
-  border-radius: 23px;
+  inset: -2px;
   padding: 2px;
-   
+  border-radius: 22px;
+  pointer-events: none;
+  z-index: 20;
 
   background: conic-gradient(
-    from 0deg,
-    transparent 0deg 275deg,
+    from var(--project-border-angle),
+    transparent 0deg,
+    transparent 275deg,
     #005c25 305deg,
     #00a83c 325deg,
     #00ff55 340deg,
@@ -6550,29 +6556,31 @@ button:focus-visible {
     transparent 360deg
   );
 
-  /* Keep the centre transparent without CSS masking */
-  clip-path: inset(0 round 23px);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
 
-  background-size: 200% 200%;
-  animation: project-pointer-spin 3s linear infinite;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  animation: project-border-spin 3s linear infinite;
+
   filter:
     drop-shadow(0 0 5px rgba(0,255,75,.9))
     drop-shadow(0 0 12px rgba(0,200,60,.6));
 }
 
-/* Draw the inner card surface over the gradient centre */
-.project-selector::before {
-  z-index: 1;
+@keyframes project-border-spin {
+  to {
+    --project-border-angle: 360deg;
+  }
 }
 
-@keyframes project-pointer-spin {
-  from {
-    background-position: 0% 50%;
-    transform: rotate(0deg);
-  }
-
-  to {
-    background-position: 100% 50%;
-    transform: rotate(360deg);
+@media (prefers-reduced-motion: reduce) {
+  .project-selector::after {
+    animation: none;
   }
 }
