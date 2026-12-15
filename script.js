@@ -412,21 +412,23 @@ function selectProject(project, direction = 1) {
 
 
 
-  function moveProjectDeck(direction) {
-    const visibleProjects = getVisibleProjects();
+  
+function moveProjectDeck(direction) {
+  const visibleProjects = getVisibleProjects();
 
-    if (visibleProjects.length <= 1) return;
+  if (visibleProjects.length <= 1) return;
 
-    let currentIndex = visibleProjects.indexOf(activeProject);
+  let currentIndex = visibleProjects.indexOf(activeProject);
 
-    if (currentIndex < 0) currentIndex = 0;
+  if (currentIndex < 0) currentIndex = 0;
 
-    const nextIndex =
-      (currentIndex + direction + visibleProjects.length) %
-      visibleProjects.length;
+  const nextIndex =
+    (currentIndex + direction + visibleProjects.length) %
+    visibleProjects.length;
 
-    selectProject(visibleProjects[nextIndex]);
-  }
+  selectProject(visibleProjects[nextIndex], direction);
+}
+
 
 
   function applyProjectFilter(filter) {
@@ -466,10 +468,24 @@ function selectProject(project, direction = 1) {
   });
 
   projectSelectors.forEach(project => {
-    project.addEventListener("click", () => {
-      selectProject(project);
-    });
+  project.addEventListener("click", () => {
+    const visibleProjects = getVisibleProjects();
+
+    const currentIndex = visibleProjects.indexOf(activeProject);
+    const targetIndex = visibleProjects.indexOf(project);
+
+    if (targetIndex < 0 || targetIndex === currentIndex) return;
+
+    const total = visibleProjects.length;
+    let direction = targetIndex > currentIndex ? 1 : -1;
+
+    if (Math.abs(targetIndex - currentIndex) > total / 2) {
+      direction *= -1;
+    }
+
+    selectProject(project, direction);
   });
+});
 
   projectDeckPrevious?.addEventListener("click", () => {
     moveProjectDeck(-1);
