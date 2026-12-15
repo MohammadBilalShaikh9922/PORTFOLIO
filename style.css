@@ -6320,17 +6320,20 @@ button:focus-visible {
   pointer-events: none;
   z-index: 5;
 
-  background: conic-gradient(
-    from var(--site-card-angle),
-    transparent 0deg,
-    transparent 275deg,
-    #004d20 305deg,
-    #008b35 325deg,
-    #00d94b 340deg,
-    #aaffc2 348deg,
-    #00e64d 355deg,
-    transparent 360deg
-  );
+ 
+background: conic-gradient(
+  from var(--site-card-angle),
+  transparent 0deg,
+  transparent 275deg,
+  #003b19 292deg,
+  #005c25 315deg,
+  #008b35 332deg,
+  #00ff55 345deg,
+  #eaffef 350deg,
+  #00ff55 354deg,
+  #005c25 358deg,
+  transparent 360deg
+);
 
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
