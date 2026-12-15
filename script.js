@@ -87,6 +87,40 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".project-selector")
   );
 
+    /* PROJECT CARD IMAGES */
+
+  const projectImages = {
+    quantuminsight: "assets/projects/1.png",
+    resqroute: "assets/projects/2.png",
+    kanoon: "assets/projects/3.png",
+    finance: "assets/projects/4.png",
+    spam: "assets/projects/5.png",
+    movie: "assets/projects/6.png",
+    student: "assets/projects/7.png",
+    salary: "assets/projects/8.png",
+    classroom: "assets/projects/9.png"
+  };
+
+  projectSelectors.forEach((project, index) => {
+    const imagePath = projectImages[project.dataset.project];
+
+    if (!imagePath) return;
+
+    // Prevent duplicate images if initialization runs again.
+    if (project.querySelector(".project-selector-image")) return;
+
+    const image = document.createElement("img");
+
+    image.className = "project-selector-image";
+    image.src = imagePath;
+    image.alt = `${project.dataset.title || "Project"} preview`;
+    image.loading = index < 3 ? "eager" : "lazy";
+    image.decoding = "async";
+    image.draggable = false;
+
+    project.prepend(image);
+  });
+
   const projectCategoryNames = {
     ai: "AI & Machine Learning",
     web: "Web Applications",
