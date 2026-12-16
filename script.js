@@ -1,14 +1,15 @@
-
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================================================
-     1. HERO PROFILE CARD — FLIP + DIGITAL CONTACT QR
+     HERO PROFILE CARD — FLIP + DIGITAL CONTACT QR
   ===================================================== */
 
   const profileCard = document.querySelector("#profile-flip-card");
   const profileQR = document.querySelector("#profile-contact-qr");
 
   if (profileCard && profileQR) {
+
+    // Professional contact information in vCard format
     const contactCard = [
       "BEGIN:VCARD",
       "VERSION:3.0",
@@ -25,21 +26,26 @@ document.addEventListener("DOMContentLoaded", () => {
       "END:VCARD"
     ].join("\r\n");
 
+    // Generate the QR code
     profileQR.src =
       "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=" +
       encodeURIComponent(contactCard);
 
+    // Flip the card
     const toggleProfileCard = () => {
       const flipped = profileCard.classList.toggle("is-flipped");
       profileCard.setAttribute("aria-pressed", String(flipped));
     };
 
-    profileCard.addEventListener("click", event => {
+    profileCard.addEventListener("click", (event) => {
+      // Do not flip when a social link is clicked
       if (event.target.closest("a")) return;
+
       toggleProfileCard();
     });
 
-    profileCard.addEventListener("keydown", event => {
+    // Keyboard accessibility
+    profileCard.addEventListener("keydown", (event) => {
       if (event.target !== profileCard) return;
 
       if (event.key === "Enter" || event.key === " ") {
@@ -49,9 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-
   /* =====================================================
-     2. MOBILE NAVIGATION
+     1. MOBILE NAVIGATION
   ===================================================== */
 
   const menuToggle = document.querySelector(".menu-toggle");
@@ -91,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     3. INTERACTIVE SKILLS EXPLORER
+     2. INTERACTIVE SKILLS EXPLORER
   ===================================================== */
 
   const skillTabs = document.querySelectorAll(".skill-tab");
@@ -99,15 +104,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function activateSkill(selectedSkill) {
     skillTabs.forEach(tab => {
-      const active = tab.dataset.skill === selectedSkill;
-      tab.classList.toggle("active", active);
-      tab.setAttribute("aria-selected", String(active));
+      const isActive = tab.dataset.skill === selectedSkill;
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
     });
 
     skillPanels.forEach(panel => {
-      const active = panel.dataset.panel === selectedSkill;
-      panel.classList.toggle("active", active);
-      panel.hidden = !active;
+      const isActive = panel.dataset.panel === selectedSkill;
+      panel.classList.toggle("active", isActive);
+      panel.hidden = !isActive;
     });
   }
 
@@ -117,24 +122,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  const initialSkill =
+  const initiallyActiveTab =
     document.querySelector(".skill-tab.active") || skillTabs[0];
 
-  if (initialSkill) {
-    activateSkill(initialSkill.dataset.skill);
+  if (initiallyActiveTab) {
+    activateSkill(initiallyActiveTab.dataset.skill);
   }
 
 
   /* =====================================================
-     4. PROJECT SHOWCASE — FOUR INDEPENDENT DECKS
+     3. PROJECT SHOWCASE
   ===================================================== */
 
   const projectSection = document.getElementById("projects");
-  const originalGrid = document.getElementById("project-selector-grid");
+  const projectFilters = document.querySelectorAll(".project-filter");
 
-  const originalProjects = Array.from(
+  const projectSelectors = Array.from(
     document.querySelectorAll(".project-selector")
   );
+
+    /* PROJECT CARD IMAGES */
 
   const projectImages = {
     quantuminsight: "assets/projects/1.png",
@@ -148,678 +155,590 @@ document.addEventListener("DOMContentLoaded", () => {
     classroom: "assets/projects/9.png"
   };
 
-  const categories = [
-    {
-      id: "ai",
-      name: "AI & Machine Learning",
-      description: "Intelligent applications, predictive models and machine learning solutions."
-    },
-    {
-      id: "quantum",
-      name: "Quantum Computing",
-      description: "Quantum circuit intelligence, analysis and optimization."
-    },
-    {
-      id: "web",
-      name: "Web Applications & LegalTech",
-      description: "Practical web platforms and accessible digital solutions."
-    },
-    {
-      id: "emergency",
-      name: "Emergency Response & IoT",
-      description: "Technology concepts for smarter emergency coordination and automation."
-    }
-  ];
+  projectSelectors.forEach((project, index) => {
+    const imagePath = projectImages[project.dataset.project];
 
-  const categoryByProject = {
-    quantuminsight: "quantum",
-    resqroute: "emergency",
-    kanoon: "web",
-    finance: "web",
-    spam: "ai",
-    movie: "ai",
-    student: "ai",
-    salary: "ai",
-    classroom: "emergency"
+    if (!imagePath) return;
+
+    // Prevent duplicate images if initialization runs again.
+    if (project.querySelector(".project-selector-image")) return;
+
+    const image = document.createElement("img");
+
+    image.className = "project-selector-image";
+    image.src = imagePath;
+    image.alt = `${project.dataset.title || "Project"} preview`;
+    image.loading = index < 3 ? "eager" : "lazy";
+    image.decoding = "async";
+    image.draggable = false;
+
+    project.prepend(image);
+  });
+
+  const projectCategoryNames = {
+    ai: "AI & Machine Learning",
+    web: "Web Applications",
+    emergency: "Emergency Response & IoT"
   };
 
-  const splitValues = value =>
-    String(value || "")
+  function splitProjectValues(value) {
+    return String(value || "")
       .split("|")
       .map(item => item.trim())
       .filter(Boolean);
+  }
 
-  const makeElement = (tag, className, text) => {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
-  };
+  const projectDeckGrid =
+    document.getElementById("project-selector-grid");
 
-  const validExternalURL = value =>
-    /^https?:\/\//i.test(String(value || "").trim());
+  let projectDetails =
+    document.getElementById("project-deck-details");
 
-  let projectCards = [];
-  let deckStates = {};
-  let activeFilter = "all";
+  if (!projectDetails && projectDeckGrid) {
+    projectDetails = document.createElement("section");
+    projectDetails.id = "project-deck-details";
+    projectDetails.className = "project-deck-details";
+    projectDetails.setAttribute("aria-live", "polite");
 
-  if (projectSection && originalGrid && originalProjects.length) {
+    projectDeckGrid.insertAdjacentElement(
+      "afterend",
+      projectDetails
+    );
+  }
 
-    /* Add project images and correct project categories. */
+  let activeProject = null;
 
-    originalProjects.forEach((project, index) => {
-      const id = project.dataset.project;
+  function renderSelectedProject(project) {
+    if (!project || !projectDetails) return;
 
-      project.dataset.category = categoryByProject[id] || project.dataset.category || "ai";
+    const data = project.dataset;
+    const technologies = splitProjectValues(data.tech);
+    const features = splitProjectValues(data.features);
 
-      const imagePath = projectImages[id];
+    const category =
+      projectCategoryNames[data.category] || "Featured Project";
 
-      if (imagePath && !project.querySelector(".project-selector-image")) {
-        const image = document.createElement("img");
-        image.className = "project-selector-image";
-        image.src = imagePath;
-        image.alt = `${project.dataset.title || "Project"} preview`;
-        image.loading = index < 3 ? "eager" : "lazy";
-        image.decoding = "async";
-        image.draggable = false;
-        project.prepend(image);
-      }
-    });
+    const projectNumber =
+      String(projectSelectors.indexOf(project) + 1).padStart(2, "0");
 
-    /* Ensure all four category filters are available. */
+    const validLink =
+      /^https?:\/\//i.test(String(data.link || "").trim());
 
-    const filterContainer = projectSection.querySelector(".project-filters");
+    projectDetails.innerHTML = "";
 
-    const filterLabels = {
-      all: "All Projects",
-      ai: "AI & Machine Learning",
-      quantum: "Quantum Computing",
-      web: "Web Applications & LegalTech",
-      emergency: "Emergency Response & IoT"
-    };
+    const content = document.createElement("div");
+    content.className = "project-deck-details-content";
 
-    if (filterContainer) {
-      const existingFilters = Array.from(
-        filterContainer.querySelectorAll(".project-filter")
-      );
+    const categoryLabel = document.createElement("p");
+    categoryLabel.className = "project-details-category";
+    categoryLabel.textContent = `${projectNumber} / 09  ·  ${category}`;
 
-      existingFilters.forEach(button => {
-        const filter = button.dataset.filter;
+    const title = document.createElement("h3");
+    title.className = "project-details-title";
+    title.textContent = data.title || "Project";
 
-        if (filterLabels[filter]) {
-          button.textContent = filterLabels[filter];
-        }
+    const description = document.createElement("p");
+    description.className = "project-details-description";
+    description.textContent =
+      data.description || "Project description coming soon.";
+
+    content.append(categoryLabel, title, description);
+
+    if (features.length) {
+      const featureHeading = document.createElement("h4");
+      featureHeading.textContent = "Key Features";
+
+      const featureList = document.createElement("ul");
+      featureList.className = "project-details-features";
+
+      features.forEach(feature => {
+        const item = document.createElement("li");
+        item.textContent = feature;
+        featureList.appendChild(item);
       });
 
-      if (!filterContainer.querySelector('[data-filter="quantum"]')) {
-        const quantumFilter = makeElement(
-          "button",
-          "project-filter",
-          filterLabels.quantum
-        );
-
-        quantumFilter.type = "button";
-        quantumFilter.dataset.filter = "quantum";
-        quantumFilter.setAttribute("aria-pressed", "false");
-        filterContainer.appendChild(quantumFilter);
-      }
-
-      ["all", "ai", "quantum", "web", "emergency"].forEach(filter => {
-        if (!filterContainer.querySelector(`[data-filter="${filter}"]`)) {
-          const button = makeElement(
-            "button",
-            "project-filter",
-            filterLabels[filter]
-          );
-          button.type = "button";
-          button.className = "project-filter";
-          button.dataset.filter = filter;
-          button.setAttribute("aria-pressed", "false");
-          filterContainer.appendChild(button);
-        }
-      });
+      content.append(featureHeading, featureList);
     }
 
-    /* Create the new category-deck layout. */
+    if (technologies.length) {
+      const techHeading = document.createElement("h4");
+      techHeading.textContent = "Technologies";
 
-    const deckContainer = makeElement("div", "project-category-decks");
-    deckContainer.id = "project-category-decks";
+      const techList = document.createElement("div");
+      techList.className = "project-details-tags";
 
-    const details = document.getElementById("project-deck-details") ||
-      makeElement("section", "project-deck-details");
-
-    details.id = "project-deck-details";
-    details.setAttribute("aria-live", "polite");
-
-    originalGrid.replaceWith(deckContainer);
-
-    const legacyHeading = projectSection.querySelector(".project-selector-heading");
-    if (legacyHeading) legacyHeading.remove();
-
-    /* Convert each existing project record into a flip card. */
-
-    projectCards = originalProjects.map((original, index) => {
-      const id = original.dataset.project;
-      const category = categoryByProject[id] || original.dataset.category;
-
-      const card = makeElement("article", "project-selector project-flip-card");
-      Array.from(original.attributes).forEach(attribute => {
-        card.setAttribute(attribute.name, attribute.value);
+      technologies.forEach(technology => {
+        const tag = document.createElement("span");
+        tag.className = "project-tech-tag";
+        tag.textContent = technology;
+        techList.appendChild(tag);
       });
 
-      card.classList.remove("active", "is-active", "is-prev", "is-next", "is-hidden");
-      card.classList.add("project-flip-card");
-      card.dataset.category = category;
-      card.dataset.projectIndex = String(index);
-      card.setAttribute("tabindex", "0");
-      card.setAttribute("role", "button");
-      card.setAttribute("aria-pressed", "false");
-      card.setAttribute(
-        "aria-label",
-        `${original.dataset.title || "Project"}. Activate to view project details.`
-      );
-
-      const front = makeElement("div", "project-card-front");
-      const back = makeElement("div", "project-card-back");
-
-      while (original.firstChild) {
-        front.appendChild(original.firstChild);
-      }
-
-      const title = original.dataset.title || "Project";
-      const type = original.dataset.type || "PROJECT";
-      const description =
-        original.dataset.description || "Project description coming soon.";
-
-      const categoryInfo =
-        categories.find(item => item.id === category);
-
-      const backLabel = makeElement(
-        "p",
-        "project-card-back-category",
-        categoryInfo ? categoryInfo.name : "Featured Project"
-      );
-
-      const backTitle = makeElement("h3", "project-card-back-title", title);
-      const backType = makeElement("p", "project-card-back-type", type);
-      const backDescription = makeElement(
-        "p",
-        "project-card-back-description",
-        description
-      );
-
-      back.append(backLabel, backTitle, backType, backDescription);
-
-      const features = splitValues(original.dataset.features);
-
-      if (features.length) {
-        back.appendChild(makeElement("h4", "project-card-back-heading", "Key Features"));
-
-        const featureList = makeElement("ul", "project-card-feature-list");
-
-        features.forEach(feature => {
-          featureList.appendChild(makeElement("li", "", feature));
-        });
-
-        back.appendChild(featureList);
-      }
-
-      const technologies = splitValues(original.dataset.tech);
-
-      if (technologies.length) {
-        back.appendChild(makeElement("h4", "project-card-back-heading", "Technologies"));
-
-        const techList = makeElement("div", "project-card-tech-list");
-
-        technologies.forEach(technology => {
-          techList.appendChild(
-            makeElement("span", "project-tech-tag", technology)
-          );
-        });
-
-        back.appendChild(techList);
-      }
-
-      if (original.dataset.status) {
-        back.appendChild(
-          makeElement(
-            "p",
-            "project-card-status",
-            `Status: ${original.dataset.status}`
-          )
-        );
-      }
-
-      if (original.dataset.note) {
-        back.appendChild(
-          makeElement(
-            "p",
-            "project-card-note",
-            original.dataset.note
-          )
-        );
-      }
-
-      const links = makeElement("div", "project-card-links");
-
-      if (validExternalURL(original.dataset.link)) {
-        const demoLink = makeElement(
-          "a",
-          "project-card-link project-card-demo",
-          `${original.dataset.linkLabel || "Live Demo"} ↗`
-        );
-
-        demoLink.href = original.dataset.link;
-        demoLink.target = "_blank";
-        demoLink.rel = "noopener noreferrer";
-        demoLink.addEventListener("click", event => event.stopPropagation());
-        links.appendChild(demoLink);
-      }
-
-      if (validExternalURL(original.dataset.github)) {
-        const githubLink = makeElement(
-          "a",
-          "project-card-link project-card-github",
-          "GitHub ↗"
-        );
-
-        githubLink.href = original.dataset.github;
-        githubLink.target = "_blank";
-        githubLink.rel = "noopener noreferrer";
-        githubLink.addEventListener("click", event => event.stopPropagation());
-        links.appendChild(githubLink);
-      }
-
-      if (links.children.length) {
-        back.appendChild(links);
-      }
-
-      back.appendChild(
-        makeElement("span", "project-card-back-hint", "↻ CLICK TO RETURN")
-      );
-
-      front.appendChild(
-        makeElement("span", "project-card-front-hint", "↻ CLICK TO EXPLORE")
-      );
-
-      card.append(front, back);
-
-      card.addEventListener("click", event => {
-        if (event.target.closest("a")) return;
-        card.classList.toggle("is-flipped");
-        card.setAttribute(
-          "aria-pressed",
-          String(card.classList.contains("is-flipped"))
-        );
-      });
-
-      card.addEventListener("keydown", event => {
-        if (event.target !== card) return;
-
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          card.click();
-        }
-      });
-
-      return card;
-    });
-
-    /* Shared project details panel, retained for compatibility. */
-
-    const detailsParent = deckContainer.parentElement;
-    detailsParent.appendChild(details);
-
-    function renderProjectDetails(card) {
-      if (!card) return;
-
-      const data = card.dataset;
-      details.innerHTML = "";
-
-      const content = makeElement("div", "project-deck-details-content");
-
-      const category = categories.find(item => item.id === data.category);
-
-      content.append(
-        makeElement(
-          "p",
-          "project-details-category",
-          `${category ? category.name : "Featured Project"}`
-        ),
-        makeElement("h3", "project-details-title", data.title || "Project"),
-        makeElement(
-          "p",
-          "project-details-description",
-          data.description || "Project description coming soon."
-        )
-      );
-
-      const features = splitValues(data.features);
-
-      if (features.length) {
-        content.appendChild(makeElement("h4", "", "Key Features"));
-
-        const list = makeElement("ul", "project-details-features");
-
-        features.forEach(feature => {
-          list.appendChild(makeElement("li", "", feature));
-        });
-
-        content.appendChild(list);
-      }
-
-      const technologies = splitValues(data.tech);
-
-      if (technologies.length) {
-        content.appendChild(makeElement("h4", "", "Technologies"));
-
-        const tags = makeElement("div", "project-details-tags");
-
-        technologies.forEach(technology => {
-          tags.appendChild(makeElement("span", "project-tech-tag", technology));
-        });
-
-        content.appendChild(tags);
-      }
-
-      if (data.status) {
-        content.appendChild(
-          makeElement("p", "project-details-status", `Status: ${data.status}`)
-        );
-      }
-
-      if (data.note) {
-        content.appendChild(
-          makeElement("p", "project-details-note", data.note)
-        );
-      }
-
-      if (validExternalURL(data.link)) {
-        const link = makeElement(
-          "a",
-          "project-details-demo",
-          `${data.linkLabel || "Live Demo"} ↗`
-        );
-
-        link.href = data.link;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        content.appendChild(link);
-      }
-
-      details.appendChild(content);
+      content.append(techHeading, techList);
     }
 
-    /* Create one independent deck for every category. */
-
-    categories.forEach(category => {
-      const projects = projectCards.filter(
-        card => card.dataset.category === category.id
-      );
-
-      const section = makeElement("section", "project-category-deck");
-      section.dataset.categoryDeck = category.id;
-
-      const heading = makeElement("div", "project-category-heading");
-      heading.append(
-        makeElement("p", "project-category-eyebrow", "PROJECT CATEGORY"),
-        makeElement("h3", "project-category-title", category.name),
-        makeElement("p", "project-category-description", category.description)
-      );
-
-      const toolbar = makeElement("div", "project-category-toolbar");
-
-      const counter = makeElement(
-        "span",
-        "project-category-count",
-        `01 / ${String(projects.length).padStart(2, "0")}`
-      );
-
-      const controls = makeElement("div", "project-category-controls");
-
-      const previous = makeElement("button", "project-deck-control", "←");
-      previous.type = "button";
-      previous.setAttribute("aria-label", `Previous ${category.name} project`);
-
-      const next = makeElement("button", "project-deck-control", "→");
-      next.type = "button";
-      next.setAttribute("aria-label", `Next ${category.name} project`);
-
-      controls.append(previous, next);
-      toolbar.append(counter, controls);
-
-      const stage = makeElement("div", "project-category-stage");
-      stage.setAttribute("tabindex", "0");
-      stage.setAttribute(
-        "aria-label",
-        `${category.name} project deck. Use arrow keys to browse.`
-      );
-
-      projects.forEach(card => stage.appendChild(card));
-
-      const instructions = makeElement(
-        "p",
-        "project-deck-instructions",
-        "← SELECT A CARD OR USE THE ARROWS TO EXPLORE →"
-      );
-
-      section.append(heading, toolbar, stage, instructions);
-      deckContainer.appendChild(section);
-
-      deckStates[category.id] = {
-        section,
-        projects,
-        stage,
-        counter,
-        previous,
-        next,
-        index: 0
-      };
-
-      const move = direction => {
-        const state = deckStates[category.id];
-
-        if (!state || state.projects.length <= 1) return;
-
-        state.index =
-          (state.index + direction + state.projects.length) %
-          state.projects.length;
-
-        updateDeck(category.id);
-      };
-
-      previous.addEventListener("click", () => move(-1));
-      next.addEventListener("click", () => move(1));
-
-      stage.addEventListener("keydown", event => {
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          move(1);
-        }
-
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          move(-1);
-        }
-      });
-
-      /* Touch swipe for this category only. */
-
-      let startX = 0;
-      let startY = 0;
-
-      stage.addEventListener("touchstart", event => {
-        const touch = event.changedTouches[0];
-        startX = touch.clientX;
-        startY = touch.clientY;
-      }, { passive: true });
-
-      stage.addEventListener("touchend", event => {
-        const touch = event.changedTouches[0];
-        const deltaX = touch.clientX - startX;
-        const deltaY = touch.clientY - startY;
-
-        if (
-          Math.abs(deltaX) > 55 &&
-          Math.abs(deltaX) > Math.abs(deltaY) * 1.2
-        ) {
-          move(deltaX < 0 ? 1 : -1);
-        }
-      }, { passive: true });
-    });
-
-    /* Update one category's card positions and controls. */
-
-    function updateDeck(categoryId) {
-      const state = deckStates[categoryId];
-      if (!state || !state.projects.length) return;
-
-      const total = state.projects.length;
-      const activeIndex = state.index;
-
-      state.projects.forEach((card, index) => {
-        const previousIndex = (activeIndex - 1 + total) % total;
-        const nextIndex = (activeIndex + 1) % total;
-
-        const active = index === activeIndex;
-        const previous = total > 2 && index === previousIndex;
-        const next = total > 1 && index === nextIndex;
-
-        card.classList.toggle("is-active", active);
-        card.classList.toggle("is-prev", previous);
-        card.classList.toggle("is-next", next);
-        card.classList.toggle(
-          "is-hidden",
-          !active && !previous && !next
-        );
-
-        card.setAttribute("aria-current", String(active));
-        card.tabIndex = active || previous || next ? 0 : -1;
-      });
-
-      state.counter.textContent =
-        `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-
-      state.previous.disabled = total <= 1;
-      state.next.disabled = total <= 1;
+    if (data.status) {
+      const status = document.createElement("p");
+      status.className = "project-details-status";
+      status.textContent = `Status: ${data.status}`;
+      content.appendChild(status);
     }
 
-    /* Clicking a card updates its category's selected project. */
+    if (data.note) {
+      const note = document.createElement("p");
+      note.className = "project-details-note";
+      note.textContent = data.note;
+      content.appendChild(note);
+    }
 
-    projectCards.forEach(card => {
-      card.addEventListener("click", () => {
-        const categoryId = card.dataset.category;
-        const state = deckStates[categoryId];
+    if (validLink) {
+      const link = document.createElement("a");
+      link.className = "project-details-demo";
+      link.href = data.link;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = data.linkLabel || "Live Demo ↗";
+      content.appendChild(link);
+    }
 
-        if (!state) return;
+    projectDetails.appendChild(content);
+  }
 
-        const index = state.projects.indexOf(card);
 
-        if (index >= 0) {
-          state.index = index;
-          updateDeck(categoryId);
-          renderProjectDetails(card);
-        }
-      });
+  /* =====================================================
+     3A. PROJECT CARD NAVIGATION
+  ===================================================== */
+
+  const projectDeckPrevious =
+    document.getElementById("project-deck-prev");
+
+  const projectDeckNext =
+    document.getElementById("project-deck-next");
+
+  const projectDeckCount =
+    document.getElementById("project-selector-count");
+
+  function getVisibleProjects() {
+    return projectSelectors.filter(project => !project.hidden);
+  }
+
+  function updateProjectDeck() {
+    const visibleProjects = getVisibleProjects();
+
+    if (!visibleProjects.length) return;
+
+    let activeIndex = visibleProjects.indexOf(activeProject);
+
+    if (activeIndex < 0) activeIndex = 0;
+
+    const total = visibleProjects.length;
+
+    visibleProjects.forEach((project, index) => {
+      const previousIndex = (activeIndex - 1 + total) % total;
+      const nextIndex = (activeIndex + 1) % total;
+
+      const isActive = index === activeIndex;
+      const isPrevious = index === previousIndex && total > 2;
+      const isNext = index === nextIndex && total > 1;
+
+      project.classList.toggle("is-active", isActive);
+      project.classList.toggle("is-prev", isPrevious);
+      project.classList.toggle("is-next", isNext);
+
+      project.classList.toggle(
+        "is-hidden",
+        !isActive && !isPrevious && !isNext
+      );
+
+      project.setAttribute(
+        "aria-current",
+        isActive ? "true" : "false"
+      );
+
+      project.tabIndex =
+        isActive || isPrevious || isNext ? 0 : -1;
     });
 
-    /* Category filtering. */
+    if (projectDeckCount) {
+      projectDeckCount.textContent =
+        `${String(total).padStart(2, "0")} PROJECTS`;
+    }
 
-    const filters = Array.from(
-      projectSection.querySelectorAll(".project-filter")
+    if (projectDeckPrevious) {
+      projectDeckPrevious.disabled = total <= 1;
+    }
+
+    if (projectDeckNext) {
+      projectDeckNext.disabled = total <= 1;
+    }
+  }
+
+
+  
+function selectProject(project, direction = 1) {
+  if (!project || project.hidden) return;
+  if (project === activeProject) return;
+
+  const outgoingProject = activeProject;
+
+  // Prepare the incoming card.
+  project.classList.add("project-transition-incoming");
+
+  // Prepare the outgoing card.
+  if (outgoingProject) {
+    outgoingProject.classList.add("project-transition-outgoing");
+    outgoingProject.style.setProperty(
+      "z-index",
+      "20",
+      "important"
+    );
+    outgoingProject.style.setProperty(
+      "visibility",
+      "visible",
+      "important"
+    );
+    outgoingProject.style.setProperty(
+      "opacity",
+      "1",
+      "important"
+    );
+  }
+
+  activeProject = project;
+
+  projectSelectors.forEach(selector => {
+    const isActive = selector === project;
+
+    selector.classList.toggle("active", isActive);
+    selector.classList.toggle("is-active", isActive);
+    selector.setAttribute("aria-pressed", String(isActive));
+  });
+
+  renderSelectedProject(project);
+  updateProjectDeck();
+
+  const incomingStart = direction >= 0 ? 110 : -110;
+  const outgoingEnd = direction >= 0 ? -110 : 110;
+
+  // Position both cards before starting the transition.
+  project.style.setProperty(
+    "transition",
+    "none",
+    "important"
+  );
+
+  project.style.setProperty(
+    "transform",
+    `translate(-50%, -50%) translateX(${incomingStart}%) rotateY(${direction >= 0 ? 12 : -12}deg)`,
+    "important"
+  );
+
+  if (outgoingProject) {
+    outgoingProject.style.setProperty(
+      "transition",
+      "none",
+      "important"
     );
 
-    function applyProjectFilter(filter) {
-      activeFilter = filter;
+    outgoingProject.style.setProperty(
+      "transform",
+      "translate(-50%, -50%)",
+      "important"
+    );
+  }
 
-      filters.forEach(button => {
-        const active = button.dataset.filter === filter;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", String(active));
-      });
+  // Force the browser to register the starting positions.
+  void project.offsetWidth;
 
-      categories.forEach(category => {
-        const state = deckStates[category.id];
-        if (!state) return;
+  requestAnimationFrame(() => {
+    project.style.setProperty(
+      "transition",
+      "transform 650ms cubic-bezier(0.22, 0.8, 0.25, 1), opacity 650ms ease",
+      "important"
+    );
 
-        state.section.hidden =
-          filter !== "all" && filter !== category.id;
-      });
+    project.style.setProperty(
+      "transform",
+      "translate(-50%, -50%) rotateY(0deg)",
+      "important"
+    );
 
-      const selectedCategory =
-        filter === "all" ? categories[0].id : filter;
+    if (outgoingProject) {
+      outgoingProject.style.setProperty(
+        "transition",
+        "transform 650ms cubic-bezier(0.22, 0.8, 0.25, 1), opacity 650ms ease",
+        "important"
+      );
 
-      const state = deckStates[selectedCategory];
+      outgoingProject.style.setProperty(
+        "transform",
+        `translate(-50%, -50%) translateX(${outgoingEnd}%) rotateY(${direction >= 0 ? -12 : 12}deg)`,
+        "important"
+      );
 
-      if (state && state.projects.length) {
-        updateDeck(selectedCategory);
-        renderProjectDetails(state.projects[state.index]);
-      }
+      outgoingProject.style.setProperty(
+        "opacity",
+        "0",
+        "important"
+      );
     }
+  });
 
-    filters.forEach(button => {
-      button.addEventListener("click", () => {
-        applyProjectFilter(button.dataset.filter || "all");
-      });
+  window.setTimeout(() => {
+    [project, outgoingProject].filter(Boolean).forEach(card => {
+      card.classList.remove(
+        "project-transition-incoming",
+        "project-transition-outgoing"
+      );
+
+      card.removeAttribute("style");
     });
 
-    /* Initialize all four decks. */
+    updateProjectDeck();
+  }, 700);
+}
 
-    categories.forEach(category => {
-      updateDeck(category.id);
 
-      const state = deckStates[category.id];
 
-      if (state && state.projects.length) {
-        state.projects.forEach(card => {
-          card.setAttribute("aria-pressed", "false");
-        });
-      }
+  
+function moveProjectDeck(direction) {
+  const visibleProjects = getVisibleProjects();
+
+  if (visibleProjects.length <= 1) return;
+
+  let currentIndex = visibleProjects.indexOf(activeProject);
+
+  if (currentIndex < 0) currentIndex = 0;
+
+  const nextIndex =
+    (currentIndex + direction + visibleProjects.length) %
+    visibleProjects.length;
+
+  selectProject(visibleProjects[nextIndex], direction);
+}
+
+
+
+  function applyProjectFilter(filter) {
+    projectFilters.forEach(button => {
+      const isActive = button.dataset.filter === filter;
+
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
     });
 
-    applyProjectFilter("all");
+    projectSelectors.forEach(project => {
+      const matches =
+        filter === "all" || project.dataset.category === filter;
 
-    const totalProjects = projectCards.length;
-    const originalCount = document.getElementById("project-selector-count");
+      project.hidden = !matches;
+      project.classList.toggle("is-filtered-out", !matches);
+    });
 
-    if (originalCount) {
-      originalCount.textContent =
-        `${String(totalProjects).padStart(2, "0")} PROJECTS`;
+    const visibleProjects = getVisibleProjects();
+
+    if (!visibleProjects.includes(activeProject)) {
+      selectProject(visibleProjects[0]);
+    } else {
+      updateProjectDeck();
     }
   }
 
 
   /* =====================================================
-     5. CERTIFICATE DATA AND GALLERY
+     3B. DESKTOP BUTTONS AND KEYBOARD NAVIGATION
   ===================================================== */
 
-  const certificateGrid = document.getElementById("certificate-grid");
-  const certificateCount = document.querySelector(".certificate-count");
-  const certificateViewport = document.getElementById("certificate-viewport");
-  const previousButton = document.getElementById("certificate-prev");
-  const nextButton = document.getElementById("certificate-next");
-  const progressBar = document.getElementById("certificate-progress-bar");
-  const progressContainer = document.querySelector(".certificate-progress");
-  const positionLabel = document.getElementById("certificate-position");
+  projectFilters.forEach(button => {
+    button.addEventListener("click", () => {
+      applyProjectFilter(button.dataset.filter || "all");
+    });
+  });
+
+  projectSelectors.forEach(project => {
+  project.addEventListener("click", () => {
+    const visibleProjects = getVisibleProjects();
+
+    const currentIndex = visibleProjects.indexOf(activeProject);
+    const targetIndex = visibleProjects.indexOf(project);
+
+    if (targetIndex < 0 || targetIndex === currentIndex) return;
+
+    const total = visibleProjects.length;
+    let direction = targetIndex > currentIndex ? 1 : -1;
+
+    if (Math.abs(targetIndex - currentIndex) > total / 2) {
+      direction *= -1;
+    }
+
+    selectProject(project, direction);
+  });
+});
+
+  projectDeckPrevious?.addEventListener("click", () => {
+    moveProjectDeck(-1);
+  });
+
+  projectDeckNext?.addEventListener("click", () => {
+    moveProjectDeck(1);
+  });
+
+  projectDeckGrid?.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      moveProjectDeck(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      moveProjectDeck(-1);
+    }
+  });
+
+
+  /* =====================================================
+     3C. MOBILE SWIPE NAVIGATION
+  ===================================================== */
+
+  if (projectDeckGrid) {
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swipePointerId = null;
+    let swipeStarted = false;
+    let horizontalSwipe = false;
+
+    const SWIPE_THRESHOLD = 55;
+    const VERTICAL_TOLERANCE = 1.2;
+
+    projectDeckGrid.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "touch") return;
+
+      swipeStartX = event.clientX;
+      swipeStartY = event.clientY;
+      swipePointerId = event.pointerId;
+
+      swipeStarted = true;
+      horizontalSwipe = false;
+    }, { passive: true });
+
+    projectDeckGrid.addEventListener("pointermove", event => {
+      if (!swipeStarted || event.pointerId !== swipePointerId) {
+        return;
+      }
+
+      const deltaX = event.clientX - swipeStartX;
+      const deltaY = event.clientY - swipeStartY;
+
+      if (
+        Math.abs(deltaX) > 10 &&
+        Math.abs(deltaX) > Math.abs(deltaY) * VERTICAL_TOLERANCE
+      ) {
+        horizontalSwipe = true;
+      }
+    }, { passive: true });
+
+    function finishProjectSwipe(event) {
+      if (!swipeStarted || event.pointerId !== swipePointerId) {
+        return;
+      }
+
+      const deltaX = event.clientX - swipeStartX;
+      const deltaY = event.clientY - swipeStartY;
+
+      if (
+        horizontalSwipe &&
+        Math.abs(deltaX) >= SWIPE_THRESHOLD &&
+        Math.abs(deltaX) > Math.abs(deltaY) * VERTICAL_TOLERANCE
+      ) {
+        moveProjectDeck(deltaX < 0 ? 1 : -1);
+      }
+
+      swipeStarted = false;
+      horizontalSwipe = false;
+      swipePointerId = null;
+    }
+
+    projectDeckGrid.addEventListener(
+      "pointerup",
+      finishProjectSwipe,
+      { passive: true }
+    );
+
+    projectDeckGrid.addEventListener(
+      "pointercancel",
+      () => {
+        swipeStarted = false;
+        horizontalSwipe = false;
+        swipePointerId = null;
+      },
+      { passive: true }
+    );
+
+    projectDeckGrid.addEventListener(
+      "lostpointercapture",
+      () => {
+        swipeStarted = false;
+        horizontalSwipe = false;
+        swipePointerId = null;
+      }
+    );
+  }
+
+
+  if (projectSection && projectSelectors.length) {
+    applyProjectFilter("all");
+  }
+
+
+  /* =====================================================
+     4. CERTIFICATE DATA AND GALLERY
+  ===================================================== */
+
+  const certificateGrid =
+    document.getElementById("certificate-grid");
+
+  const certificateCount =
+    document.querySelector(".certificate-count");
+
+  const certificateViewport =
+    document.getElementById("certificate-viewport");
+
+  const previousButton =
+    document.getElementById("certificate-prev");
+
+  const nextButton =
+    document.getElementById("certificate-next");
+
+  const progressBar =
+    document.getElementById("certificate-progress-bar");
+
+  const progressContainer =
+    document.querySelector(".certificate-progress");
+
+  const positionLabel =
+    document.getElementById("certificate-position");
 
   let certificateCards = [];
   let currentCertificate = 0;
+
   let isDragging = false;
   let dragStartX = 0;
   let dragStartScroll = 0;
   let dragDistance = 0;
   let suppressNextClick = false;
+
   let scrollTimeout = null;
   let carouselInitialized = false;
 
-  const escapeHTML = value =>
-    String(value ?? "").replace(/[&<>"']/g, character => ({
+  const escapeHTML = value => {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
       "&": "&amp;",
       "<": "&lt;",
       ">": "&gt;",
       '"': "&quot;",
       "'": "&#039;"
     })[character]);
+  };
 
   const safeAssetPath = path => {
     const value = String(path ?? "").replace(/\\/g, "/");
@@ -836,6 +755,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return `assets/assets/${value}`;
   };
 
+
   async function loadCertificates() {
     if (!certificateGrid) return;
 
@@ -846,12 +766,14 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       if (!response.ok) {
-        throw new Error(`Certificate request failed: ${response.status}`);
+        throw new Error(
+          `Certificate request failed: ${response.status}`
+        );
       }
 
       const certificates = await response.json();
 
-      if (!Array.isArray(certificates) || !certificates.length) {
+      if (!Array.isArray(certificates) || certificates.length === 0) {
         throw new Error("No certificates found.");
       }
 
@@ -860,11 +782,15 @@ document.addEventListener("DOMContentLoaded", () => {
       certificates.forEach(certificate => {
         const title = escapeHTML(certificate.title);
         const issuer = escapeHTML(certificate.issuer);
+
         const filePath = safeAssetPath(certificate.file);
         const previewPath = safeAssetPath(certificate.preview);
 
         if (!title || !filePath || !previewPath) {
-          console.warn("Skipping invalid certificate entry:", certificate);
+          console.warn(
+            "Skipping invalid certificate entry:",
+            certificate
+          );
           return;
         }
 
@@ -872,23 +798,30 @@ document.addEventListener("DOMContentLoaded", () => {
         card.className = "certificate-card";
 
         card.innerHTML = `
-          <a class="certificate-preview-link"
-             href="${filePath}"
-             target="_blank"
-             rel="noopener noreferrer"
-             aria-label="Open certificate: ${title}">
-            <img src="${previewPath}"
-                 alt="Certificate preview: ${title}"
-                 loading="lazy"
-                 draggable="false">
+          <a
+            class="certificate-preview-link"
+            href="${filePath}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open certificate: ${title}"
+          >
+            <img
+              src="${previewPath}"
+              alt="Certificate preview: ${title}"
+              loading="lazy"
+              draggable="false"
+            >
           </a>
+
           <div class="certificate-card-body">
             <p class="certificate-issuer">${issuer}</p>
             <h4>${title}</h4>
-            <a class="certificate-view-link"
-               href="${filePath}"
-               target="_blank"
-               rel="noopener noreferrer">
+            <a
+              class="certificate-view-link"
+              href="${filePath}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               View Certificate <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -902,7 +835,9 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       if (!certificateCards.length) {
-        throw new Error("No valid certificate cards could be displayed.");
+        throw new Error(
+          "No valid certificate cards could be displayed."
+        );
       }
 
       if (certificateCount) {
@@ -915,10 +850,12 @@ document.addEventListener("DOMContentLoaded", () => {
           `01 / ${String(certificateCards.length).padStart(2, "0")}`;
       }
 
-      progressContainer?.setAttribute(
-        "aria-valuemax",
-        String(certificateCards.length)
-      );
+      if (progressContainer) {
+        progressContainer.setAttribute(
+          "aria-valuemax",
+          String(certificateCards.length)
+        );
+      }
 
       initializeCertificateCarousel();
 
@@ -932,7 +869,10 @@ document.addEventListener("DOMContentLoaded", () => {
         </p>
       `;
 
-      if (positionLabel) positionLabel.textContent = "00 / 00";
+      if (positionLabel) {
+        positionLabel.textContent = "00 / 00";
+      }
+
       if (previousButton) previousButton.disabled = true;
       if (nextButton) nextButton.disabled = true;
     }
@@ -940,7 +880,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     6. CERTIFICATE CAROUSEL
+     5. CERTIFICATE CAROUSEL
   ===================================================== */
 
   function initializeCertificateCarousel() {
@@ -948,10 +888,13 @@ document.addEventListener("DOMContentLoaded", () => {
       !certificateViewport ||
       !certificateCards.length ||
       carouselInitialized
-    ) return;
+    ) {
+      return;
+    }
 
     carouselInitialized = true;
     currentCertificate = 0;
+
     updateCertificateCarousel();
 
     previousButton?.addEventListener("click", () => {
@@ -974,18 +917,28 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    certificateViewport.addEventListener("scroll", () => {
-      clearTimeout(scrollTimeout);
-      scrollTimeout = setTimeout(updateCurrentFromScroll, 80);
-    }, { passive: true });
+    certificateViewport.addEventListener(
+      "scroll",
+      () => {
+        clearTimeout(scrollTimeout);
+
+        scrollTimeout = setTimeout(() => {
+          updateCurrentFromScroll();
+        }, 80);
+      },
+      { passive: true }
+    );
 
     certificateViewport.addEventListener("pointerdown", event => {
-      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      if (event.pointerType !== "mouse" || event.button !== 0) {
+        return;
+      }
 
       isDragging = true;
       dragDistance = 0;
       dragStartX = event.clientX;
       dragStartScroll = certificateViewport.scrollLeft;
+
       certificateViewport.classList.add("is-dragging");
     });
 
@@ -994,14 +947,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const distance = event.clientX - dragStartX;
 
-      dragDistance = Math.max(dragDistance, Math.abs(distance));
-      certificateViewport.scrollLeft = dragStartScroll - distance;
+      dragDistance = Math.max(
+        dragDistance,
+        Math.abs(distance)
+      );
+
+      certificateViewport.scrollLeft =
+        dragStartScroll - distance;
     });
 
     const stopDragging = () => {
       if (!isDragging) return;
 
       isDragging = false;
+
       certificateViewport.classList.remove("is-dragging");
 
       if (dragDistance > 5) {
@@ -1013,21 +972,28 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("pointerup", stopDragging);
     window.addEventListener("pointercancel", stopDragging);
 
-    certificateViewport.addEventListener("click", event => {
-      if (suppressNextClick) {
-        event.preventDefault();
-        event.stopPropagation();
-        suppressNextClick = false;
-      }
-    }, true);
+    certificateViewport.addEventListener(
+      "click",
+      event => {
+        if (suppressNextClick) {
+          event.preventDefault();
+          event.stopPropagation();
+          suppressNextClick = false;
+        }
+      },
+      true
+    );
 
     window.addEventListener("resize", () => {
       showCertificate(currentCertificate, "auto");
     });
   }
 
+
   function showCertificate(index, behavior) {
-    if (!certificateCards.length || !certificateViewport) return;
+    if (!certificateCards.length || !certificateViewport) {
+      return;
+    }
 
     currentCertificate = Math.max(
       0,
@@ -1035,11 +1001,14 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     const card = certificateCards[currentCertificate];
+
     const cardRect = card.getBoundingClientRect();
     const viewportRect = certificateViewport.getBoundingClientRect();
 
     const cardLeft =
-      cardRect.left - viewportRect.left + certificateViewport.scrollLeft;
+      cardRect.left -
+      viewportRect.left +
+      certificateViewport.scrollLeft;
 
     const centeredPosition =
       cardLeft -
@@ -1057,8 +1026,11 @@ document.addEventListener("DOMContentLoaded", () => {
     updateCertificateCarousel();
   }
 
+
   function updateCurrentFromScroll() {
-    if (!certificateCards.length || !certificateViewport) return;
+    if (!certificateCards.length || !certificateViewport) {
+      return;
+    }
 
     const viewportCenter =
       certificateViewport.getBoundingClientRect().left +
@@ -1069,9 +1041,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     certificateCards.forEach((card, index) => {
       const rect = card.getBoundingClientRect();
-      const distance = Math.abs(
-        viewportCenter - (rect.left + rect.width / 2)
-      );
+      const cardCenter = rect.left + rect.width / 2;
+      const distance = Math.abs(viewportCenter - cardCenter);
 
       if (distance < closestDistance) {
         closestDistance = distance;
@@ -1082,6 +1053,7 @@ document.addEventListener("DOMContentLoaded", () => {
     currentCertificate = closestIndex;
     updateCertificateCarousel();
   }
+
 
   function updateCertificateCarousel() {
     if (!certificateCards.length) return;
@@ -1094,36 +1066,46 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (progressBar) {
-      progressBar.style.width =
-        `${((currentCertificate + 1) / total) * 100}%`;
+      const progress =
+        ((currentCertificate + 1) / total) * 100;
+
+      progressBar.style.width = `${progress}%`;
     }
 
-    progressContainer?.setAttribute(
-      "aria-valuenow",
-      String(currentCertificate + 1)
-    );
+    if (progressContainer) {
+      progressContainer.setAttribute(
+        "aria-valuenow",
+        String(currentCertificate + 1)
+      );
+    }
 
     if (previousButton) {
       previousButton.disabled = currentCertificate === 0;
     }
 
     if (nextButton) {
-      nextButton.disabled = currentCertificate === total - 1;
+      nextButton.disabled =
+        currentCertificate === total - 1;
     }
 
     certificateCards.forEach((card, index) => {
-      card.classList.toggle("is-active", index === currentCertificate);
+      card.classList.toggle(
+        "is-active",
+        index === currentCertificate
+      );
     });
   }
+
 
   loadCertificates();
 
 
   /* =====================================================
-     7. SCROLL REVEAL ANIMATIONS
+     6. SCROLL REVEAL ANIMATIONS
   ===================================================== */
 
-  const revealElements = document.querySelectorAll(".reveal");
+  const revealElements =
+    document.querySelectorAll(".reveal");
 
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(
@@ -1138,23 +1120,38 @@ document.addEventListener("DOMContentLoaded", () => {
       { threshold: 0.12 }
     );
 
-    revealElements.forEach(element => revealObserver.observe(element));
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
+
   } else {
-    revealElements.forEach(element => element.classList.add("visible"));
+    revealElements.forEach(element => {
+      element.classList.add("visible");
+    });
   }
 
 
   /* =====================================================
-     8. BACK TO TOP
+     7. BACK TO TOP
   ===================================================== */
 
   const backTop = document.querySelector(".back-top");
 
   const updateBackTop = () => {
-    backTop?.classList.toggle("visible", window.scrollY > 450);
+    if (!backTop) return;
+
+    backTop.classList.toggle(
+      "visible",
+      window.scrollY > 450
+    );
   };
 
-  window.addEventListener("scroll", updateBackTop, { passive: true });
+  window.addEventListener(
+    "scroll",
+    updateBackTop,
+    { passive: true }
+  );
+
   updateBackTop();
 
   backTop?.addEventListener("click", event => {
@@ -1162,7 +1159,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.scrollTo({
       top: 0,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      behavior: window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
         ? "auto"
         : "smooth"
     });
@@ -1170,7 +1169,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     9. AUTOMATIC FOOTER YEAR
+     8. AUTOMATIC FOOTER YEAR
   ===================================================== */
 
   document.querySelectorAll("#year").forEach(element => {
@@ -1179,7 +1178,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     10. INFINITE MARQUEE
+     9. INFINITE MARQUEE
   ===================================================== */
 
   document.querySelectorAll(".marquee-track").forEach(track => {
@@ -1191,7 +1190,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     11. SMOOTH INTERNAL NAVIGATION
+     10. SMOOTH INTERNAL NAVIGATION
   ===================================================== */
 
   document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -1201,6 +1200,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!targetId || targetId === "#") return;
 
       const target = document.querySelector(targetId);
+
       if (!target) return;
 
       event.preventDefault();
@@ -1218,10 +1218,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================================
-     12. REDUCED MOTION SUPPORT
+     11. REDUCED MOTION SUPPORT
   ===================================================== */
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
     document.documentElement.classList.add("reduced-motion");
   }
 
@@ -1230,19 +1232,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* =========================================================
    ROTATING SQUARE CURSOR + FLOWING NEON GREEN TRAIL
-========================================================= */
+   ========================================================= */
 
 (() => {
   if (
     !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) return;
+  ) {
+    return;
+  }
 
   if (document.querySelector(".cursor-trail-canvas")) return;
 
   const canvas = document.createElement("canvas");
   canvas.className = "cursor-trail-canvas";
   canvas.setAttribute("aria-hidden", "true");
+
   document.body.appendChild(canvas);
 
   const ctx = canvas.getContext("2d");
@@ -1255,15 +1260,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const cursor = document.createElement("div");
   cursor.className = "custom-rotating-cursor";
   cursor.setAttribute("aria-hidden", "true");
+
   document.body.appendChild(cursor);
 
   let width = 0;
   let height = 0;
+
   let mouseX = window.innerWidth / 2;
   let mouseY = window.innerHeight / 2;
+
   let cursorX = mouseX;
   let cursorY = mouseY;
+
   let animationRunning = false;
+  let pointerActive = false;
 
   const trail = [];
   const MAX_POINTS = 45;
@@ -1277,6 +1287,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     canvas.width = width * dpr;
     canvas.height = height * dpr;
+
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
 
@@ -1298,6 +1309,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     mouseX = event.clientX;
     mouseY = event.clientY;
+    pointerActive = true;
 
     trail.push({
       x: mouseX,
@@ -1305,7 +1317,9 @@ document.addEventListener("DOMContentLoaded", () => {
       time: performance.now()
     });
 
-    if (trail.length > MAX_POINTS) trail.shift();
+    if (trail.length > MAX_POINTS) {
+      trail.shift();
+    }
 
     startAnimation();
   }, { passive: true });
@@ -1326,6 +1340,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("pointerleave", () => {
+    pointerActive = false;
     cursor.style.opacity = "0";
     trail.length = 0;
     startAnimation();
@@ -1346,21 +1361,27 @@ document.addEventListener("DOMContentLoaded", () => {
     cursor.style.left = `${cursorX}px`;
     cursor.style.top = `${cursorY}px`;
 
-    while (trail.length && now - trail[0].time > TRAIL_DURATION) {
+    while (
+      trail.length &&
+      now - trail[0].time > TRAIL_DURATION
+    ) {
       trail.shift();
     }
 
     if (trail.length > 1) {
-      for (let index = 1; index < trail.length; index++) {
-        const previous = trail[index - 1];
-        const current = trail[index];
+      for (let i = 1; i < trail.length; i++) {
+        const previous = trail[i - 1];
+        const current = trail[i];
 
         const age = now - current.time;
-        const opacity = Math.max(0, 1 - age / TRAIL_DURATION);
+        const opacity = Math.max(
+          0,
+          1 - age / TRAIL_DURATION
+        );
 
         if (opacity <= 0) continue;
 
-        const progress = index / trail.length;
+        const progress = i / trail.length;
 
         ctx.beginPath();
         ctx.moveTo(previous.x, previous.y);
@@ -1368,10 +1389,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         ctx.lineCap = "round";
         ctx.lineJoin = "round";
-        ctx.strokeStyle = `rgba(0, 255, 145, ${opacity * 0.75})`;
+        ctx.strokeStyle =
+          `rgba(0, 255, 145, ${opacity * 0.75})`;
+
         ctx.lineWidth = 2 + progress * 2;
         ctx.shadowColor = "#00ff91";
         ctx.shadowBlur = 16 * opacity;
+
         ctx.stroke();
       }
     }
