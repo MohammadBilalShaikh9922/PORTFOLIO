@@ -177,7 +177,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const projectCategoryNames = {
     ai: "AI & Machine Learning",
-    web: "Web Applications",
+    quantum: "Quantum Computing",
+    web: "Web Applications & LegalTech",
     emergency: "Emergency Response & IoT"
   };
 
