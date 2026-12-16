@@ -1,3 +1,4 @@
+
 from pathlib import Path
 from copy import deepcopy
 import json
@@ -22,7 +23,6 @@ OUTPUT_DOCX = ROOT / "Mohammad_Bilal_Shaikh_Generated.docx"
 OUTPUT_PDF = ROOT / "portfolio.pdf"
 
 # Only these five projects are included in the CV.
-# Project descriptions and technologies are taken from their portfolio cards.
 SELECTED_PROJECTS = [
     {
         "label": "QuantumInsight",
@@ -55,8 +55,6 @@ SELECTED_PROJECTS = [
     },
 ]
 
-# The script ranks certificates by relevance to AI/software roles and
-# includes no more than five. Ties retain the order in certificates.json.
 CERTIFICATION_PRIORITY_KEYWORDS = [
     "artificial intelligence",
     "machine learning",
@@ -72,7 +70,19 @@ CERTIFICATION_PRIORITY_KEYWORDS = [
     "cybersecurity",
     "quantum",
 ]
+
 MAX_CERTIFICATIONS = 7
+
+# Exclude HSC, SSC, 10th and 12th education entries.
+# Bachelor's degree and other higher education entries remain.
+SCHOOL_EDUCATION_PATTERN = re.compile(
+    r"\b(?:HSC|SSC|10th|12th|"
+    r"higher\s+secondary|senior\s+secondary|"
+    r"secondary\s+school|secondary\s+certificate|"
+    r"higher\s+school\s+certificate|"
+    r"matriculation)\b",
+    re.IGNORECASE,
+)
 
 
 def clean(element):
@@ -94,6 +104,14 @@ def unique(items):
 
 def normalize(value):
     return re.sub(r"[^a-z0-9]+", "", str(value).lower())
+
+
+def is_school_level_education(item):
+    searchable_text = " ".join([
+        item.get("degree", ""),
+        item.get("institution", ""),
+    ])
+    return bool(SCHOOL_EDUCATION_PATTERN.search(searchable_text))
 
 
 def extract_certifications():
@@ -138,8 +156,7 @@ def select_certifications(certifications):
         key=lambda pair: (-score(pair[1]), pair[0]),
     )
 
-    selected = [item for _, item in ranked[:MAX_CERTIFICATIONS]]
-    return selected
+    return [item for _, item in ranked[:MAX_CERTIFICATIONS]]
 
 
 def project_matches(project, aliases):
@@ -246,11 +263,11 @@ def extract_portfolio():
         "Pune, Maharashtra, India",
     ]))
 
-    # EDUCATION
+    # EDUCATION — exclude school-level entries.
     education = []
 
     for card in soup.select(".education-card"):
-        education.append({
+        item = {
             "date": clean(card.select_one(".edu-year")),
             "degree": clean(card.select_one("h3")),
             "institution": clean(card.select_one("p")),
@@ -258,7 +275,10 @@ def extract_portfolio():
                 [clean(x) for x in card.select(".sgpa-row span")]
                 or [clean(x) for x in card.select("strong")]
             ),
-        })
+        }
+
+        if not is_school_level_education(item):
+            education.append(item)
 
     # EXPERIENCE
     experience = []
@@ -273,17 +293,17 @@ def extract_portfolio():
             ]),
         })
 
-    # PROJECTS — support both the older project-card markup and the
-    # current interactive project-selector card deck in index.html.
+    # PROJECTS — support current and older portfolio structures.
     all_projects = []
 
-    # Current portfolio structure: button.project-selector with its
-    # project information stored in data-* attributes.
-    for card in soup.select("#project-selector-grid .project-selector[data-title]"):
+    for card in soup.select(
+        "#project-selector-grid .project-selector[data-title]"
+    ):
         title = card.get("data-title", "").strip()
         description = card.get("data-description", "").strip()
         project_type = card.get("data-type", "").strip()
         technologies = card.get("data-tech", "")
+
         tags = unique(
             item.strip()
             for item in technologies.split("|")
@@ -298,7 +318,7 @@ def extract_portfolio():
                 "tags": tags,
             })
 
-    # Backward compatibility: also read older .project-card elements.
+    # Backward compatibility with older project-card elements.
     for card in soup.select(".project-card"):
         description_element = card.select_one(
             ":scope > p:not(.project-type):not(.project-note)"
@@ -328,7 +348,7 @@ def extract_portfolio():
 
     projects = select_projects(all_projects)
 
-    # CERTIFICATIONS — keep only five relevant items.
+    # CERTIFICATIONS
     all_certifications = extract_certifications()
     certifications = select_certifications(all_certifications)
 
@@ -580,7 +600,7 @@ def generate():
             )
             tags_paragraph.paragraph_format.keep_together = True
 
-    # CERTIFICATIONS — no more than five selected certificates.
+    # CERTIFICATIONS
     make_paragraph(
         document,
         certifications_heading,
@@ -646,6 +666,7 @@ def generate():
     print("CV GENERATED SUCCESSFULLY")
     print(f"Name: {data['name']}")
     print(f"Education records: {len(data['education'])}")
+    print("HSC and SSC entries excluded.")
     print(f"Experience records: {len(data['experience'])}")
     print("Selected projects:")
     for item in data["projects"]:
