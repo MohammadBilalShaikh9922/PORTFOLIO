@@ -49,6 +49,7 @@ SELECTED_PROJECTS = [
         "aliases": [
             "classroom automation system",
             "smart classroom automation system",
+            "smart classroom automation",
             "classroom automation",
         ],
     },
@@ -272,22 +273,58 @@ def extract_portfolio():
             ]),
         })
 
-    # PROJECTS — extract all, then keep only the five selected above.
+    # PROJECTS — support both the older project-card markup and the
+    # current interactive project-selector card deck in index.html.
     all_projects = []
 
+    # Current portfolio structure: button.project-selector with its
+    # project information stored in data-* attributes.
+    for card in soup.select("#project-selector-grid .project-selector[data-title]"):
+        title = card.get("data-title", "").strip()
+        description = card.get("data-description", "").strip()
+        project_type = card.get("data-type", "").strip()
+        technologies = card.get("data-tech", "")
+        tags = unique(
+            item.strip()
+            for item in technologies.split("|")
+            if item.strip()
+        )
+
+        if title:
+            all_projects.append({
+                "name": title,
+                "type": project_type,
+                "description": description,
+                "tags": tags,
+            })
+
+    # Backward compatibility: also read older .project-card elements.
     for card in soup.select(".project-card"):
         description_element = card.select_one(
             ":scope > p:not(.project-type):not(.project-note)"
         )
 
-        all_projects.append({
+        project = {
             "name": clean(card.select_one("h3")),
             "type": clean(card.select_one(".project-type")),
             "description": clean(description_element),
             "tags": unique([
                 clean(x) for x in card.select(".tags span")
             ]),
-        })
+        }
+
+        if project["name"] and not any(
+            normalize(existing["name"]) == normalize(project["name"])
+            for existing in all_projects
+        ):
+            all_projects.append(project)
+
+    if not all_projects:
+        raise ValueError(
+            "No project cards were found. Expected current "
+            "#project-selector-grid .project-selector[data-title] "
+            "or legacy .project-card elements in index.html."
+        )
 
     projects = select_projects(all_projects)
 
