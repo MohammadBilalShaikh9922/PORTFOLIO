@@ -72,7 +72,7 @@ CERTIFICATION_PRIORITY_KEYWORDS = [
     "cybersecurity",
     "quantum",
 ]
-MAX_CERTIFICATIONS = 5
+MAX_CERTIFICATIONS = 7
 
 
 def clean(element):
