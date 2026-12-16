@@ -22,12 +22,8 @@ CERTIFICATES_FILE = ROOT / "assets" / "assets" / "certificates.json"
 OUTPUT_DOCX = ROOT / "Mohammad_Bilal_Shaikh_Generated.docx"
 OUTPUT_PDF = ROOT / "portfolio.pdf"
 
-# Only these five projects are included in the CV.
 SELECTED_PROJECTS = [
-    {
-        "label": "QuantumInsight",
-        "aliases": ["quantuminsight"],
-    },
+    {"label": "QuantumInsight", "aliases": ["quantuminsight"]},
     {
         "label": "ResQRoute AI",
         "aliases": [
@@ -36,10 +32,7 @@ SELECTED_PROJECTS = [
             "emergency ambulance routing",
         ],
     },
-    {
-        "label": "KANOON AI",
-        "aliases": ["kanoon ai"],
-    },
+    {"label": "KANOON AI", "aliases": ["kanoon ai"]},
     {
         "label": "Personal Finance Tracker",
         "aliases": ["personal finance tracker", "finance tracker"],
@@ -73,13 +66,11 @@ CERTIFICATION_PRIORITY_KEYWORDS = [
 
 MAX_CERTIFICATIONS = 7
 
-# Exclude HSC, SSC and other school-level education entries.
 SCHOOL_EDUCATION_PATTERN = re.compile(
     r"\b(?:HSC|SSC|10th|12th|"
     r"higher\s+secondary|senior\s+secondary|"
     r"secondary\s+school|secondary\s+certificate|"
-    r"higher\s+school\s+certificate|"
-    r"matriculation)\b",
+    r"higher\s+school\s+certificate|matriculation)\b",
     re.IGNORECASE,
 )
 
@@ -103,6 +94,10 @@ def unique(items):
 
 def normalize(value):
     return re.sub(r"[^a-z0-9]+", "", str(value).lower())
+
+
+def contains_code_alpha(value):
+    return "codealpha" in normalize(value)
 
 
 def is_school_level_education(item):
@@ -190,13 +185,10 @@ def select_projects(projects):
             missing.append(wanted["label"])
 
     if missing:
-        missing_text = ", ".join(missing)
         raise ValueError(
             "The following selected projects were not found as project "
             "cards in index.html: "
-            f"{missing_text}. Add or correct those project cards in the "
-            "portfolio before generating the CV. The script will not invent "
-            "project descriptions."
+            + ", ".join(missing)
         )
 
     return selected
@@ -224,7 +216,6 @@ def extract_portfolio():
 
     # CONTACT
     contact = soup.select_one(".contact-links")
-
     email = soup.select_one('a[href^="mailto:"]')
     phone = contact.select_one('a[href^="tel:"]') if contact else None
 
@@ -279,25 +270,36 @@ def extract_portfolio():
         if not is_school_level_education(item):
             education.append(item)
 
-    # EXPERIENCE — exclude Code Alpha.
+    # EXPERIENCE — exclude the entire Code Alpha entry.
     experience = []
 
-    for item in soup.select(".timeline-item"):
+    for card in soup.select(".timeline-item"):
+        # Inspect ALL text inside the experience card.
+        complete_entry_text = clean(card)
+
+        if contains_code_alpha(complete_entry_text):
+            print("Excluded Code Alpha experience entry.")
+            continue
+
         experience_item = {
-            "date": clean(item.select_one(".timeline-meta")),
-            "role": clean(item.select_one("h3")),
-            "company": clean(item.select_one(".company")),
+            "date": clean(card.select_one(".timeline-meta")),
+            "role": clean(card.select_one("h3")),
+            "company": clean(card.select_one(".company")),
             "bullets": unique([
-                clean(x) for x in item.select("li")
+                clean(x) for x in card.select("li")
             ]),
         }
 
-        employer_text = " ".join([
-            experience_item["company"],
+        # Additional check on extracted fields.
+        extracted_text = " ".join([
+            experience_item["date"],
             experience_item["role"],
+            experience_item["company"],
+            *experience_item["bullets"],
         ])
 
-        if "code alpha" in employer_text.lower():
+        if contains_code_alpha(extracted_text):
+            print("Excluded Code Alpha experience entry.")
             continue
 
         experience.append(experience_item)
@@ -349,11 +351,7 @@ def extract_portfolio():
             all_projects.append(project)
 
     if not all_projects:
-        raise ValueError(
-            "No project cards were found. Expected current "
-            "#project-selector-grid .project-selector[data-title] "
-            "or legacy .project-card elements in index.html."
-        )
+        raise ValueError("No project cards were found in index.html.")
 
     projects = select_projects(all_projects)
 
@@ -452,6 +450,22 @@ def apply_document_font(document):
                     apply_to_paragraph(paragraph)
 
 
+def remove_code_alpha_from_document(document):
+    # Final safeguard: remove any remaining paragraph containing Code Alpha.
+    for paragraph in list(document.paragraphs):
+        if contains_code_alpha(paragraph.text):
+            paragraph._element.getparent().remove(paragraph._element)
+
+    for table in document.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for paragraph in list(cell.paragraphs):
+                    if contains_code_alpha(paragraph.text):
+                        paragraph._element.getparent().remove(
+                            paragraph._element
+                        )
+
+
 def generate():
     if not TEMPLATE.exists():
         raise FileNotFoundError(
@@ -468,9 +482,7 @@ def generate():
             if paragraph.text.strip() == text:
                 return paragraph
 
-        raise ValueError(
-            f"Template paragraph not found: {text}"
-        )
+        raise ValueError(f"Template paragraph not found: {text}")
 
     # ORIGINAL TEMPLATE FORMATTING PROTOTYPES
     heading = find("EDUCATION")
@@ -645,6 +657,9 @@ def generate():
             f'Spoken Languages: {data["languages"]}',
         )
 
+    # FINAL CODE ALPHA REMOVAL CHECK
+    remove_code_alpha_from_document(document)
+
     # FONT
     apply_document_font(document)
     document.save(OUTPUT_DOCX)
@@ -672,19 +687,29 @@ def generate():
 
     converted.replace(OUTPUT_PDF)
 
-    print("CV GENERATED SUCCESSFULLY")
-    print(f"Name: {data['name']}")
-    print(f"Education records: {len(data['education'])}")
-    print("HSC and SSC entries excluded.")
-    print(f"Experience records: {len(data['experience'])}")
-    print("Code Alpha experience entries excluded.")
-    print("Selected projects:")
+    # VERIFY GENERATED DOCX CONTENT
+    verification = Document(OUTPUT_DOCX)
 
+    generated_text = "\n".join(
+        paragraph.text for paragraph in verification.paragraphs
+    )
+
+    if contains_code_alpha(generated_text):
+        raise RuntimeError(
+            "Code Alpha was still detected in the generated CV."
+        )
+
+    print("CV GENERATED SUCCESSFULLY")
+    print("Code Alpha excluded from CV.")
+    print("HSC and SSC entries excluded.")
+    print(f"Education records: {len(data['education'])}")
+    print(f"Experience records: {len(data['experience'])}")
+
+    print("Selected projects:")
     for item in data["projects"]:
         print(f"  - {item['name']}")
 
     print("Selected certifications:")
-
     for item in data["certifications"]:
         print(f"  - {item}")
 
