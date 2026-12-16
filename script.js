@@ -325,19 +325,45 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function updateProjectDeck() {
     const visibleProjects = getVisibleProjects();
-
-    if (!visibleProjects.length) return;
-
-    let activeIndex = visibleProjects.indexOf(activeProject);
-
-    if (activeIndex < 0) activeIndex = 0;
-
     const total = visibleProjects.length;
 
-    visibleProjects.forEach((project, index) => {
-      const previousIndex = (activeIndex - 1 + total) % total;
-      const nextIndex = (activeIndex + 1) % total;
+    if (!total) {
+      projectSelectors.forEach(project => {
+        project.classList.remove("is-active", "is-prev", "is-next");
+        project.classList.add("is-hidden");
+        project.setAttribute("aria-current", "false");
+        project.tabIndex = -1;
+      });
 
+      if (projectDeckCount) {
+        projectDeckCount.textContent = "00 PROJECTS";
+      }
+
+      if (projectDeckPrevious) projectDeckPrevious.disabled = true;
+      if (projectDeckNext) projectDeckNext.disabled = true;
+      return;
+    }
+
+    let activeIndex = visibleProjects.indexOf(activeProject);
+    if (activeIndex < 0) activeIndex = 0;
+
+    const previousIndex = (activeIndex - 1 + total) % total;
+    const nextIndex = (activeIndex + 1) % total;
+    const visibleSet = new Set(visibleProjects);
+
+    // First clear every card, including cards from other categories.
+    // This prevents stale side cards from remaining on screen after filtering.
+    projectSelectors.forEach(project => {
+      if (!visibleSet.has(project)) {
+        project.classList.remove("is-active", "is-prev", "is-next");
+        project.classList.add("is-hidden");
+        project.setAttribute("aria-current", "false");
+        project.tabIndex = -1;
+      }
+    });
+
+    // Only projects in the selected category may occupy the three deck positions.
+    visibleProjects.forEach((project, index) => {
       const isActive = index === activeIndex;
       const isPrevious = index === previousIndex && total > 2;
       const isNext = index === nextIndex && total > 1;
@@ -345,19 +371,13 @@ document.addEventListener("DOMContentLoaded", () => {
       project.classList.toggle("is-active", isActive);
       project.classList.toggle("is-prev", isPrevious);
       project.classList.toggle("is-next", isNext);
-
       project.classList.toggle(
         "is-hidden",
         !isActive && !isPrevious && !isNext
       );
 
-      project.setAttribute(
-        "aria-current",
-        isActive ? "true" : "false"
-      );
-
-      project.tabIndex =
-        isActive || isPrevious || isNext ? 0 : -1;
+      project.setAttribute("aria-current", isActive ? "true" : "false");
+      project.tabIndex = isActive || isPrevious || isNext ? 0 : -1;
     });
 
     if (projectDeckCount) {
