@@ -73,8 +73,7 @@ CERTIFICATION_PRIORITY_KEYWORDS = [
 
 MAX_CERTIFICATIONS = 7
 
-# Exclude HSC, SSC, 10th and 12th education entries.
-# Bachelor's degree and other higher education entries remain.
+# Exclude HSC, SSC and other school-level education entries.
 SCHOOL_EDUCATION_PATTERN = re.compile(
     r"\b(?:HSC|SSC|10th|12th|"
     r"higher\s+secondary|senior\s+secondary|"
@@ -263,7 +262,7 @@ def extract_portfolio():
         "Pune, Maharashtra, India",
     ]))
 
-    # EDUCATION — exclude school-level entries.
+    # EDUCATION — exclude HSC and SSC.
     education = []
 
     for card in soup.select(".education-card"):
@@ -280,20 +279,30 @@ def extract_portfolio():
         if not is_school_level_education(item):
             education.append(item)
 
-    # EXPERIENCE
+    # EXPERIENCE — exclude Code Alpha.
     experience = []
 
     for item in soup.select(".timeline-item"):
-        experience.append({
+        experience_item = {
             "date": clean(item.select_one(".timeline-meta")),
             "role": clean(item.select_one("h3")),
             "company": clean(item.select_one(".company")),
             "bullets": unique([
                 clean(x) for x in item.select("li")
             ]),
-        })
+        }
 
-    # PROJECTS — support current and older portfolio structures.
+        employer_text = " ".join([
+            experience_item["company"],
+            experience_item["role"],
+        ])
+
+        if "code alpha" in employer_text.lower():
+            continue
+
+        experience.append(experience_item)
+
+    # PROJECTS
     all_projects = []
 
     for card in soup.select(
@@ -318,7 +327,7 @@ def extract_portfolio():
                 "tags": tags,
             })
 
-    # Backward compatibility with older project-card elements.
+    # Backward compatibility with older project cards.
     for card in soup.select(".project-card"):
         description_element = card.select_one(
             ":scope > p:not(.project-type):not(.project-note)"
@@ -510,7 +519,7 @@ def generate():
     paragraph_text(name_paragraph, data["name"])
     paragraph_text(contact_paragraph, data["contact"])
 
-    # REMOVE OLD BODY CONTENT WHILE KEEPING THE HEADER AND SECTION SETTINGS.
+    # REMOVE OLD BODY CONTENT.
     body = document._body._body
 
     for child in list(body):
@@ -564,7 +573,7 @@ def generate():
         for text in item["bullets"]:
             make_paragraph(document, bullet, text)
 
-    # PROJECTS — exactly the five selected projects.
+    # PROJECTS
     make_paragraph(document, projects_heading, "PROJECTS")
 
     for item in data["projects"]:
@@ -668,12 +677,17 @@ def generate():
     print(f"Education records: {len(data['education'])}")
     print("HSC and SSC entries excluded.")
     print(f"Experience records: {len(data['experience'])}")
+    print("Code Alpha experience entries excluded.")
     print("Selected projects:")
+
     for item in data["projects"]:
         print(f"  - {item['name']}")
+
     print("Selected certifications:")
+
     for item in data["certifications"]:
         print(f"  - {item}")
+
     print(f"Technical skill categories: {len(data['skills'])}")
     print(f"Languages: {data['languages']}")
     print(f"PDF: {OUTPUT_PDF}")
