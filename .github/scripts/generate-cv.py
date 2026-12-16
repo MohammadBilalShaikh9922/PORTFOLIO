@@ -1,4 +1,3 @@
-
 from pathlib import Path
 from copy import deepcopy
 import json
@@ -7,6 +6,7 @@ import subprocess
 
 from bs4 import BeautifulSoup
 from docx import Document
+from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.text.paragraph import Paragraph
 from docx.shared import Pt
@@ -21,6 +21,58 @@ CERTIFICATES_FILE = ROOT / "assets" / "assets" / "certificates.json"
 OUTPUT_DOCX = ROOT / "Mohammad_Bilal_Shaikh_Generated.docx"
 OUTPUT_PDF = ROOT / "portfolio.pdf"
 
+# Only these five projects are included in the CV.
+# Project descriptions and technologies are taken from their portfolio cards.
+SELECTED_PROJECTS = [
+    {
+        "label": "QuantumInsight",
+        "aliases": ["quantuminsight"],
+    },
+    {
+        "label": "ResQRoute AI",
+        "aliases": [
+            "resqroute ai",
+            "smart emergency ambulance routing",
+            "emergency ambulance routing",
+        ],
+    },
+    {
+        "label": "KANOON AI",
+        "aliases": ["kanoon ai"],
+    },
+    {
+        "label": "Personal Finance Tracker",
+        "aliases": ["personal finance tracker", "finance tracker"],
+    },
+    {
+        "label": "Classroom Automation System",
+        "aliases": [
+            "classroom automation system",
+            "smart classroom automation system",
+            "classroom automation",
+        ],
+    },
+]
+
+# The script ranks certificates by relevance to AI/software roles and
+# includes no more than five. Ties retain the order in certificates.json.
+CERTIFICATION_PRIORITY_KEYWORDS = [
+    "artificial intelligence",
+    "machine learning",
+    "deep learning",
+    "python",
+    "data science",
+    "data analytics",
+    "cloud",
+    "software development",
+    "programming",
+    "web development",
+    "sql",
+    "cybersecurity",
+    "quantum",
+]
+MAX_CERTIFICATIONS = 5
+
 
 def clean(element):
     return " ".join(element.stripped_strings) if element else ""
@@ -31,12 +83,16 @@ def unique(items):
     seen = set()
 
     for item in items:
-        item = item.strip()
+        item = str(item).strip()
         if item and item not in seen:
             seen.add(item)
             result.append(item)
 
     return result
+
+
+def normalize(value):
+    return re.sub(r"[^a-z0-9]+", "", str(value).lower())
 
 
 def extract_certifications():
@@ -54,6 +110,9 @@ def extract_certifications():
     result = []
 
     for certificate in certificates:
+        if not isinstance(certificate, dict):
+            continue
+
         title = str(certificate.get("title", "")).strip()
         issuer = str(certificate.get("issuer", "")).strip()
 
@@ -65,13 +124,74 @@ def extract_certifications():
     return unique(result)
 
 
+def select_certifications(certifications):
+    def score(item):
+        value = item.lower()
+        return sum(
+            1 for keyword in CERTIFICATION_PRIORITY_KEYWORDS
+            if keyword in value
+        )
+
+    ranked = sorted(
+        enumerate(certifications),
+        key=lambda pair: (-score(pair[1]), pair[0]),
+    )
+
+    selected = [item for _, item in ranked[:MAX_CERTIFICATIONS]]
+    return selected
+
+
+def project_matches(project, aliases):
+    project_name = normalize(project.get("name", ""))
+
+    if not project_name:
+        return False
+
+    return any(
+        normalize(alias) in project_name
+        or project_name in normalize(alias)
+        for alias in aliases
+    )
+
+
+def select_projects(projects):
+    selected = []
+    missing = []
+
+    for wanted in SELECTED_PROJECTS:
+        match = next(
+            (
+                project for project in projects
+                if project_matches(project, wanted["aliases"])
+            ),
+            None,
+        )
+
+        if match:
+            selected.append(match)
+        else:
+            missing.append(wanted["label"])
+
+    if missing:
+        missing_text = ", ".join(missing)
+        raise ValueError(
+            "The following selected projects were not found as project "
+            "cards in index.html: "
+            f"{missing_text}. Add or correct those project cards in the "
+            "portfolio before generating the CV. The script will not invent "
+            "project descriptions."
+        )
+
+    return selected
+
+
 def extract_portfolio():
     if not HTML_FILE.exists():
         raise FileNotFoundError(f"Portfolio HTML missing: {HTML_FILE}")
 
     soup = BeautifulSoup(
         HTML_FILE.read_text(encoding="utf-8"),
-        "html.parser"
+        "html.parser",
     )
 
     # NAME
@@ -152,15 +272,15 @@ def extract_portfolio():
             ]),
         })
 
-    # PROJECTS
-    projects = []
+    # PROJECTS — extract all, then keep only the five selected above.
+    all_projects = []
 
     for card in soup.select(".project-card"):
         description_element = card.select_one(
             ":scope > p:not(.project-type):not(.project-note)"
         )
 
-        projects.append({
+        all_projects.append({
             "name": clean(card.select_one("h3")),
             "type": clean(card.select_one(".project-type")),
             "description": clean(description_element),
@@ -169,8 +289,11 @@ def extract_portfolio():
             ]),
         })
 
-    # CERTIFICATIONS
-    certifications = extract_certifications()
+    projects = select_projects(all_projects)
+
+    # CERTIFICATIONS — keep only five relevant items.
+    all_certifications = extract_certifications()
+    certifications = select_certifications(all_certifications)
 
     # TECHNICAL SKILLS
     skills = {}
@@ -235,8 +358,6 @@ def make_paragraph(document, prototype, value):
 
 
 def apply_document_font(document):
-    from docx.oxml import OxmlElement
-
     def apply_to_paragraph(paragraph):
         for run in paragraph.runs:
             run.font.name = "Times New Roman"
@@ -252,7 +373,7 @@ def apply_document_font(document):
             for font_attr in ("ascii", "hAnsi", "eastAsia", "cs"):
                 rfonts.set(
                     qn(f"w:{font_attr}"),
-                    "Times New Roman"
+                    "Times New Roman",
                 )
 
     for paragraph in document.paragraphs:
@@ -285,7 +406,7 @@ def generate():
             f"Template paragraph not found: {text}"
         )
 
-    # ORIGINAL TEMPLATE FORMATTING
+    # ORIGINAL TEMPLATE FORMATTING PROTOTYPES
     heading = find("EDUCATION")
 
     education_title = find(
@@ -332,7 +453,7 @@ def generate():
     paragraph_text(name_paragraph, data["name"])
     paragraph_text(contact_paragraph, data["contact"])
 
-    # REMOVE OLD CONTENT
+    # REMOVE OLD BODY CONTENT WHILE KEEPING THE HEADER AND SECTION SETTINGS.
     body = document._body._body
 
     for child in list(body):
@@ -355,7 +476,7 @@ def generate():
         make_paragraph(
             document,
             education_title,
-            f'{item["institution"]}    {item["date"]}'
+            f'{item["institution"]}    {item["date"]}',
         )
 
         details = ", ".join(item["details"])
@@ -364,7 +485,7 @@ def generate():
             document,
             education_detail,
             f'{item["degree"]}    {details}'
-            if details else item["degree"]
+            if details else item["degree"],
         )
 
     # EXPERIENCE
@@ -374,33 +495,19 @@ def generate():
         make_paragraph(
             document,
             experience_title,
-            f'{item["role"]}    {item["date"]}'
+            f'{item["role"]}    {item["date"]}',
         )
 
         make_paragraph(
             document,
             experience_company,
-            item["company"]
+            item["company"],
         )
 
         for text in item["bullets"]:
             make_paragraph(document, bullet, text)
 
-    # CERTIFICATIONS
-    make_paragraph(
-        document,
-        certifications_heading,
-        "CERTIFICATIONS"
-    )
-
-    for item in data["certifications"]:
-        make_paragraph(
-            document,
-            certification_bullet,
-            item
-        )
-
-    # PROJECTS
+    # PROJECTS — exactly the five selected projects.
     make_paragraph(document, projects_heading, "PROJECTS")
 
     for item in data["projects"]:
@@ -408,53 +515,60 @@ def generate():
             title_paragraph = make_paragraph(
                 document,
                 project_title,
-                item["name"]
+                item["name"],
             )
-
-            # Keep project title with its category.
             title_paragraph.paragraph_format.keep_with_next = True
 
         if item["type"]:
             type_paragraph = make_paragraph(
                 document,
                 project_type,
-                item["type"]
+                item["type"],
             )
-
-            # Keep category with its description.
             type_paragraph.paragraph_format.keep_with_next = True
 
         if item["description"]:
             description_paragraph = make_paragraph(
                 document,
                 project_bullet,
-                item["description"]
+                item["description"],
             )
-
-            # Do not split a project description across pages.
             description_paragraph.paragraph_format.keep_together = True
 
         if item["tags"]:
             tags_paragraph = make_paragraph(
                 document,
                 project_type,
-                "Technologies: " + ", ".join(item["tags"])
+                "Technologies: " + ", ".join(item["tags"]),
             )
-
             tags_paragraph.paragraph_format.keep_together = True
+
+    # CERTIFICATIONS — no more than five selected certificates.
+    make_paragraph(
+        document,
+        certifications_heading,
+        "CERTIFICATIONS",
+    )
+
+    for item in data["certifications"]:
+        make_paragraph(
+            document,
+            certification_bullet,
+            item,
+        )
 
     # TECHNICAL SKILLS
     make_paragraph(
         document,
         skills_heading,
-        "TECHNICAL SKILLS"
+        "TECHNICAL SKILLS",
     )
 
     for label, values in data["skills"].items():
         make_paragraph(
             document,
             skill_line,
-            f'{label}: {", ".join(values)}'
+            f'{label}: {", ".join(values)}',
         )
 
     # LANGUAGES
@@ -462,12 +576,11 @@ def generate():
         make_paragraph(
             document,
             skill_line,
-            f'Spoken Languages: {data["languages"]}'
+            f'Spoken Languages: {data["languages"]}',
         )
 
     # FONT
     apply_document_font(document)
-
     document.save(OUTPUT_DOCX)
 
     # PDF CONVERSION
@@ -497,8 +610,12 @@ def generate():
     print(f"Name: {data['name']}")
     print(f"Education records: {len(data['education'])}")
     print(f"Experience records: {len(data['experience'])}")
-    print(f"Projects: {len(data['projects'])}")
-    print(f"Certifications: {len(data['certifications'])}")
+    print("Selected projects:")
+    for item in data["projects"]:
+        print(f"  - {item['name']}")
+    print("Selected certifications:")
+    for item in data["certifications"]:
+        print(f"  - {item}")
     print(f"Technical skill categories: {len(data['skills'])}")
     print(f"Languages: {data['languages']}")
     print(f"PDF: {OUTPUT_PDF}")
