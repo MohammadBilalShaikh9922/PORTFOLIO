@@ -223,9 +223,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const category =
       projectCategoryNames[data.category] || "Featured Project";
 
-    const projectNumber =
-      String(projectSelectors.indexOf(project) + 1).padStart(2, "0");
-
     const validLink =
       /^https?:\/\//i.test(String(data.link || "").trim());
 
@@ -236,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const categoryLabel = document.createElement("p");
     categoryLabel.className = "project-details-category";
-    categoryLabel.textContent = `${projectNumber} / 12  ·  ${category}`;
+    categoryLabel.textContent = category;
 
     const title = document.createElement("h3");
     title.className = "project-details-title";
