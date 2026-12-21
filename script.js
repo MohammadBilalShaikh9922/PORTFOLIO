@@ -152,7 +152,10 @@ document.addEventListener("DOMContentLoaded", () => {
     movie: "assets/projects/6.png",
     student: "assets/projects/7.png",
     salary: "assets/projects/8.png",
-    classroom: "assets/projects/9.png"
+    classroom: "assets/projects/9.png",
+    fraudguard: "assets/projects/10.png",
+    customeriq: "assets/projects/11.png",
+    appmarket: "assets/projects/12.png"
   };
 
   projectSelectors.forEach((project, index) => {
