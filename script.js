@@ -177,6 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const projectCategoryNames = {
     ai: "AI & Machine Learning",
+    analytics: "Data Analytics & Business Intelligence",
     quantum: "Quantum Computing",
     web: "Web Applications & LegalTech",
     emergency: "Emergency Response & IoT"
@@ -232,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const categoryLabel = document.createElement("p");
     categoryLabel.className = "project-details-category";
-    categoryLabel.textContent = `${projectNumber} / 09  ·  ${category}`;
+    categoryLabel.textContent = `${projectNumber} / 12  ·  ${category}`;
 
     const title = document.createElement("h3");
     title.className = "project-details-title";
