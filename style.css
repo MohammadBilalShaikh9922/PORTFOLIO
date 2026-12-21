@@ -5365,44 +5365,54 @@ button:focus-visible {
 
 
 /* =========================================================
-   ROTATING SQUARE CUSTOM MOUSE CURSOR
+   SMOOTH DOUBLE-RING NEON MOUSE CURSOR
    ========================================================= */
 
-.custom-rotating-cursor {
+.custom-cursor-ring,
+.custom-cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
-  width: 25px;
-  height: 25px;
-  border: 2px solid #00ff91;
-  border-radius: 3px;
+  border-radius: 50%;
   pointer-events: none;
   z-index: 100000;
   transform: translate(-50%, -50%);
+  will-change: left, top, width, height;
+}
+
+.custom-cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(0, 255, 145, 0.9);
   box-shadow:
-    0 0 8px rgba(0, 255, 145, 0.8),
-    0 0 18px rgba(0, 255, 145, 0.4),
-    inset 0 0 7px rgba(0, 255, 145, 0.2);
-  animation: rotatingSquareCursor 2.5s linear infinite;
+    0 0 9px rgba(0, 255, 145, 0.45),
+    inset 0 0 8px rgba(0, 255, 145, 0.08);
+  background: rgba(0, 255, 145, 0.025);
   transition:
-    width 0.25s ease,
-    height 0.25s ease,
-    background 0.25s ease;
+    width 0.22s ease,
+    height 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease,
+    opacity 0.2s ease;
 }
 
-@keyframes rotatingSquareCursor {
-  from {
-    rotate: 0deg;
-  }
-  to {
-    rotate: 360deg;
-  }
+.custom-cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #baffd8;
+  box-shadow:
+    0 0 6px #00ff91,
+    0 0 13px rgba(0, 255, 145, 0.9);
 }
 
-.custom-rotating-cursor.is-hovering {
-  width: 36px;
-  height: 36px;
-  background: rgba(0, 255, 145, 0.12);
+.custom-cursor-ring.is-hovering {
+  width: 48px;
+  height: 48px;
+  border-color: #baffd8;
+  background: rgba(0, 255, 145, 0.09);
+  box-shadow:
+    0 0 12px rgba(0, 255, 145, 0.7),
+    inset 0 0 10px rgba(0, 255, 145, 0.12);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -5414,7 +5424,8 @@ button:focus-visible {
 }
 
 @media (hover: none), (pointer: coarse) {
-  .custom-rotating-cursor {
+  .custom-cursor-ring,
+  .custom-cursor-dot {
     display: none !important;
   }
 }
