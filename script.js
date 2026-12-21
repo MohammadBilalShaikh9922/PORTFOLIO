@@ -1256,7 +1256,7 @@ function moveProjectDeck(direction) {
 
 
 /* =========================================================
-   ROTATING SQUARE CURSOR + FLOWING NEON GREEN TRAIL
+   SMOOTH DOUBLE-RING CURSOR + FLOWING NEON GREEN TRAIL
    ========================================================= */
 
 (() => {
@@ -1282,11 +1282,16 @@ function moveProjectDeck(direction) {
     return;
   }
 
-  const cursor = document.createElement("div");
-  cursor.className = "custom-rotating-cursor";
-  cursor.setAttribute("aria-hidden", "true");
+  const cursorRing = document.createElement("div");
+  cursorRing.className = "custom-cursor-ring";
+  cursorRing.setAttribute("aria-hidden", "true");
 
-  document.body.appendChild(cursor);
+  const cursorDot = document.createElement("div");
+  cursorDot.className = "custom-cursor-dot";
+  cursorDot.setAttribute("aria-hidden", "true");
+
+  document.body.appendChild(cursorRing);
+  document.body.appendChild(cursorDot);
 
   let width = 0;
   let height = 0;
@@ -1358,21 +1363,23 @@ function moveProjectDeck(direction) {
         "a, button, .project-selector, input, textarea, select, .skill-tab, .back-top"
       )
     ) {
-      cursor.classList.add("is-hovering");
+      cursorRing.classList.add("is-hovering");
     } else {
-      cursor.classList.remove("is-hovering");
+      cursorRing.classList.remove("is-hovering");
     }
   });
 
   document.addEventListener("pointerleave", () => {
     pointerActive = false;
-    cursor.style.opacity = "0";
+    cursorRing.style.opacity = "0";
+    cursorDot.style.opacity = "0";
     trail.length = 0;
     startAnimation();
   });
 
   document.addEventListener("pointerenter", () => {
-    cursor.style.opacity = "1";
+    cursorRing.style.opacity = "1";
+    cursorDot.style.opacity = "1";
   });
 
   function animate() {
@@ -1380,11 +1387,13 @@ function moveProjectDeck(direction) {
 
     ctx.clearRect(0, 0, width, height);
 
-    cursorX += (mouseX - cursorX) * 0.22;
-    cursorY += (mouseY - cursorY) * 0.22;
+    cursorX += (mouseX - cursorX) * 0.18;
+    cursorY += (mouseY - cursorY) * 0.18;
 
-    cursor.style.left = `${cursorX}px`;
-    cursor.style.top = `${cursorY}px`;
+    cursorRing.style.left = `${cursorX}px`;
+    cursorRing.style.top = `${cursorY}px`;
+    cursorDot.style.left = `${mouseX}px`;
+    cursorDot.style.top = `${mouseY}px`;
 
     while (
       trail.length &&
