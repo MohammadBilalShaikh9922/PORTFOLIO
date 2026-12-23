@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const cvDropdown = document.querySelector("#cv-role-dropdown");
   const cvOpenButton = document.querySelector(".download-cv-btn");
   const cvStatus = document.querySelector("#cv-download-status");
+  const cvHeroSection = document.querySelector("#home");
 
   const cvFiles = {
     "ai-ml-engineer": "cv-ai-ml-engineer.pdf",
@@ -22,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cvDropdown.hidden = true;
       cvOpenButton.setAttribute("aria-expanded", "false");
       cvOpenButton.classList.remove("is-expanded");
+      if (cvHeroSection) cvHeroSection.classList.remove("cv-dropdown-open");
     };
 
     const downloadCv = role => {
@@ -50,6 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cvDropdown.hidden = !shouldOpen;
       cvOpenButton.setAttribute("aria-expanded", String(shouldOpen));
       cvOpenButton.classList.toggle("is-expanded", shouldOpen);
+      if (cvHeroSection) cvHeroSection.classList.toggle("cv-dropdown-open", shouldOpen);
       if (cvStatus) cvStatus.textContent = "";
     });
 
