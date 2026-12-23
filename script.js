@@ -10,12 +10,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const cvHeroSection = document.querySelector("#home");
 
   const cvFiles = {
-    "ai-ml-engineer": "cv-ai-ml-engineer.pdf",
-    "data-analyst": "cv-data-analyst.pdf",
-    "data-scientist": "cv-data-scientist.pdf",
-    "software-developer": "cv-software-developer.pdf",
-    "frontend-developer": "cv-frontend-developer.pdf",
-    "general": "portfolio.pdf"
+    "ai-ml-engineer": {
+      path: "cv-ai-ml-engineer.pdf",
+      downloadName: "Mohammad_Bilal_Shaikh_AI_ML_Engineer.pdf"
+    },
+    "data-analyst": {
+      path: "cv-data-analyst.pdf",
+      downloadName: "Mohammad_Bilal_Shaikh_Data_Analyst.pdf"
+    },
+    "data-scientist": {
+      path: "cv-data-scientist.pdf",
+      downloadName: "Mohammad_Bilal_Shaikh_Data_Scientist.pdf"
+    },
+    "software-developer": {
+      path: "cv-software-developer.pdf",
+      downloadName: "Mohammad_Bilal_Shaikh_Software_Developer.pdf"
+    },
+    "frontend-developer": {
+      path: "cv-frontend-developer.pdf",
+      downloadName: "Mohammad_Bilal_Shaikh_Frontend_Developer.pdf"
+    },
+    "general": {
+      path: "portfolio.pdf",
+      downloadName: "Mohammad_Bilal_Shaikh_Resume.pdf"
+    }
   };
 
   if (cvDropdown && cvOpenButton) {
@@ -35,8 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const downloadLink = document.createElement("a");
-      downloadLink.href = file;
-      downloadLink.download = file;
+      downloadLink.href = file.path;
+      downloadLink.download = file.downloadName;
       downloadLink.hidden = true;
       document.body.appendChild(downloadLink);
       downloadLink.click();
