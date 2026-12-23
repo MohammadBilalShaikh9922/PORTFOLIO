@@ -7272,3 +7272,26 @@ background: conic-gradient(
   }
 }
 
+
+
+/* =========================================================
+   CV DROPDOWN — RESERVE SPACE BEFORE THE ABOUT SECTION
+   Keeps the floating panel inside the hero section's layout.
+   The three hero buttons retain their original dimensions.
+   ========================================================= */
+
+#home.hero.cv-dropdown-open {
+  padding-bottom: 520px !important;
+}
+
+@media (max-width: 900px) {
+  #home.hero.cv-dropdown-open {
+    padding-bottom: 520px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #home.hero.cv-dropdown-open {
+    padding-bottom: 520px !important;
+  }
+}
