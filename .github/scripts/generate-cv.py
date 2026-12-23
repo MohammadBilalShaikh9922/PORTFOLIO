@@ -20,48 +20,224 @@ HTML_FILE = ROOT / "index.html"
 CERTIFICATES_FILE = ROOT / "assets" / "assets" / "certificates.json"
 
 
+# ---------------------------------------------------------
+# ROLE PROFILES
+# Projects and keyword priorities vary by selected role.
+# All technical skills and all seven certificates are kept.
+# ---------------------------------------------------------
+
 ROLE_PROFILES = {
- "ai-ml-engineer":{"label":"AI / Machine Learning Engineer","filename":"cv-ai-ml-engineer.pdf",
- "projects":[{"label":"QuantumInsight","aliases":["quantuminsight"]},{"label":"Spam Email Classifier","aliases":["spam email classifier"]},{"label":"Movie Recommendation System","aliases":["movie recommendation system"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"Salary Prediction App","aliases":["salary prediction app"]}],
- "skills":["programming","artificial intelligence","backend","tools"],
- "skill_keywords":["python","machine learning","natural language processing","scikit-learn","pandas","numpy","qiskit","sql","jupyter notebook","streamlit","fastapi"],
- "certifications":["artificial intelligence","agentic ai","large language models","prompting","python","machine learning","quantum"]},
- "data-analyst":{"label":"Data Analyst","filename":"cv-data-analyst.pdf",
- "projects":[{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"CustomerIQ","aliases":["customeriq"]},{"label":"AppMarket Intelligence","aliases":["appmarket intelligence"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]}],
- "skills":["programming","artificial intelligence","backend","tools"],
- "skill_keywords":["python","data analysis","pandas","numpy","sql","jupyter notebook","streamlit","github","statistics"],
- "certifications":["sql","mysql","data analytics","data analysis","statistics","python","excel"]},
- "data-scientist":{"label":"Data Scientist","filename":"cv-data-scientist.pdf",
- "projects":[{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"CustomerIQ","aliases":["customeriq"]},{"label":"Spam Email Classifier","aliases":["spam email classifier"]},{"label":"Movie Recommendation System","aliases":["movie recommendation system"]},{"label":"Salary Prediction App","aliases":["salary prediction app"]}],
- "skills":["programming","artificial intelligence","backend","tools"],
- "skill_keywords":["python","machine learning","natural language processing","data analysis","scikit-learn","pandas","numpy","sql","jupyter notebook","streamlit"],
- "certifications":["artificial intelligence","large language models","sql","mysql","python","statistics","data science","machine learning"]},
- "software-developer":{"label":"Software Developer","filename":"cv-software-developer.pdf",
- "projects":[{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"Smart Classroom Automation","aliases":["smart classroom automation"]},{"label":"QuantumInsight","aliases":["quantuminsight"]}],
- "skills":["programming","backend","tools","professional"],
- "skill_keywords":["python","c++","javascript","typescript","react","next.js","fastapi","postgresql","supabase","sql","rest apis","github","git","cloudflare","vercel","neon"],
- "certifications":["open source","github","mysql","sql","web development","aws cloud","python","software development"]},
- "frontend-developer":{"label":"Frontend Developer","filename":"cv-frontend-developer.pdf",
- "projects":[{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"AppMarket Intelligence","aliases":["appmarket intelligence"]}],
- "skills":["programming","tools","professional"],
- "skill_keywords":["javascript","html5","css3","typescript","react","next.js","github","git","vercel","cloudflare"],
- "certifications":["html","css","web development","github","javascript","react","software development"]},
- "general":{"label":"General / All-Rounder","filename":"portfolio.pdf",
- "projects":[{"label":"QuantumInsight","aliases":["quantuminsight"]},{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"Classroom Automation System","aliases":["smart classroom automation"]}],
- "skills":["programming","artificial intelligence","backend","tools","professional"],
- "skill_keywords":[],
- "certifications":["artificial intelligence","agentic ai","large language models","prompting","open source","github","mysql","sql","web development","aws cloud","python","programming","quantum"]}
+    "ai-ml-engineer": {
+        "label": "AI / Machine Learning Engineer",
+        "filename": "cv-ai-ml-engineer.pdf",
+        "projects": [
+            {"label": "QuantumInsight", "aliases": ["quantuminsight"]},
+            {"label": "Spam Email Classifier", "aliases": ["spam email classifier"]},
+            {"label": "Movie Recommendation System", "aliases": ["movie recommendation system"]},
+            {"label": "Student Performance Prediction", "aliases": ["student performance prediction"]},
+            {"label": "FraudGuard", "aliases": ["fraudguard"]},
+            {"label": "Salary Prediction App", "aliases": ["salary prediction app"]},
+        ],
+        "skill_keywords": [
+            "python", "machine learning", "natural language processing",
+            "scikit-learn", "pandas", "numpy", "qiskit", "sql",
+            "jupyter notebook", "streamlit", "fastapi",
+        ],
+        "certifications": [
+            "artificial intelligence", "agentic ai", "mysql", "sql",
+            "open source", "github", "aws",
+        ],
+    },
+
+    "data-analyst": {
+        "label": "Data Analyst",
+        "filename": "cv-data-analyst.pdf",
+        "projects": [
+            {"label": "FraudGuard", "aliases": ["fraudguard"]},
+            {"label": "CustomerIQ", "aliases": ["customeriq"]},
+            {"label": "AppMarket Intelligence", "aliases": ["appmarket intelligence"]},
+            {"label": "Student Performance Prediction", "aliases": ["student performance prediction"]},
+            {"label": "Personal Finance Tracker", "aliases": ["personal finance tracker"]},
+        ],
+        "skill_keywords": [
+            "python", "data analysis", "pandas", "numpy", "sql",
+            "jupyter notebook", "streamlit", "github",
+        ],
+        "certifications": [
+            "sql", "mysql", "artificial intelligence", "aws",
+            "open source", "github", "agentic ai",
+        ],
+    },
+
+    "data-scientist": {
+        "label": "Data Scientist",
+        "filename": "cv-data-scientist.pdf",
+        "projects": [
+            {"label": "FraudGuard", "aliases": ["fraudguard"]},
+            {"label": "Student Performance Prediction", "aliases": ["student performance prediction"]},
+            {"label": "CustomerIQ", "aliases": ["customeriq"]},
+            {"label": "Spam Email Classifier", "aliases": ["spam email classifier"]},
+            {"label": "Movie Recommendation System", "aliases": ["movie recommendation system"]},
+            {"label": "Salary Prediction App", "aliases": ["salary prediction app"]},
+        ],
+        "skill_keywords": [
+            "python", "machine learning", "natural language processing",
+            "data analysis", "scikit-learn", "pandas", "numpy",
+            "sql", "jupyter notebook", "streamlit",
+        ],
+        "certifications": [
+            "artificial intelligence", "sql", "mysql", "agentic ai",
+            "aws", "open source", "github",
+        ],
+    },
+
+    "software-developer": {
+        "label": "Software Developer",
+        "filename": "cv-software-developer.pdf",
+        "projects": [
+            {"label": "ResQRoute AI", "aliases": ["resqroute ai"]},
+            {"label": "KANOON AI", "aliases": ["kanoon ai"]},
+            {"label": "Personal Finance Tracker", "aliases": ["personal finance tracker"]},
+            {"label": "Smart Classroom Automation", "aliases": ["smart classroom automation"]},
+            {"label": "QuantumInsight", "aliases": ["quantuminsight"]},
+        ],
+        "skill_keywords": [
+            "python", "c++", "javascript", "typescript", "react",
+            "next.js", "fastapi", "postgresql", "supabase", "sql",
+            "rest apis", "github", "git", "cloudflare", "vercel",
+        ],
+        "certifications": [
+            "open source", "github", "mysql", "sql", "aws",
+            "artificial intelligence", "agentic ai",
+        ],
+    },
+
+    "frontend-developer": {
+        "label": "Frontend Developer",
+        "filename": "cv-frontend-developer.pdf",
+        "projects": [
+            {"label": "ResQRoute AI", "aliases": ["resqroute ai"]},
+            {"label": "KANOON AI", "aliases": ["kanoon ai"]},
+            {"label": "Personal Finance Tracker", "aliases": ["personal finance tracker"]},
+            {"label": "AppMarket Intelligence", "aliases": ["appmarket intelligence"]},
+        ],
+        "skill_keywords": [
+            "javascript", "html5", "css3", "typescript", "react",
+            "next.js", "github", "git", "vercel", "cloudflare",
+        ],
+        "certifications": [
+            "github", "open source", "mysql", "sql",
+            "artificial intelligence", "agentic ai", "aws",
+        ],
+    },
+
+    "general": {
+        "label": "General / All-Rounder",
+        "filename": "portfolio.pdf",
+        "projects": [
+            {"label": "QuantumInsight", "aliases": ["quantuminsight"]},
+            {"label": "ResQRoute AI", "aliases": ["resqroute ai"]},
+            {"label": "KANOON AI", "aliases": ["kanoon ai"]},
+            {"label": "Personal Finance Tracker", "aliases": ["personal finance tracker"]},
+            {"label": "Classroom Automation System", "aliases": ["smart classroom automation"]},
+        ],
+        "skill_keywords": [],
+        "certifications": [
+            "mysql", "sql", "artificial intelligence", "open source",
+            "agentic ai", "github", "aws",
+        ],
+    },
 }
-MAX_CERTIFICATIONS = 7
+
+
+# ---------------------------------------------------------
+# REQUIRED CERTIFICATIONS
+# These seven certificates appear in every role CV.
+# ---------------------------------------------------------
+
+REQUIRED_CERTIFICATIONS = [
+    "MySQL for Beginners",
+    "SQL (Basic)",
+    "Getting Started with Artificial Intelligence",
+    "What is Open Source?",
+    "Introduction to Agentic AI on AWS",
+    "GitHub Tutorial: Beginner's Training Guide",
+    "Introduction to AWS Cloud Game Development",
+]
+
+
+# ---------------------------------------------------------
+# ALL TECHNICAL SKILLS
+# Every category and every listed technology is included.
+# Role keywords only affect ordering.
+# ---------------------------------------------------------
+
+SKILL_CATEGORIES = {
+    "Programming & Web Development": [
+        "Python",
+        "C++",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "TypeScript",
+        "React",
+        "Next.js",
+    ],
+
+    "Artificial Intelligence & Machine Learning": [
+        "Machine Learning",
+        "Natural Language Processing",
+        "Data Analysis",
+        "Scikit-learn",
+        "Pandas",
+        "NumPy",
+        "Qiskit",
+    ],
+
+    "Backend & Databases": [
+        "FastAPI",
+        "PostgreSQL",
+        "Supabase",
+        "SQL",
+        "REST APIs",
+    ],
+
+    "Tools & Platforms": [
+        "GitHub",
+        "Git",
+        "Cloudflare",
+        "Streamlit",
+        "Leaflet",
+        "Vercel",
+        "Neon",
+        "UptimeRobot",
+        "Brevo",
+        "OSRM",
+        "Jupyter Notebook",
+    ],
+}
+
+
+SPOKEN_LANGUAGES = "English · Hindi · Marathi"
+
+
+# ---------------------------------------------------------
+# EDUCATION FILTER
+# Excludes HSC, SSC, 10th and 12th-level education.
+# ---------------------------------------------------------
 
 SCHOOL_EDUCATION_PATTERN = re.compile(
-    r"\\b(?:HSC|SSC|10th|12th|"
-    r"higher\\s+secondary|senior\\s+secondary|"
-    r"secondary\\s+school|secondary\\s+certificate|"
-    r"higher\\s+school\\s+certificate|matriculation)\\b",
+    r"\b(?:HSC|SSC|10th|12th|"
+    r"higher\s+secondary|senior\s+secondary|"
+    r"secondary\s+school|secondary\s+certificate|"
+    r"higher\s+school\s+certificate|matriculation)\b",
     re.IGNORECASE,
 )
 
+
+# ---------------------------------------------------------
+# GENERAL HELPERS
+# ---------------------------------------------------------
 
 def clean(element):
     return " ".join(element.stripped_strings) if element else ""
@@ -73,6 +249,7 @@ def unique(items):
 
     for item in items:
         item = str(item).strip()
+
         if item and item not in seen:
             seen.add(item)
             result.append(item)
@@ -93,8 +270,15 @@ def is_school_level_education(item):
         item.get("degree", ""),
         item.get("institution", ""),
     ])
-    return bool(SCHOOL_EDUCATION_PATTERN.search(searchable_text))
 
+    return bool(
+        SCHOOL_EDUCATION_PATTERN.search(searchable_text)
+    )
+
+
+# ---------------------------------------------------------
+# CERTIFICATION EXTRACTION
+# ---------------------------------------------------------
 
 def extract_certifications():
     if not CERTIFICATES_FILE.exists():
@@ -106,7 +290,9 @@ def extract_certifications():
         certificates = json.load(file)
 
     if not isinstance(certificates, list):
-        raise ValueError("certificates.json must contain a JSON array.")
+        raise ValueError(
+            "certificates.json must contain a JSON array."
+        )
 
     result = []
 
@@ -126,46 +312,50 @@ def extract_certifications():
 
 
 def select_certifications(certifications, priority_keywords):
-    # Keep the exact seven certificates requested for every role CV.
-    requested = [
-        "MySQL for Beginners",
-        "SQL (Basic)",
-        "Getting Started with Artificial Intelligence",
-        "What is Open Source?",
-        "Introduction to Agentic AI on AWS",
-        "GitHub Tutorial: Beginner's Training Guide",
-        "Introduction to AWS Cloud Game Development",
-    ]
-
     by_title = {
         normalize(item.split(" — ", 1)[0]): item
         for item in certifications
     }
 
-    missing = [title for title in requested if normalize(title) not in by_title]
+    missing = [
+        title for title in REQUIRED_CERTIFICATIONS
+        if normalize(title) not in by_title
+    ]
+
     if missing:
         raise ValueError(
             "Required certifications missing from certificates.json: "
             + ", ".join(missing)
         )
 
-    # Rank the seven required certificates for the selected role while
-    # retaining every requested certificate in the generated CV.
-    def score(item):
-        value = item.lower()
-        return sum(1 for keyword in priority_keywords if keyword in value)
-
-    selected = [by_title[normalize(title)] for title in requested]
-    return sorted(
-        enumerate(selected),
-        key=lambda pair: (-score(pair[1]), pair[0]),
-    ) and [
-        item for _, item in sorted(
-            enumerate(selected),
-            key=lambda pair: (-score(pair[1]), pair[0]),
-        )
+    selected = [
+        by_title[normalize(title)]
+        for title in REQUIRED_CERTIFICATIONS
     ]
 
+    def score(item):
+        normalized_item = normalize(item)
+
+        return sum(
+            1 for keyword in priority_keywords
+            if normalize(keyword) in normalized_item
+        )
+
+    indexed = list(enumerate(selected))
+
+    indexed.sort(
+        key=lambda pair: (
+            -score(pair[1]),
+            pair[0],
+        )
+    )
+
+    return [item for _, item in indexed]
+
+
+# ---------------------------------------------------------
+# PROJECT SELECTION
+# ---------------------------------------------------------
 
 def project_matches(project, aliases):
     project_name = normalize(project.get("name", ""))
@@ -200,18 +390,24 @@ def select_projects(projects, selected_projects):
 
     if missing:
         raise ValueError(
-            "The following selected projects were not found as project "
-            "cards in index.html: "
+            "The following selected projects were not found in index.html: "
             + ", ".join(missing)
         )
 
     return selected
 
 
+# ---------------------------------------------------------
+# PORTFOLIO DATA EXTRACTION
+# ---------------------------------------------------------
+
 def extract_portfolio(role_key):
     profile = ROLE_PROFILES[role_key]
+
     if not HTML_FILE.exists():
-        raise FileNotFoundError(f"Portfolio HTML missing: {HTML_FILE}")
+        raise FileNotFoundError(
+            f"Portfolio HTML missing: {HTML_FILE}"
+        )
 
     soup = BeautifulSoup(
         HTML_FILE.read_text(encoding="utf-8"),
@@ -227,12 +423,17 @@ def extract_portfolio(role_key):
     name = clean(name_element).rstrip(".")
 
     if not name:
-        raise ValueError("Could not extract your name from index.html.")
+        raise ValueError(
+            "Could not extract your name from index.html."
+        )
 
     # CONTACT
     contact = soup.select_one(".contact-links")
     email = soup.select_one('a[href^="mailto:"]')
-    phone = contact.select_one('a[href^="tel:"]') if contact else None
+    phone = (
+        contact.select_one('a[href^="tel:"]')
+        if contact else None
+    )
 
     if not phone and contact:
         for item in contact.select("div"):
@@ -240,8 +441,13 @@ def extract_portfolio(role_key):
                 phone = item.find("strong")
                 break
 
-    linkedin = soup.select_one('a[href*="linkedin.com/in/"]')
-    github = soup.select_one('a[href*="github.com/"]')
+    linkedin = soup.select_one(
+        'a[href*="linkedin.com/in/"]'
+    )
+
+    github = soup.select_one(
+        'a[href*="github.com/"]'
+    )
 
     email_value = (
         email.get("href", "").replace("mailto:", "").strip()
@@ -268,7 +474,7 @@ def extract_portfolio(role_key):
         "Pune, Maharashtra, India",
     ]))
 
-    # EDUCATION — exclude HSC and SSC.
+    # EDUCATION — EXCLUDE HSC AND SSC
     education = []
 
     for card in soup.select(".education-card"):
@@ -285,15 +491,14 @@ def extract_portfolio(role_key):
         if not is_school_level_education(item):
             education.append(item)
 
-    # EXPERIENCE — exclude the entire Code Alpha entry.
+    # EXPERIENCE — EXCLUDE CODEALPHA
     experience = []
 
     for card in soup.select(".timeline-item"):
-        # Inspect ALL text inside the experience card.
         complete_entry_text = clean(card)
 
         if contains_code_alpha(complete_entry_text):
-            print("Excluded Code Alpha experience entry.")
+            print("Excluded CodeAlpha experience entry.")
             continue
 
         experience_item = {
@@ -305,7 +510,6 @@ def extract_portfolio(role_key):
             ]),
         }
 
-        # Additional check on extracted fields.
         extracted_text = " ".join([
             experience_item["date"],
             experience_item["role"],
@@ -314,7 +518,7 @@ def extract_portfolio(role_key):
         ])
 
         if contains_code_alpha(extracted_text):
-            print("Excluded Code Alpha experience entry.")
+            print("Excluded CodeAlpha experience entry.")
             continue
 
         experience.append(experience_item)
@@ -344,7 +548,7 @@ def extract_portfolio(role_key):
                 "tags": tags,
             })
 
-    # Backward compatibility with older project cards.
+    # Support older project card structure.
     for card in soup.select(".project-card"):
         description_element = card.select_one(
             ":scope > p:not(.project-type):not(.project-note)"
@@ -366,78 +570,54 @@ def extract_portfolio(role_key):
             all_projects.append(project)
 
     if not all_projects:
-        raise ValueError("No project cards were found in index.html.")
+        raise ValueError(
+            "No project cards were found in index.html."
+        )
 
-    projects = select_projects(all_projects, profile["projects"])
+    projects = select_projects(
+        all_projects,
+        profile["projects"],
+    )
 
-    # CERTIFICATIONS
+    # CERTIFICATIONS — ALL SEVEN IN EVERY CV
     all_certifications = extract_certifications()
-    certifications = select_certifications(all_certifications, profile["certifications"])
 
-    # TECHNICAL SKILLS — include every requested technical category
-    # and every skill in every role-specific CV. Role keywords only change
-    # the order, never remove skills.
-    category_order = [
-        ("Programming & Web Development", ["programming", "web development"]),
-        ("Artificial Intelligence & Machine Learning", ["artificial intelligence"]),
-        ("Backend & Databases", ["backend", "databases"]),
-        ("Tools & Platforms", ["tools", "platforms"]),
-    ]
+    certifications = select_certifications(
+        all_certifications,
+        profile["certifications"],
+    )
 
+    # TECHNICAL SKILLS — ALL FOUR CATEGORIES IN EVERY CV
     skills = {}
-    extracted_panels = {}
-
-    for panel in soup.select(".skill-panel"):
-        heading = clean(panel.select_one("h3"))
-        values = unique([
-            clean(item)
-            for item in panel.select(".skill-tech strong")
-        ])
-        if heading and values:
-            extracted_panels[normalize(heading)] = (heading, values)
 
     preferred_skills = profile.get("skill_keywords", [])
 
-    for output_heading, aliases in category_order:
-        match = next(
-            (
-                extracted_panels[normalize(source_heading)]
-                for source_heading, values in extracted_panels.values()
-                if any(
-                    normalize(alias) in normalize(source_heading)
-                    or normalize(source_heading) in normalize(alias)
-                    for alias in aliases
-                )
-            ),
-            None,
-        )
-
-        if not match:
-            raise ValueError(
-                f"Required technical skill category not found: {output_heading}"
-            )
-
-        source_heading, values = match
+    for category, original_values in SKILL_CATEGORIES.items():
 
         def skill_score(value):
             normalized_value = normalize(value)
+
             return sum(
                 1 for keyword in preferred_skills
                 if normalize(keyword) in normalized_value
                 or normalized_value in normalize(keyword)
             )
 
-        values = [
-            value for _, value in sorted(
-                enumerate(values),
-                key=lambda pair: (-skill_score(pair[1]), pair[0]),
+        indexed_values = list(enumerate(original_values))
+
+        indexed_values.sort(
+            key=lambda pair: (
+                -skill_score(pair[1]),
+                pair[0],
             )
+        )
+
+        skills[category] = [
+            value for _, value in indexed_values
         ]
 
-        skills[output_heading] = values
-
-    # LANGUAGES
-    languages = clean(soup.select_one(".language-card h2"))
+    # SPOKEN LANGUAGES
+    languages = SPOKEN_LANGUAGES
 
     return {
         "name": name,
@@ -451,12 +631,20 @@ def extract_portfolio(role_key):
     }
 
 
+# ---------------------------------------------------------
+# WORD DOCUMENT HELPERS
+# ---------------------------------------------------------
+
 def paragraph_text(paragraph, value):
-    first_run = paragraph.runs[0] if paragraph.runs else None
+    first_run = (
+        paragraph.runs[0]
+        if paragraph.runs else None
+    )
 
     run_properties = (
         deepcopy(first_run._r.rPr)
-        if first_run is not None and first_run._r.rPr is not None
+        if first_run is not None
+        and first_run._r.rPr is not None
         else None
     )
 
@@ -474,7 +662,10 @@ def make_paragraph(document, prototype, value):
     section_properties = body.find(qn("w:sectPr"))
 
     if section_properties is not None:
-        body.insert(body.index(section_properties), element)
+        body.insert(
+            body.index(section_properties),
+            element,
+        )
     else:
         body.append(element)
 
@@ -497,7 +688,9 @@ def apply_document_font(document):
                 rfonts = OxmlElement("w:rFonts")
                 rpr.insert(0, rfonts)
 
-            for font_attr in ("ascii", "hAnsi", "eastAsia", "cs"):
+            for font_attr in (
+                "ascii", "hAnsi", "eastAsia", "cs"
+            ):
                 rfonts.set(
                     qn(f"w:{font_attr}"),
                     "Times New Roman",
@@ -514,10 +707,11 @@ def apply_document_font(document):
 
 
 def remove_code_alpha_from_document(document):
-    # Final safeguard: remove any remaining paragraph containing Code Alpha.
     for paragraph in list(document.paragraphs):
         if contains_code_alpha(paragraph.text):
-            paragraph._element.getparent().remove(paragraph._element)
+            paragraph._element.getparent().remove(
+                paragraph._element
+            )
 
     for table in document.tables:
         for row in table.rows:
@@ -529,10 +723,25 @@ def remove_code_alpha_from_document(document):
                         )
 
 
+# ---------------------------------------------------------
+# GENERATE ROLE-SPECIFIC CV
+# ---------------------------------------------------------
+
 def generate(role_key):
     profile = ROLE_PROFILES[role_key]
+
     output_pdf = ROOT / profile["filename"]
-    output_docx = (ROOT / "Mohammad_Bilal_Shaikh_Generated.docx" if role_key == "general" else ROOT / f"Mohammad_Bilal_Shaikh_{role_key.replace('-', '_')}.docx")
+
+    if role_key == "general":
+        output_docx = (
+            ROOT / "Mohammad_Bilal_Shaikh_Generated.docx"
+        )
+    else:
+        output_docx = (
+            ROOT
+            / f"Mohammad_Bilal_Shaikh_{role_key.replace('-', '_')}.docx"
+        )
+
     if not TEMPLATE.exists():
         raise FileNotFoundError(
             f"CV template missing: {TEMPLATE}"
@@ -548,9 +757,11 @@ def generate(role_key):
             if paragraph.text.strip() == text:
                 return paragraph
 
-        raise ValueError(f"Template paragraph not found: {text}")
+        raise ValueError(
+            f"Template paragraph not found: {text}"
+        )
 
-    # ORIGINAL TEMPLATE FORMATTING PROTOTYPES
+    # TEMPLATE FORMATTING PROTOTYPES
     heading = find("EDUCATION")
 
     education_title = find(
@@ -567,7 +778,9 @@ def generate(role_key):
         "Artificial Intelligence InternFeb. 2026 – Mar. 2026"
     )
 
-    experience_company = find("Codec Technologies IndiaRemote")
+    experience_company = find(
+        "Codec Technologies IndiaRemote"
+    )
 
     bullet = find(
         "Worked on Natural Language Processing (NLP) tasks as part of the internship project"
@@ -597,7 +810,7 @@ def generate(role_key):
     paragraph_text(name_paragraph, data["name"])
     paragraph_text(contact_paragraph, data["contact"])
 
-    # REMOVE OLD BODY CONTENT.
+    # REMOVE OLD BODY CONTENT
     body = document._body._body
 
     for child in list(body):
@@ -628,12 +841,18 @@ def generate(role_key):
         make_paragraph(
             document,
             education_detail,
-            f'{item["degree"]}    {details}'
-            if details else item["degree"],
+            (
+                f'{item["degree"]}    {details}'
+                if details else item["degree"]
+            ),
         )
 
     # EXPERIENCE
-    make_paragraph(document, experience_heading, "EXPERIENCE")
+    make_paragraph(
+        document,
+        experience_heading,
+        "EXPERIENCE",
+    )
 
     for item in data["experience"]:
         make_paragraph(
@@ -649,10 +868,18 @@ def generate(role_key):
         )
 
         for text in item["bullets"]:
-            make_paragraph(document, bullet, text)
+            make_paragraph(
+                document,
+                bullet,
+                text,
+            )
 
     # PROJECTS
-    make_paragraph(document, projects_heading, "PROJECTS")
+    make_paragraph(
+        document,
+        projects_heading,
+        "PROJECTS",
+    )
 
     for item in data["projects"]:
         if item["name"]:
@@ -661,6 +888,7 @@ def generate(role_key):
                 project_title,
                 item["name"],
             )
+
             title_paragraph.paragraph_format.keep_with_next = True
 
         if item["type"]:
@@ -669,6 +897,7 @@ def generate(role_key):
                 project_type,
                 item["type"],
             )
+
             type_paragraph.paragraph_format.keep_with_next = True
 
         if item["description"]:
@@ -677,6 +906,7 @@ def generate(role_key):
                 project_bullet,
                 item["description"],
             )
+
             description_paragraph.paragraph_format.keep_together = True
 
         if item["tags"]:
@@ -685,6 +915,7 @@ def generate(role_key):
                 project_type,
                 "Technologies: " + ", ".join(item["tags"]),
             )
+
             tags_paragraph.paragraph_format.keep_together = True
 
     # CERTIFICATIONS
@@ -715,19 +946,19 @@ def generate(role_key):
             f'{label}: {", ".join(values)}',
         )
 
-    # LANGUAGES
-    if data["languages"]:
-        make_paragraph(
-            document,
-            skill_line,
-            f'Spoken Languages: {data["languages"]}',
-        )
+    # SPOKEN LANGUAGES
+    make_paragraph(
+        document,
+        skill_line,
+        f'Spoken Languages: {data["languages"]}',
+    )
 
-    # FINAL CODE ALPHA REMOVAL CHECK
+    # FINAL CODEALPHA REMOVAL CHECK
     remove_code_alpha_from_document(document)
 
-    # FONT
+    # APPLY FONT
     apply_document_font(document)
+
     document.save(output_docx)
 
     # PDF CONVERSION
@@ -736,15 +967,18 @@ def generate(role_key):
     if converted.exists():
         converted.unlink()
 
-    subprocess.run([
-        "libreoffice",
-        "--headless",
-        "--convert-to",
-        "pdf",
-        "--outdir",
-        str(ROOT),
-        str(output_docx),
-    ], check=True)
+    subprocess.run(
+        [
+            "libreoffice",
+            "--headless",
+            "--convert-to",
+            "pdf",
+            "--outdir",
+            str(ROOT),
+            str(output_docx),
+        ],
+        check=True,
+    )
 
     if not converted.exists():
         raise RuntimeError(
@@ -753,39 +987,49 @@ def generate(role_key):
 
     converted.replace(output_pdf)
 
-    # VERIFY GENERATED DOCX CONTENT
+    # VERIFY GENERATED DOCX
     verification = Document(output_docx)
 
     generated_text = "\n".join(
-        paragraph.text for paragraph in verification.paragraphs
+        paragraph.text
+        for paragraph in verification.paragraphs
     )
 
     if contains_code_alpha(generated_text):
         raise RuntimeError(
-            "Code Alpha was still detected in the generated CV."
+            "CodeAlpha was still detected in the generated CV."
         )
 
-    print("CV GENERATED SUCCESSFULLY")
-    print("Code Alpha excluded from CV.")
+    print("\nCV GENERATED SUCCESSFULLY")
+    print("CodeAlpha excluded from CV.")
     print("HSC and SSC entries excluded.")
+    print("All seven required certificates included.")
+    print("All four technical skill categories included.")
     print(f"Education records: {len(data['education'])}")
     print(f"Experience records: {len(data['experience'])}")
 
-    print("Selected projects:")
+    print("\nSelected projects:")
     for item in data["projects"]:
         print(f"  - {item['name']}")
 
-    print("Selected certifications:")
+    print("\nSelected certifications:")
     for item in data["certifications"]:
         print(f"  - {item}")
 
-    print(f"Technical skill categories: {len(data['skills'])}")
+    print(
+        f"\nTechnical skill categories: {len(data['skills'])}"
+    )
+
     print(f"Languages: {data['languages']}")
     print(f"Target role: {profile['label']}")
     print(f"PDF: {output_pdf}")
 
 
+# ---------------------------------------------------------
+# GENERATE ALL SIX CV VERSIONS
+# ---------------------------------------------------------
+
 if __name__ == "__main__":
     for role in ROLE_PROFILES:
-        print("\\n" + "=" * 60)
+        print("\n" + "=" * 60)
         generate(role)
