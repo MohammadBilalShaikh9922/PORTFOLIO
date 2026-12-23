@@ -6687,3 +6687,137 @@ background: conic-gradient(
     margin: 10px auto;
   }
 }
+
+
+/* =========================================================
+   ROLE-BASED CV DOWNLOAD DIALOG
+   ========================================================= */
+
+.cv-role-dialog {
+  width: min(520px, calc(100% - 32px));
+  max-width: 520px;
+  padding: 0;
+  border: 1px solid rgba(85, 223, 120, .38);
+  border-radius: 22px;
+  color: var(--text, #f2f7f2);
+  background: #0b120d;
+  box-shadow: 0 28px 100px rgba(0, 0, 0, .72), 0 0 35px rgba(85, 223, 120, .12);
+}
+
+.cv-role-dialog::backdrop {
+  background: rgba(0, 0, 0, .78);
+  backdrop-filter: blur(8px);
+}
+
+.cv-dialog-panel {
+  position: relative;
+  padding: 36px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(85, 223, 120, .11), transparent 42%),
+    linear-gradient(145deg, #101b13, #080d09);
+}
+
+.cv-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 17px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 50%;
+  color: #dce8de;
+  background: rgba(255, 255, 255, .04);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.cv-dialog-panel h2 {
+  margin: 12px 35px 10px 0;
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(27px, 5vw, 36px);
+  line-height: 1.15;
+}
+
+.cv-dialog-panel h2 span {
+  color: var(--green, #55df78);
+}
+
+.cv-dialog-description,
+.cv-role-note {
+  color: var(--text-secondary, #aab8ad);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.cv-role-label {
+  display: block;
+  margin: 25px 0 9px;
+  color: var(--green, #55df78);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.cv-role-select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid rgba(85, 223, 120, .35);
+  border-radius: 12px;
+  outline: none;
+  color: #f2f7f2;
+  background: #101b13;
+  font: inherit;
+  font-size: 14px;
+}
+
+.cv-role-select:focus {
+  border-color: var(--green, #55df78);
+  box-shadow: 0 0 0 3px rgba(85, 223, 120, .12);
+}
+
+.cv-role-select option {
+  color: #f2f7f2;
+  background: #101b13;
+}
+
+.cv-role-note {
+  margin: 11px 0 0;
+  font-size: 11px;
+}
+
+.cv-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.cv-dialog-actions .btn {
+  cursor: pointer;
+}
+
+.cv-download-status {
+  min-height: 18px;
+  margin: 13px 0 0;
+  color: var(--green, #55df78);
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .cv-dialog-panel {
+    padding: 30px 22px 24px;
+  }
+
+  .cv-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cv-dialog-actions .btn {
+    justify-content: center;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
