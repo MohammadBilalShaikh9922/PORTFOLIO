@@ -43,7 +43,6 @@ ROLE_PROFILES = {
         ],
         "skill_category_order": [
             "Artificial Intelligence & Machine Learning",
-            "Programming & Web Development",
             "Backend & Databases",
             "Tools & Platforms",
         ],
@@ -71,7 +70,6 @@ ROLE_PROFILES = {
             "Artificial Intelligence & Machine Learning",
             "Tools & Platforms",
             "Backend & Databases",
-            "Programming & Web Development",
         ],
         "certifications": [
             "sql", "mysql", "artificial intelligence", "aws",
@@ -99,7 +97,6 @@ ROLE_PROFILES = {
             "Artificial Intelligence & Machine Learning",
             "Backend & Databases",
             "Tools & Platforms",
-            "Programming & Web Development",
         ],
         "certifications": [
             "artificial intelligence", "sql", "mysql", "agentic ai",
@@ -204,11 +201,6 @@ REQUIRED_CERTIFICATIONS = [
 # ---------------------------------------------------------
 
 SKILL_CATEGORIES = {
-    "Programming & Web Development": [
-        "Python", "C++", "JavaScript", "HTML5", "CSS3",
-        "TypeScript", "React", "Next.js",
-    ],
-
     "Artificial Intelligence & Machine Learning": [
         "Machine Learning", "Natural Language Processing",
         "Data Analysis", "Scikit-learn", "Pandas", "NumPy", "Qiskit",
@@ -224,7 +216,6 @@ SKILL_CATEGORIES = {
         "Jupyter Notebook",
     ],
 }
-
 
 SPOKEN_LANGUAGES = "English · Hindi · Marathi"
 
@@ -1032,7 +1023,8 @@ def generate(role_key):
     print("CodeAlpha excluded from CV.")
     print("HSC and SSC entries excluded.")
     print("All seven required certificates included.")
-    print("All four technical skill categories included.")
+    print("All three technical skill categories included.")
+    print("Programming & Web Development skills excluded.")
     print("Role-specific skill category ordering applied.")
     print(f"Education records: {len(data['education'])}")
     print(f"Experience records: {len(data['experience'])}")
