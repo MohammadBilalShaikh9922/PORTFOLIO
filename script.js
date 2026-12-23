@@ -1,10 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================================================
-     ROLE-BASED CV DOWNLOAD
+     ROLE-BASED CV DOWNLOAD — EXPAND / COLLAPSE
   ===================================================== */
 
-  const cvDialog = document.querySelector("#cv-role-dialog");
+  const cvDropdown = document.querySelector("#cv-role-dropdown");
   const cvOpenButton = document.querySelector(".download-cv-btn");
   const cvRoleSelect = document.querySelector("#cv-role-select");
   const cvConfirmButton = document.querySelector("#cv-confirm-download");
@@ -19,22 +19,30 @@ document.addEventListener("DOMContentLoaded", () => {
     "general": "portfolio.pdf"
   };
 
-  if (cvDialog && cvOpenButton && cvRoleSelect && cvConfirmButton) {
-    cvOpenButton.addEventListener("click", () => {
-      if (typeof cvDialog.showModal === "function") {
-        cvDialog.showModal();
-      } else {
-        cvDialog.setAttribute("open", "");
-      }
+  if (cvDropdown && cvOpenButton && cvRoleSelect && cvConfirmButton) {
+    const closeCvDropdown = () => {
+      cvDropdown.hidden = true;
+      cvOpenButton.setAttribute("aria-expanded", "false");
+      cvOpenButton.classList.remove("is-expanded");
+    };
+
+    cvOpenButton.addEventListener("click", event => {
+      event.stopPropagation();
+      const shouldOpen = cvDropdown.hidden;
+      cvDropdown.hidden = !shouldOpen;
+      cvOpenButton.setAttribute("aria-expanded", String(shouldOpen));
+      cvOpenButton.classList.toggle("is-expanded", shouldOpen);
       if (cvStatus) cvStatus.textContent = "";
     });
 
-    cvDialog.querySelectorAll("[data-cv-close]").forEach(button => {
-      button.addEventListener("click", () => cvDialog.close());
+    cvDropdown.addEventListener("click", event => event.stopPropagation());
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".cv-download-wrap")) closeCvDropdown();
     });
 
-    cvDialog.addEventListener("click", event => {
-      if (event.target === cvDialog) cvDialog.close();
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeCvDropdown();
     });
 
     cvConfirmButton.addEventListener("click", () => {
@@ -53,12 +61,10 @@ document.addEventListener("DOMContentLoaded", () => {
       downloadLink.click();
       downloadLink.remove();
 
-      if (cvStatus) {
-        cvStatus.textContent = "Your selected CV download has started.";
-      }
+      if (cvStatus) cvStatus.textContent = "Your selected CV download has started.";
+      closeCvDropdown();
     });
   }
-
 
 
   /* =====================================================
