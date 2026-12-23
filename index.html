@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Mohammad Bilal Shaikh — Computer Engineering student, AI enthusiast and software developer building practical technology solutions.">
   <meta name="theme-color" content="#080b09">
-  <title>Mohammad Bilal Shaikh | AI & Software Developer</title>
+  <title>Mohammad Bilal Shaikh | AI & Data Science</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,17 +71,33 @@
             <button class="btn ghost download-cv-btn" type="button" aria-expanded="false" aria-controls="cv-role-dropdown">↓ Download CV <span class="cv-toggle-icon" aria-hidden="true">⌄</span></button>
             <div class="cv-role-dropdown" id="cv-role-dropdown" hidden>
               <p class="cv-dropdown-kicker">PERSONALISED APPLICATION</p>
-              <label class="cv-role-label" for="cv-role-select">SELECT YOUR TARGET ROLE</label>
-              <select id="cv-role-select" class="cv-role-select">
-                <option value="ai-ml-engineer">AI / Machine Learning Engineer</option>
-                <option value="data-analyst">Data Analyst</option>
-                <option value="data-scientist">Data Scientist</option>
-                <option value="software-developer">Software Developer</option>
-                <option value="frontend-developer">Frontend Developer</option>
-                <option value="general" selected>General / All-Rounder</option>
-              </select>
-              <p class="cv-role-note">Your CV will include projects and skills relevant to this role.</p>
-              <button class="btn primary cv-dropdown-download" id="cv-confirm-download" type="button">Download selected CV ↓</button>
+              <p class="cv-role-note">Choose a target role to download its tailored CV.</p>
+              <div class="cv-role-list" id="cv-role-list" aria-label="Available CV versions">
+                <div class="cv-role-row">
+                  <button class="cv-role-name" type="button" data-cv-role="ai-ml-engineer">AI / Machine Learning Engineer</button>
+                  <button class="cv-role-download" type="button" data-cv-role="ai-ml-engineer" aria-label="Download AI / Machine Learning Engineer CV">Download</button>
+                </div>
+                <div class="cv-role-row">
+                  <button class="cv-role-name" type="button" data-cv-role="data-analyst">Data Analyst</button>
+                  <button class="cv-role-download" type="button" data-cv-role="data-analyst" aria-label="Download Data Analyst CV">Download</button>
+                </div>
+                <div class="cv-role-row">
+                  <button class="cv-role-name" type="button" data-cv-role="data-scientist">Data Scientist</button>
+                  <button class="cv-role-download" type="button" data-cv-role="data-scientist" aria-label="Download Data Scientist CV">Download</button>
+                </div>
+                <div class="cv-role-row">
+                  <button class="cv-role-name" type="button" data-cv-role="software-developer">Software Developer</button>
+                  <button class="cv-role-download" type="button" data-cv-role="software-developer" aria-label="Download Software Developer CV">Download</button>
+                </div>
+                <div class="cv-role-row">
+                  <button class="cv-role-name" type="button" data-cv-role="frontend-developer">Frontend Developer</button>
+                  <button class="cv-role-download" type="button" data-cv-role="frontend-developer" aria-label="Download Frontend Developer CV">Download</button>
+                </div>
+                <div class="cv-role-row">
+                  <button class="cv-role-name" type="button" data-cv-role="general">General / All-Rounder</button>
+                  <button class="cv-role-download" type="button" data-cv-role="general" aria-label="Download General / All-Rounder CV">Download</button>
+                </div>
+              </div>
               <p class="cv-download-status" id="cv-download-status" role="status" aria-live="polite"></p>
             </div>
           </div>
