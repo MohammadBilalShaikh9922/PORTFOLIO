@@ -19,60 +19,17 @@ TEMPLATE = ROOT / "Mohammad_Bilal_Shaikh.docx"
 HTML_FILE = ROOT / "index.html"
 CERTIFICATES_FILE = ROOT / "assets" / "assets" / "certificates.json"
 
-OUTPUT_DOCX = ROOT / "Mohammad_Bilal_Shaikh_Generated.docx"
-OUTPUT_PDF = ROOT / "portfolio.pdf"
 
-SELECTED_PROJECTS = [
-    {"label": "QuantumInsight", "aliases": ["quantuminsight"]},
-    {
-        "label": "ResQRoute AI",
-        "aliases": [
-            "resqroute ai",
-            "smart emergency ambulance routing",
-            "emergency ambulance routing",
-        ],
-    },
-    {"label": "KANOON AI", "aliases": ["kanoon ai"]},
-    {
-        "label": "Personal Finance Tracker",
-        "aliases": ["personal finance tracker", "finance tracker"],
-    },
-    {
-        "label": "Classroom Automation System",
-        "aliases": [
-            "classroom automation system",
-            "smart classroom automation system",
-            "smart classroom automation",
-            "classroom automation",
-        ],
-    },
-]
-
-CERTIFICATION_PRIORITY_KEYWORDS = [
-    "artificial intelligence",
-    "machine learning",
-    "deep learning",
-    "python",
-    "data science",
-    "data analytics",
-    "cloud",
-    "software development",
-    "programming",
-    "web development",
-    "sql",
-    "cybersecurity",
-    "quantum",
-]
-
+ROLE_PROFILES = {
+ "ai-ml-engineer":{"label":"AI / Machine Learning Engineer","filename":"cv-ai-ml-engineer.pdf","projects":[
+ {"label":"QuantumInsight","aliases":["quantuminsight"]},{"label":"Spam Email Classifier","aliases":["spam email classifier"]},{"label":"Movie Recommendation System","aliases":["movie recommendation system"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"Salary Prediction App","aliases":["salary prediction app"]}],"skills":["programming","artificial intelligence","backend","tools"],"certifications":["artificial intelligence","machine learning","deep learning","python","data science","quantum","programming"]},
+ "data-analyst":{"label":"Data Analyst","filename":"cv-data-analyst.pdf","projects":[{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"CustomerIQ","aliases":["customeriq"]},{"label":"AppMarket Intelligence","aliases":["appmarket intelligence"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]}],"skills":["programming","artificial intelligence","backend","tools"],"certifications":["data analytics","sql","python","data science","excel","statistics","programming"]},
+ "data-scientist":{"label":"Data Scientist","filename":"cv-data-scientist.pdf","projects":[{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"CustomerIQ","aliases":["customeriq"]},{"label":"Spam Email Classifier","aliases":["spam email classifier"]},{"label":"Movie Recommendation System","aliases":["movie recommendation system"]},{"label":"Salary Prediction App","aliases":["salary prediction app"]}],"skills":["programming","artificial intelligence","backend","tools"],"certifications":["data science","machine learning","statistics","python","data analytics","deep learning","sql"]},
+ "software-developer":{"label":"Software Developer","filename":"cv-software-developer.pdf","projects":[{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"Smart Classroom Automation","aliases":["smart classroom automation"]},{"label":"QuantumInsight","aliases":["quantuminsight"]}],"skills":["programming","backend","tools","professional"],"certifications":["software development","programming","python","sql","cloud","web development","cybersecurity"]},
+ "frontend-developer":{"label":"Frontend Developer","filename":"cv-frontend-developer.pdf","projects":[{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"AppMarket Intelligence","aliases":["appmarket intelligence"]}],"skills":["programming","tools","professional"],"certifications":["web development","javascript","html","css","react","software development","programming"]},
+ "general":{"label":"General / All-Rounder","filename":"portfolio.pdf","projects":[{"label":"QuantumInsight","aliases":["quantuminsight"]},{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"Classroom Automation System","aliases":["smart classroom automation"]}],"skills":["programming","artificial intelligence","backend","tools","professional"],"certifications":["artificial intelligence","machine learning","deep learning","python","data science","data analytics","cloud","software development","programming","web development","sql","cybersecurity","quantum"]}
+}
 MAX_CERTIFICATIONS = 7
-
-SCHOOL_EDUCATION_PATTERN = re.compile(
-    r"\b(?:HSC|SSC|10th|12th|"
-    r"higher\s+secondary|senior\s+secondary|"
-    r"secondary\s+school|secondary\s+certificate|"
-    r"higher\s+school\s+certificate|matriculation)\b",
-    re.IGNORECASE,
-)
 
 
 def clean(element):
@@ -137,11 +94,11 @@ def extract_certifications():
     return unique(result)
 
 
-def select_certifications(certifications):
+def select_certifications(certifications, priority_keywords):
     def score(item):
         value = item.lower()
         return sum(
-            1 for keyword in CERTIFICATION_PRIORITY_KEYWORDS
+            1 for keyword in priority_keywords
             if keyword in value
         )
 
@@ -166,11 +123,11 @@ def project_matches(project, aliases):
     )
 
 
-def select_projects(projects):
+def select_projects(projects, selected_projects):
     selected = []
     missing = []
 
-    for wanted in SELECTED_PROJECTS:
+    for wanted in selected_projects:
         match = next(
             (
                 project for project in projects
@@ -194,7 +151,8 @@ def select_projects(projects):
     return selected
 
 
-def extract_portfolio():
+def extract_portfolio(role_key):
+    profile = ROLE_PROFILES[role_key]
     if not HTML_FILE.exists():
         raise FileNotFoundError(f"Portfolio HTML missing: {HTML_FILE}")
 
@@ -353,11 +311,11 @@ def extract_portfolio():
     if not all_projects:
         raise ValueError("No project cards were found in index.html.")
 
-    projects = select_projects(all_projects)
+    projects = select_projects(all_projects, profile["projects"])
 
     # CERTIFICATIONS
     all_certifications = extract_certifications()
-    certifications = select_certifications(all_certifications)
+    certifications = select_certifications(all_certifications, profile["certifications"])
 
     # TECHNICAL SKILLS
     skills = {}
@@ -371,7 +329,9 @@ def extract_portfolio():
         ])
 
         if heading and values:
-            skills[heading] = values
+            heading_key = normalize(heading)
+            if any(normalize(item) in heading_key for item in profile["skills"]):
+                skills[heading] = values
 
     # LANGUAGES
     languages = clean(soup.select_one(".language-card h2"))
@@ -466,13 +426,16 @@ def remove_code_alpha_from_document(document):
                         )
 
 
-def generate():
+def generate(role_key):
+    profile = ROLE_PROFILES[role_key]
+    output_pdf = ROOT / profile["filename"]
+    output_docx = (ROOT / "Mohammad_Bilal_Shaikh_Generated.docx" if role_key == "general" else ROOT / f"Mohammad_Bilal_Shaikh_{role_key.replace('-', '_')}.docx")
     if not TEMPLATE.exists():
         raise FileNotFoundError(
             f"CV template missing: {TEMPLATE}"
         )
 
-    data = extract_portfolio()
+    data = extract_portfolio(role_key)
 
     document = Document(TEMPLATE)
     original = list(document.paragraphs)
@@ -662,10 +625,10 @@ def generate():
 
     # FONT
     apply_document_font(document)
-    document.save(OUTPUT_DOCX)
+    document.save(output_docx)
 
     # PDF CONVERSION
-    converted = ROOT / f"{OUTPUT_DOCX.stem}.pdf"
+    converted = ROOT / f"{output_docx.stem}.pdf"
 
     if converted.exists():
         converted.unlink()
@@ -677,7 +640,7 @@ def generate():
         "pdf",
         "--outdir",
         str(ROOT),
-        str(OUTPUT_DOCX),
+        str(output_docx),
     ], check=True)
 
     if not converted.exists():
@@ -685,10 +648,10 @@ def generate():
             "LibreOffice did not generate the CV PDF."
         )
 
-    converted.replace(OUTPUT_PDF)
+    converted.replace(output_pdf)
 
     # VERIFY GENERATED DOCX CONTENT
-    verification = Document(OUTPUT_DOCX)
+    verification = Document(output_docx)
 
     generated_text = "\n".join(
         paragraph.text for paragraph in verification.paragraphs
@@ -715,8 +678,11 @@ def generate():
 
     print(f"Technical skill categories: {len(data['skills'])}")
     print(f"Languages: {data['languages']}")
-    print(f"PDF: {OUTPUT_PDF}")
+    print(f"Target role: {profile['label']}")
+    print(f"PDF: {output_pdf}")
 
 
 if __name__ == "__main__":
-    generate()
+    for role in ROLE_PROFILES:
+        print("\\n" + "=" * 60)
+        generate(role)
