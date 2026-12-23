@@ -22,8 +22,6 @@ CERTIFICATES_FILE = ROOT / "assets" / "assets" / "certificates.json"
 
 # ---------------------------------------------------------
 # ROLE PROFILES
-# Projects and keyword priorities vary by selected role.
-# All technical skills and all seven certificates are kept.
 # ---------------------------------------------------------
 
 ROLE_PROFILES = {
@@ -42,6 +40,12 @@ ROLE_PROFILES = {
             "python", "machine learning", "natural language processing",
             "scikit-learn", "pandas", "numpy", "qiskit", "sql",
             "jupyter notebook", "streamlit", "fastapi",
+        ],
+        "skill_category_order": [
+            "Artificial Intelligence & Machine Learning",
+            "Programming & Web Development",
+            "Backend & Databases",
+            "Tools & Platforms",
         ],
         "certifications": [
             "artificial intelligence", "agentic ai", "mysql", "sql",
@@ -62,6 +66,12 @@ ROLE_PROFILES = {
         "skill_keywords": [
             "python", "data analysis", "pandas", "numpy", "sql",
             "jupyter notebook", "streamlit", "github",
+        ],
+        "skill_category_order": [
+            "Artificial Intelligence & Machine Learning",
+            "Tools & Platforms",
+            "Backend & Databases",
+            "Programming & Web Development",
         ],
         "certifications": [
             "sql", "mysql", "artificial intelligence", "aws",
@@ -85,6 +95,12 @@ ROLE_PROFILES = {
             "data analysis", "scikit-learn", "pandas", "numpy",
             "sql", "jupyter notebook", "streamlit",
         ],
+        "skill_category_order": [
+            "Artificial Intelligence & Machine Learning",
+            "Backend & Databases",
+            "Tools & Platforms",
+            "Programming & Web Development",
+        ],
         "certifications": [
             "artificial intelligence", "sql", "mysql", "agentic ai",
             "aws", "open source", "github",
@@ -106,6 +122,12 @@ ROLE_PROFILES = {
             "next.js", "fastapi", "postgresql", "supabase", "sql",
             "rest apis", "github", "git", "cloudflare", "vercel",
         ],
+        "skill_category_order": [
+            "Programming & Web Development",
+            "Backend & Databases",
+            "Tools & Platforms",
+            "Artificial Intelligence & Machine Learning",
+        ],
         "certifications": [
             "open source", "github", "mysql", "sql", "aws",
             "artificial intelligence", "agentic ai",
@@ -125,6 +147,12 @@ ROLE_PROFILES = {
             "javascript", "html5", "css3", "typescript", "react",
             "next.js", "github", "git", "vercel", "cloudflare",
         ],
+        "skill_category_order": [
+            "Programming & Web Development",
+            "Tools & Platforms",
+            "Backend & Databases",
+            "Artificial Intelligence & Machine Learning",
+        ],
         "certifications": [
             "github", "open source", "mysql", "sql",
             "artificial intelligence", "agentic ai", "aws",
@@ -142,6 +170,12 @@ ROLE_PROFILES = {
             {"label": "Classroom Automation System", "aliases": ["smart classroom automation"]},
         ],
         "skill_keywords": [],
+        "skill_category_order": [
+            "Programming & Web Development",
+            "Artificial Intelligence & Machine Learning",
+            "Backend & Databases",
+            "Tools & Platforms",
+        ],
         "certifications": [
             "mysql", "sql", "artificial intelligence", "open source",
             "agentic ai", "github", "aws",
@@ -152,7 +186,6 @@ ROLE_PROFILES = {
 
 # ---------------------------------------------------------
 # REQUIRED CERTIFICATIONS
-# These seven certificates appear in every role CV.
 # ---------------------------------------------------------
 
 REQUIRED_CERTIFICATIONS = [
@@ -168,51 +201,26 @@ REQUIRED_CERTIFICATIONS = [
 
 # ---------------------------------------------------------
 # ALL TECHNICAL SKILLS
-# Every category and every listed technology is included.
-# Role keywords only affect ordering.
 # ---------------------------------------------------------
 
 SKILL_CATEGORIES = {
     "Programming & Web Development": [
-        "Python",
-        "C++",
-        "JavaScript",
-        "HTML5",
-        "CSS3",
-        "TypeScript",
-        "React",
-        "Next.js",
+        "Python", "C++", "JavaScript", "HTML5", "CSS3",
+        "TypeScript", "React", "Next.js",
     ],
 
     "Artificial Intelligence & Machine Learning": [
-        "Machine Learning",
-        "Natural Language Processing",
-        "Data Analysis",
-        "Scikit-learn",
-        "Pandas",
-        "NumPy",
-        "Qiskit",
+        "Machine Learning", "Natural Language Processing",
+        "Data Analysis", "Scikit-learn", "Pandas", "NumPy", "Qiskit",
     ],
 
     "Backend & Databases": [
-        "FastAPI",
-        "PostgreSQL",
-        "Supabase",
-        "SQL",
-        "REST APIs",
+        "FastAPI", "PostgreSQL", "Supabase", "SQL", "REST APIs",
     ],
 
     "Tools & Platforms": [
-        "GitHub",
-        "Git",
-        "Cloudflare",
-        "Streamlit",
-        "Leaflet",
-        "Vercel",
-        "Neon",
-        "UptimeRobot",
-        "Brevo",
-        "OSRM",
+        "GitHub", "Git", "Cloudflare", "Streamlit", "Leaflet",
+        "Vercel", "Neon", "UptimeRobot", "Brevo", "OSRM",
         "Jupyter Notebook",
     ],
 }
@@ -223,7 +231,6 @@ SPOKEN_LANGUAGES = "English · Hindi · Marathi"
 
 # ---------------------------------------------------------
 # EDUCATION FILTER
-# Excludes HSC, SSC, 10th and 12th-level education.
 # ---------------------------------------------------------
 
 SCHOOL_EDUCATION_PATTERN = re.compile(
@@ -271,9 +278,7 @@ def is_school_level_education(item):
         item.get("institution", ""),
     ])
 
-    return bool(
-        SCHOOL_EDUCATION_PATTERN.search(searchable_text)
-    )
+    return bool(SCHOOL_EDUCATION_PATTERN.search(searchable_text))
 
 
 # ---------------------------------------------------------
@@ -395,6 +400,55 @@ def select_projects(projects, selected_projects):
         )
 
     return selected
+
+
+# ---------------------------------------------------------
+# ROLE-SPECIFIC SKILL ORDERING
+# ---------------------------------------------------------
+
+def select_skills(profile):
+    skills = {}
+
+    preferred_skills = profile.get("skill_keywords", [])
+
+    for category, original_values in SKILL_CATEGORIES.items():
+
+        def skill_score(value):
+            normalized_value = normalize(value)
+
+            return sum(
+                1 for keyword in preferred_skills
+                if normalize(keyword) in normalized_value
+                or normalized_value in normalize(keyword)
+            )
+
+        indexed_values = list(enumerate(original_values))
+
+        indexed_values.sort(
+            key=lambda pair: (
+                -skill_score(pair[1]),
+                pair[0],
+            )
+        )
+
+        skills[category] = [
+            value for _, value in indexed_values
+        ]
+
+    category_order = profile.get("skill_category_order", [])
+
+    ordered_skills = {}
+
+    for category in category_order:
+        if category in skills:
+            ordered_skills[category] = skills[category]
+
+    # Safety check: retain any category not explicitly listed.
+    for category, values in skills.items():
+        if category not in ordered_skills:
+            ordered_skills[category] = values
+
+    return ordered_skills
 
 
 # ---------------------------------------------------------
@@ -587,34 +641,8 @@ def extract_portfolio(role_key):
         profile["certifications"],
     )
 
-    # TECHNICAL SKILLS — ALL FOUR CATEGORIES IN EVERY CV
-    skills = {}
-
-    preferred_skills = profile.get("skill_keywords", [])
-
-    for category, original_values in SKILL_CATEGORIES.items():
-
-        def skill_score(value):
-            normalized_value = normalize(value)
-
-            return sum(
-                1 for keyword in preferred_skills
-                if normalize(keyword) in normalized_value
-                or normalized_value in normalize(keyword)
-            )
-
-        indexed_values = list(enumerate(original_values))
-
-        indexed_values.sort(
-            key=lambda pair: (
-                -skill_score(pair[1]),
-                pair[0],
-            )
-        )
-
-        skills[category] = [
-            value for _, value in indexed_values
-        ]
+    # TECHNICAL SKILLS — ALL FOUR CATEGORIES IN ROLE-SPECIFIC ORDER
+    skills = select_skills(profile)
 
     # SPOKEN LANGUAGES
     languages = SPOKEN_LANGUAGES
@@ -1005,6 +1033,7 @@ def generate(role_key):
     print("HSC and SSC entries excluded.")
     print("All seven required certificates included.")
     print("All four technical skill categories included.")
+    print("Role-specific skill category ordering applied.")
     print(f"Education records: {len(data['education'])}")
     print(f"Experience records: {len(data['experience'])}")
 
@@ -1016,9 +1045,9 @@ def generate(role_key):
     for item in data["certifications"]:
         print(f"  - {item}")
 
-    print(
-        f"\nTechnical skill categories: {len(data['skills'])}"
-    )
+    print("\nTechnical skill category order:")
+    for category in data["skills"]:
+        print(f"  - {category}")
 
     print(f"Languages: {data['languages']}")
     print(f"Target role: {profile['label']}")
