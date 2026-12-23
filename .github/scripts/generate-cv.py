@@ -45,6 +45,7 @@ ROLE_PROFILES = {
             "Artificial Intelligence & Machine Learning",
             "Backend & Databases",
             "Tools & Platforms",
+            "Programming & Web Development",
         ],
         "certifications": [
             "artificial intelligence", "agentic ai", "mysql", "sql",
@@ -70,6 +71,7 @@ ROLE_PROFILES = {
             "Artificial Intelligence & Machine Learning",
             "Tools & Platforms",
             "Backend & Databases",
+            "Programming & Web Development",
         ],
         "certifications": [
             "sql", "mysql", "artificial intelligence", "aws",
@@ -97,6 +99,7 @@ ROLE_PROFILES = {
             "Artificial Intelligence & Machine Learning",
             "Backend & Databases",
             "Tools & Platforms",
+            "Programming & Web Development",
         ],
         "certifications": [
             "artificial intelligence", "sql", "mysql", "agentic ai",
@@ -214,6 +217,11 @@ SKILL_CATEGORIES = {
         "GitHub", "Git", "Cloudflare", "Streamlit", "Leaflet",
         "Vercel", "Neon", "UptimeRobot", "Brevo", "OSRM",
         "Jupyter Notebook",
+    ],
+
+    "Programming & Web Development": [
+        "Python", "c++", "HTML", "CSS", "JAVA SCRIPT",
+        "SQL", 
     ],
 }
 
