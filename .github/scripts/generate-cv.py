@@ -21,13 +21,36 @@ CERTIFICATES_FILE = ROOT / "assets" / "assets" / "certificates.json"
 
 
 ROLE_PROFILES = {
- "ai-ml-engineer":{"label":"AI / Machine Learning Engineer","filename":"cv-ai-ml-engineer.pdf","projects":[
- {"label":"QuantumInsight","aliases":["quantuminsight"]},{"label":"Spam Email Classifier","aliases":["spam email classifier"]},{"label":"Movie Recommendation System","aliases":["movie recommendation system"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"Salary Prediction App","aliases":["salary prediction app"]}],"skills":["programming","artificial intelligence","backend","tools"],"certifications":["artificial intelligence","machine learning","deep learning","python","data science","quantum","programming"]},
- "data-analyst":{"label":"Data Analyst","filename":"cv-data-analyst.pdf","projects":[{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"CustomerIQ","aliases":["customeriq"]},{"label":"AppMarket Intelligence","aliases":["appmarket intelligence"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]}],"skills":["programming","artificial intelligence","backend","tools"],"certifications":["data analytics","sql","python","data science","excel","statistics","programming"]},
- "data-scientist":{"label":"Data Scientist","filename":"cv-data-scientist.pdf","projects":[{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"CustomerIQ","aliases":["customeriq"]},{"label":"Spam Email Classifier","aliases":["spam email classifier"]},{"label":"Movie Recommendation System","aliases":["movie recommendation system"]},{"label":"Salary Prediction App","aliases":["salary prediction app"]}],"skills":["programming","artificial intelligence","backend","tools"],"certifications":["data science","machine learning","statistics","python","data analytics","deep learning","sql"]},
- "software-developer":{"label":"Software Developer","filename":"cv-software-developer.pdf","projects":[{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"Smart Classroom Automation","aliases":["smart classroom automation"]},{"label":"QuantumInsight","aliases":["quantuminsight"]}],"skills":["programming","backend","tools","professional"],"certifications":["software development","programming","python","sql","cloud","web development","cybersecurity"]},
- "frontend-developer":{"label":"Frontend Developer","filename":"cv-frontend-developer.pdf","projects":[{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"AppMarket Intelligence","aliases":["appmarket intelligence"]}],"skills":["programming","tools","professional"],"certifications":["web development","javascript","html","css","react","software development","programming"]},
- "general":{"label":"General / All-Rounder","filename":"portfolio.pdf","projects":[{"label":"QuantumInsight","aliases":["quantuminsight"]},{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"Classroom Automation System","aliases":["smart classroom automation"]}],"skills":["programming","artificial intelligence","backend","tools","professional"],"certifications":["artificial intelligence","machine learning","deep learning","python","data science","data analytics","cloud","software development","programming","web development","sql","cybersecurity","quantum"]}
+ "ai-ml-engineer":{"label":"AI / Machine Learning Engineer","filename":"cv-ai-ml-engineer.pdf",
+ "projects":[{"label":"QuantumInsight","aliases":["quantuminsight"]},{"label":"Spam Email Classifier","aliases":["spam email classifier"]},{"label":"Movie Recommendation System","aliases":["movie recommendation system"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"Salary Prediction App","aliases":["salary prediction app"]}],
+ "skills":["programming","artificial intelligence","backend","tools"],
+ "skill_keywords":["python","machine learning","natural language processing","scikit-learn","pandas","numpy","qiskit","sql","jupyter notebook","streamlit","fastapi"],
+ "certifications":["artificial intelligence","agentic ai","large language models","prompting","python","machine learning","quantum"]},
+ "data-analyst":{"label":"Data Analyst","filename":"cv-data-analyst.pdf",
+ "projects":[{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"CustomerIQ","aliases":["customeriq"]},{"label":"AppMarket Intelligence","aliases":["appmarket intelligence"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]}],
+ "skills":["programming","artificial intelligence","backend","tools"],
+ "skill_keywords":["python","data analysis","pandas","numpy","sql","jupyter notebook","streamlit","github","statistics"],
+ "certifications":["sql","mysql","data analytics","data analysis","statistics","python","excel"]},
+ "data-scientist":{"label":"Data Scientist","filename":"cv-data-scientist.pdf",
+ "projects":[{"label":"FraudGuard","aliases":["fraudguard"]},{"label":"Student Performance Prediction","aliases":["student performance prediction"]},{"label":"CustomerIQ","aliases":["customeriq"]},{"label":"Spam Email Classifier","aliases":["spam email classifier"]},{"label":"Movie Recommendation System","aliases":["movie recommendation system"]},{"label":"Salary Prediction App","aliases":["salary prediction app"]}],
+ "skills":["programming","artificial intelligence","backend","tools"],
+ "skill_keywords":["python","machine learning","natural language processing","data analysis","scikit-learn","pandas","numpy","sql","jupyter notebook","streamlit"],
+ "certifications":["artificial intelligence","large language models","sql","mysql","python","statistics","data science","machine learning"]},
+ "software-developer":{"label":"Software Developer","filename":"cv-software-developer.pdf",
+ "projects":[{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"Smart Classroom Automation","aliases":["smart classroom automation"]},{"label":"QuantumInsight","aliases":["quantuminsight"]}],
+ "skills":["programming","backend","tools","professional"],
+ "skill_keywords":["python","c++","javascript","typescript","react","next.js","fastapi","postgresql","supabase","sql","rest apis","github","git","cloudflare","vercel","neon"],
+ "certifications":["open source","github","mysql","sql","web development","aws cloud","python","software development"]},
+ "frontend-developer":{"label":"Frontend Developer","filename":"cv-frontend-developer.pdf",
+ "projects":[{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"AppMarket Intelligence","aliases":["appmarket intelligence"]}],
+ "skills":["programming","tools","professional"],
+ "skill_keywords":["javascript","html5","css3","typescript","react","next.js","github","git","vercel","cloudflare"],
+ "certifications":["html","css","web development","github","javascript","react","software development"]},
+ "general":{"label":"General / All-Rounder","filename":"portfolio.pdf",
+ "projects":[{"label":"QuantumInsight","aliases":["quantuminsight"]},{"label":"ResQRoute AI","aliases":["resqroute ai"]},{"label":"KANOON AI","aliases":["kanoon ai"]},{"label":"Personal Finance Tracker","aliases":["personal finance tracker"]},{"label":"Classroom Automation System","aliases":["smart classroom automation"]}],
+ "skills":["programming","artificial intelligence","backend","tools","professional"],
+ "skill_keywords":[],
+ "certifications":["artificial intelligence","agentic ai","large language models","prompting","open source","github","mysql","sql","web development","aws cloud","python","programming","quantum"]}
 }
 MAX_CERTIFICATIONS = 7
 
@@ -338,8 +361,25 @@ def extract_portfolio(role_key):
 
         if heading and values:
             heading_key = normalize(heading)
-            if any(normalize(item) in heading_key for item in profile["skills"]):
-                skills[heading] = values
+            category_matches = any(
+                normalize(item) in heading_key
+                for item in profile["skills"]
+            )
+
+            if category_matches:
+                preferred_skills = profile.get("skill_keywords", [])
+                if preferred_skills:
+                    values = [
+                        value for value in values
+                        if any(
+                            normalize(keyword) in normalize(value)
+                            or normalize(value) in normalize(keyword)
+                            for keyword in preferred_skills
+                        )
+                    ]
+
+                if values:
+                    skills[heading] = values
 
     # LANGUAGES
     languages = clean(soup.select_one(".language-card h2"))
