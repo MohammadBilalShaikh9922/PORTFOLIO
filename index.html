@@ -67,7 +67,7 @@
         <div class="hero-actions">
           <a class="btn primary" href="#projects">Explore My Work <span>↗</span></a>
           <a class="btn ghost" href="#contact">Let's Connect</a>
-          <a class="btn ghost download-cv-btn" href="portfolio.pdf" download="Mohammad_Bilal_Shaikh_Portfolio.pdf">↓ Download CV</a>
+          <button class="btn ghost download-cv-btn" type="button" aria-haspopup="dialog" aria-controls="cv-role-dialog">↓ Download CV</button>
         </div>
       
         <div class="social-row">
@@ -1157,6 +1157,33 @@
       </div>
     </section>
   </main>
+
+  <!-- ROLE-BASED CV DOWNLOAD -->
+  <dialog class="cv-role-dialog" id="cv-role-dialog" aria-labelledby="cv-dialog-title">
+    <div class="cv-dialog-panel">
+      <button class="cv-dialog-close" type="button" aria-label="Close role selection" data-cv-close>×</button>
+      <p class="eyebrow">PERSONALISED APPLICATION</p>
+      <h2 id="cv-dialog-title">Choose your <span>target role.</span></h2>
+      <p class="cv-dialog-description">Select the role you are applying for. I'll prepare the most relevant version of your CV.</p>
+
+      <label class="cv-role-label" for="cv-role-select">TARGET JOB ROLE</label>
+      <select id="cv-role-select" class="cv-role-select">
+        <option value="ai-ml-engineer">AI / Machine Learning Engineer</option>
+        <option value="data-analyst">Data Analyst</option>
+        <option value="data-scientist">Data Scientist</option>
+        <option value="software-developer">Software Developer</option>
+        <option value="frontend-developer">Frontend Developer</option>
+        <option value="general" selected>General / All-Rounder</option>
+      </select>
+
+      <p class="cv-role-note">Your CV will include projects and skills relevant to the selected role.</p>
+      <div class="cv-dialog-actions">
+        <button class="btn ghost" type="button" data-cv-close>Cancel</button>
+        <button class="btn primary" id="cv-confirm-download" type="button">Download CV ↓</button>
+      </div>
+      <p class="cv-download-status" id="cv-download-status" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
 
   <!-- FOOTER -->
   <footer>
