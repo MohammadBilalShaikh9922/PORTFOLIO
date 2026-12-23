@@ -126,26 +126,45 @@ def extract_certifications():
 
 
 def select_certifications(certifications, priority_keywords):
-    def score(item):
-        value = item.lower()
-        return sum(
-            1 for keyword in priority_keywords
-            if keyword in value
-        )
-
-    ranked = sorted(
-        enumerate(certifications),
-        key=lambda pair: (-score(pair[1]), pair[0]),
-    )
-
-    # Do not fill role-specific CVs with unrelated certificates just to
-    # reach the maximum count. Keep only certificates with a real keyword match.
-    relevant = [
-        item for _, item in ranked
-        if score(item) > 0
+    # Keep the exact seven certificates requested for every role CV.
+    requested = [
+        "MySQL for Beginners",
+        "SQL (Basic)",
+        "Getting Started with Artificial Intelligence",
+        "What is Open Source?",
+        "Introduction to Agentic AI on AWS",
+        "GitHub Tutorial: Beginner's Training Guide",
+        "Introduction to AWS Cloud Game Development",
     ]
 
-    return relevant[:MAX_CERTIFICATIONS]
+    by_title = {
+        normalize(item.split(" — ", 1)[0]): item
+        for item in certifications
+    }
+
+    missing = [title for title in requested if normalize(title) not in by_title]
+    if missing:
+        raise ValueError(
+            "Required certifications missing from certificates.json: "
+            + ", ".join(missing)
+        )
+
+    # Rank the seven required certificates for the selected role while
+    # retaining every requested certificate in the generated CV.
+    def score(item):
+        value = item.lower()
+        return sum(1 for keyword in priority_keywords if keyword in value)
+
+    selected = [by_title[normalize(title)] for title in requested]
+    return sorted(
+        enumerate(selected),
+        key=lambda pair: (-score(pair[1]), pair[0]),
+    ) and [
+        item for _, item in sorted(
+            enumerate(selected),
+            key=lambda pair: (-score(pair[1]), pair[0]),
+        )
+    ]
 
 
 def project_matches(project, aliases):
@@ -355,38 +374,67 @@ def extract_portfolio(role_key):
     all_certifications = extract_certifications()
     certifications = select_certifications(all_certifications, profile["certifications"])
 
-    # TECHNICAL SKILLS
+    # TECHNICAL SKILLS — include every requested technical category
+    # and every skill in every role-specific CV. Role keywords only change
+    # the order, never remove skills.
+    category_order = [
+        ("Programming & Web Development", ["programming", "web development"]),
+        ("Artificial Intelligence & Machine Learning", ["artificial intelligence"]),
+        ("Backend & Databases", ["backend", "databases"]),
+        ("Tools & Platforms", ["tools", "platforms"]),
+    ]
+
     skills = {}
+    extracted_panels = {}
 
     for panel in soup.select(".skill-panel"):
         heading = clean(panel.select_one("h3"))
-
         values = unique([
             clean(item)
             for item in panel.select(".skill-tech strong")
         ])
-
         if heading and values:
-            heading_key = normalize(heading)
-            category_matches = any(
-                normalize(item) in heading_key
-                for item in profile["skills"]
+            extracted_panels[normalize(heading)] = (heading, values)
+
+    preferred_skills = profile.get("skill_keywords", [])
+
+    for output_heading, aliases in category_order:
+        match = next(
+            (
+                extracted_panels[normalize(source_heading)]
+                for source_heading, values in extracted_panels.values()
+                if any(
+                    normalize(alias) in normalize(source_heading)
+                    or normalize(source_heading) in normalize(alias)
+                    for alias in aliases
+                )
+            ),
+            None,
+        )
+
+        if not match:
+            raise ValueError(
+                f"Required technical skill category not found: {output_heading}"
             )
 
-            if category_matches:
-                preferred_skills = profile.get("skill_keywords", [])
-                if preferred_skills:
-                    values = [
-                        value for value in values
-                        if any(
-                            normalize(keyword) in normalize(value)
-                            or normalize(value) in normalize(keyword)
-                            for keyword in preferred_skills
-                        )
-                    ]
+        source_heading, values = match
 
-                if values:
-                    skills[heading] = values
+        def skill_score(value):
+            normalized_value = normalize(value)
+            return sum(
+                1 for keyword in preferred_skills
+                if normalize(keyword) in normalized_value
+                or normalized_value in normalize(keyword)
+            )
+
+        values = [
+            value for _, value in sorted(
+                enumerate(values),
+                key=lambda pair: (-skill_score(pair[1]), pair[0]),
+            )
+        ]
+
+        skills[output_heading] = values
 
     # LANGUAGES
     languages = clean(soup.select_one(".language-card h2"))
