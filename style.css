@@ -6980,3 +6980,125 @@ background: conic-gradient(
     animation: none;
   }
 }
+
+
+/* =========================================================
+   CV DROPDOWN — COMPACT, NO CONTENT OVERLAP
+   ========================================================= */
+
+.cv-download-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 30;
+}
+
+.cv-role-dropdown {
+  position: relative;
+  top: auto;
+  left: auto;
+
+  width: min(290px, calc(100vw - 40px));
+  max-width: calc(100vw - 40px);
+
+  margin-top: 10px;
+  padding: 15px;
+
+  color: var(--text, #f2f7f2);
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(85, 223, 120, 0.09),
+      transparent 42%
+    ),
+    linear-gradient(155deg, #111a13, #080d09);
+
+  border: 1px solid rgba(85, 223, 120, 0.32);
+  border-radius: 13px;
+
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.48),
+    0 0 15px rgba(85, 223, 120, 0.06);
+
+  animation: cv-dropdown-enter 0.22s ease both;
+}
+
+.cv-role-dropdown[hidden] {
+  display: none !important;
+}
+
+.cv-role-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 24px;
+  width: 10px;
+  height: 10px;
+  background: #111a13;
+  border-top: 1px solid rgba(85, 223, 120, 0.32);
+  border-left: 1px solid rgba(85, 223, 120, 0.32);
+  transform: rotate(45deg);
+}
+
+.cv-dropdown-kicker {
+  margin: 0 0 9px;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.cv-role-label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.cv-role-select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+
+.cv-role-note {
+  margin: 7px 0 10px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.cv-dropdown-download {
+  width: 100%;
+  min-height: 38px;
+  font-size: 11px;
+}
+
+.cv-download-status {
+  min-height: 14px;
+  margin-top: 7px;
+  font-size: 10px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .cv-role-dropdown {
+    width: min(290px, calc(100vw - 40px));
+    max-width: calc(100vw - 40px);
+  }
+}
+
+@media (max-width: 380px) {
+  .cv-role-dropdown {
+    width: min(270px, calc(100vw - 40px));
+    max-width: calc(100vw - 40px);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cv-role-dropdown {
+    animation: none;
+  }
+}
