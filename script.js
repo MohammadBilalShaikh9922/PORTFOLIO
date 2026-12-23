@@ -1,6 +1,67 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================================================
+     ROLE-BASED CV DOWNLOAD
+  ===================================================== */
+
+  const cvDialog = document.querySelector("#cv-role-dialog");
+  const cvOpenButton = document.querySelector(".download-cv-btn");
+  const cvRoleSelect = document.querySelector("#cv-role-select");
+  const cvConfirmButton = document.querySelector("#cv-confirm-download");
+  const cvStatus = document.querySelector("#cv-download-status");
+
+  const cvFiles = {
+    "ai-ml-engineer": "cv-ai-ml-engineer.pdf",
+    "data-analyst": "cv-data-analyst.pdf",
+    "data-scientist": "cv-data-scientist.pdf",
+    "software-developer": "cv-software-developer.pdf",
+    "frontend-developer": "cv-frontend-developer.pdf",
+    "general": "portfolio.pdf"
+  };
+
+  if (cvDialog && cvOpenButton && cvRoleSelect && cvConfirmButton) {
+    cvOpenButton.addEventListener("click", () => {
+      if (typeof cvDialog.showModal === "function") {
+        cvDialog.showModal();
+      } else {
+        cvDialog.setAttribute("open", "");
+      }
+      if (cvStatus) cvStatus.textContent = "";
+    });
+
+    cvDialog.querySelectorAll("[data-cv-close]").forEach(button => {
+      button.addEventListener("click", () => cvDialog.close());
+    });
+
+    cvDialog.addEventListener("click", event => {
+      if (event.target === cvDialog) cvDialog.close();
+    });
+
+    cvConfirmButton.addEventListener("click", () => {
+      const file = cvFiles[cvRoleSelect.value];
+
+      if (!file) {
+        if (cvStatus) cvStatus.textContent = "Please select a valid job role.";
+        return;
+      }
+
+      const downloadLink = document.createElement("a");
+      downloadLink.href = file;
+      downloadLink.download = file;
+      downloadLink.hidden = true;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+
+      if (cvStatus) {
+        cvStatus.textContent = "Your selected CV download has started.";
+      }
+    });
+  }
+
+
+
+  /* =====================================================
      HERO PROFILE CARD — FLIP + DIGITAL CONTACT QR
   ===================================================== */
 
