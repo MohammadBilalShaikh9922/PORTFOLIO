@@ -1,13 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
 
   /* =====================================================
-     ROLE-BASED CV DOWNLOAD — EXPAND / COLLAPSE
+     ROLE-BASED CV DOWNLOAD — ROLE LIST
   ===================================================== */
 
   const cvDropdown = document.querySelector("#cv-role-dropdown");
   const cvOpenButton = document.querySelector(".download-cv-btn");
-  const cvRoleSelect = document.querySelector("#cv-role-select");
-  const cvConfirmButton = document.querySelector("#cv-confirm-download");
   const cvStatus = document.querySelector("#cv-download-status");
 
   const cvFiles = {
@@ -19,37 +17,18 @@ document.addEventListener("DOMContentLoaded", () => {
     "general": "portfolio.pdf"
   };
 
-  if (cvDropdown && cvOpenButton && cvRoleSelect && cvConfirmButton) {
+  if (cvDropdown && cvOpenButton) {
     const closeCvDropdown = () => {
       cvDropdown.hidden = true;
       cvOpenButton.setAttribute("aria-expanded", "false");
       cvOpenButton.classList.remove("is-expanded");
     };
 
-    cvOpenButton.addEventListener("click", event => {
-      event.stopPropagation();
-      const shouldOpen = cvDropdown.hidden;
-      cvDropdown.hidden = !shouldOpen;
-      cvOpenButton.setAttribute("aria-expanded", String(shouldOpen));
-      cvOpenButton.classList.toggle("is-expanded", shouldOpen);
-      if (cvStatus) cvStatus.textContent = "";
-    });
-
-    cvDropdown.addEventListener("click", event => event.stopPropagation());
-
-    document.addEventListener("click", event => {
-      if (!event.target.closest(".cv-download-wrap")) closeCvDropdown();
-    });
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeCvDropdown();
-    });
-
-    cvConfirmButton.addEventListener("click", () => {
-      const file = cvFiles[cvRoleSelect.value];
+    const downloadCv = role => {
+      const file = cvFiles[role];
 
       if (!file) {
-        if (cvStatus) cvStatus.textContent = "Please select a valid job role.";
+        if (cvStatus) cvStatus.textContent = "This CV version is not available.";
         return;
       }
 
@@ -63,9 +42,31 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (cvStatus) cvStatus.textContent = "Your selected CV download has started.";
       closeCvDropdown();
+    };
+
+    cvOpenButton.addEventListener("click", event => {
+      event.stopPropagation();
+      const shouldOpen = cvDropdown.hidden;
+      cvDropdown.hidden = !shouldOpen;
+      cvOpenButton.setAttribute("aria-expanded", String(shouldOpen));
+      cvOpenButton.classList.toggle("is-expanded", shouldOpen);
+      if (cvStatus) cvStatus.textContent = "";
+    });
+
+    cvDropdown.addEventListener("click", event => {
+      event.stopPropagation();
+      const roleButton = event.target.closest("[data-cv-role]");
+      if (roleButton) downloadCv(roleButton.dataset.cvRole);
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".cv-download-wrap")) closeCvDropdown();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeCvDropdown();
     });
   }
-
 
   /* =====================================================
      HERO PROFILE CARD — FLIP + DIGITAL CONTACT QR
