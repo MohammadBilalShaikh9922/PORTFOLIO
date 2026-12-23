@@ -138,7 +138,14 @@ def select_certifications(certifications, priority_keywords):
         key=lambda pair: (-score(pair[1]), pair[0]),
     )
 
-    return [item for _, item in ranked[:MAX_CERTIFICATIONS]]
+    # Do not fill role-specific CVs with unrelated certificates just to
+    # reach the maximum count. Keep only certificates with a real keyword match.
+    relevant = [
+        item for _, item in ranked
+        if score(item) > 0
+    ]
+
+    return relevant[:MAX_CERTIFICATIONS]
 
 
 def project_matches(project, aliases):
