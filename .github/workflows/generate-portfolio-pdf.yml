@@ -1,4 +1,4 @@
-name: Generate CV PDF
+name: Generate Role-Based CV PDFs
 
 on:
   push:
@@ -17,44 +17,38 @@ permissions:
   contents: write
 
 concurrency:
-  group: generate-cv-pdf
+  group: generate-cv-pdfs
   cancel-in-progress: false
 
 jobs:
-  generate-cv:
+  generate-cvs:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
+    timeout-minutes: 20
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           pip install python-docx beautifulsoup4
-
       - name: Install LibreOffice
         run: |
           sudo apt-get update
           sudo apt-get install -y libreoffice
-
-      - name: Generate CV PDF
+      - name: Generate all role-based CV PDFs
         run: python .github/scripts/generate-cv.py
-
-      - name: Commit generated PDF
+      - name: Commit generated CV PDFs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add portfolio.pdf
+          git add portfolio.pdf cv-ai-ml-engineer.pdf cv-data-analyst.pdf cv-data-scientist.pdf cv-software-developer.pdf cv-frontend-developer.pdf
           if git diff --cached --quiet; then
-            echo "The generated PDF has not changed."
+            echo "The generated CV PDFs have not changed."
           else
-            git commit -m "chore: update generated CV PDF"
+            git commit -m "chore: generate role-based CV PDFs"
             git push
           fi
