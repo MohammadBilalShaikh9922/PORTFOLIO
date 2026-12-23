@@ -6784,16 +6784,18 @@ background: conic-gradient(
 .cv-toggle-icon {
   position: relative;
   display: inline-flex;
-  flex: 0 0 12px;
+  flex: 0 0 28px;
   align-items: center;
-  justify-content: center;
-  width: 12px;
-  height: 12px;
-  margin-left: 3px;
+  justify-content: flex-end;
+  width: 28px;
+  height: 20px;
+  margin-left: 2px;
+  padding-left: 11px;
   color: currentColor;
   font-size: 0;
   line-height: 0;
-  transition: transform 0.28s ease;
+  border-left: 1px solid rgba(170, 248, 186, 0.35);
+  transition: transform 0.28s ease, border-color 0.25s ease;
 }
 
 /* A clean CSS chevron replaces the uneven text-symbol arrow. */
@@ -6815,24 +6817,24 @@ background: conic-gradient(
 /* Attached role-selection panel */
 .cv-role-dropdown {
   position: absolute;
-  top: calc(100% + 13px);
+  top: calc(100% + 10px);
   left: 0;
-  width: min(350px, calc(100vw - 40px));
-  padding: 22px;
+  width: min(330px, calc(100vw - 40px));
+  padding: 19px;
   color: var(--text, #f2f7f2);
 
   background:
-    radial-gradient(circle at 92% 0%, rgba(85, 223, 120, 0.14), transparent 47%),
-    linear-gradient(145deg, #101b13, #080d09);
-  border: 1px solid rgba(85, 223, 120, 0.42);
-  border-radius: 17px;
+    radial-gradient(circle at 100% 0%, rgba(85, 223, 120, 0.09), transparent 42%),
+    linear-gradient(155deg, #111a13 0%, #0a100c 58%, #080d09 100%);
+  border: 1px solid rgba(85, 223, 120, 0.32);
+  border-radius: 14px;
 
   box-shadow:
-    0 22px 58px rgba(0, 0, 0, 0.62),
-    0 0 28px rgba(85, 223, 120, 0.095),
-    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    0 18px 42px rgba(0, 0, 0, 0.52),
+    0 5px 18px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
 
-  animation: cv-dropdown-enter 0.24s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  animation: cv-dropdown-enter 0.22s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 }
 
 .cv-role-dropdown[hidden] {
@@ -6842,18 +6844,18 @@ background: conic-gradient(
 .cv-role-dropdown::before {
   content: "";
   position: absolute;
-  top: -7px;
-  left: 25px;
-  width: 12px;
-  height: 12px;
-  background: #101b13;
-  border-top: 1px solid rgba(85, 223, 120, 0.42);
-  border-left: 1px solid rgba(85, 223, 120, 0.42);
+  top: -6px;
+  left: 24px;
+  width: 10px;
+  height: 10px;
+  background: #111a13;
+  border-top: 1px solid rgba(85, 223, 120, 0.32);
+  border-left: 1px solid rgba(85, 223, 120, 0.32);
   transform: rotate(45deg);
 }
 
 .cv-dropdown-kicker {
-  margin: 0 0 15px;
+  margin: 0 0 12px;
   color: var(--green, #55df78);
   font-size: 9px;
   font-weight: 800;
@@ -6871,8 +6873,8 @@ background: conic-gradient(
 
 .cv-role-select {
   width: 100%;
-  min-height: 49px;
-  padding: 0 13px;
+  min-height: 45px;
+  padding: 0 12px;
   color: #f2f7f2;
   background: #101b13;
   border: 1px solid rgba(85, 223, 120, 0.35);
@@ -6899,15 +6901,15 @@ background: conic-gradient(
 }
 
 .cv-role-note {
-  margin: 11px 0 16px;
+  margin: 9px 0 13px;
   color: var(--text-secondary, #aab8ad);
-  font-size: 11px;
-  line-height: 1.65;
+  font-size: 10.5px;
+  line-height: 1.55;
 }
 
 .cv-dropdown-download {
   width: 100%;
-  min-height: 46px;
+  min-height: 43px;
   justify-content: center;
   cursor: pointer;
 }
@@ -6961,7 +6963,7 @@ background: conic-gradient(
   }
 
   .cv-role-dropdown::before {
-    left: calc(50% - 6px);
+    left: calc(50% - 5px);
   }
 }
 
