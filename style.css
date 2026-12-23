@@ -6782,28 +6782,30 @@ background: conic-gradient(
 }
 
 .cv-toggle-icon {
+  position: relative;
   display: inline-flex;
+  flex: 0 0 12px;
   align-items: center;
   justify-content: center;
-  width: 19px;
-  height: 19px;
-  margin-left: 1px;
-  color: var(--green-bright, #85f5a0);
-  border: 1px solid rgba(85, 223, 120, 0.3);
-  border-radius: 50%;
-  font-size: 15px;
-  line-height: 1;
-  transition:
-    transform 0.28s ease,
-    color 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease;
+  width: 12px;
+  height: 12px;
+  margin-left: 3px;
+  color: currentColor;
+  font-size: 0;
+  line-height: 0;
+  transition: transform 0.28s ease;
 }
 
-.download-cv-btn:hover .cv-toggle-icon {
-  color: #071009;
-  background: rgba(7, 16, 9, 0.1);
-  border-color: rgba(7, 16, 9, 0.22);
+/* A clean CSS chevron replaces the uneven text-symbol arrow. */
+.cv-toggle-icon::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: rotate(45deg) translate(-1px, -1px);
+  transform-origin: center;
 }
 
 .download-cv-btn.is-expanded .cv-toggle-icon {
