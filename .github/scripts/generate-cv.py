@@ -31,6 +31,14 @@ ROLE_PROFILES = {
 }
 MAX_CERTIFICATIONS = 7
 
+SCHOOL_EDUCATION_PATTERN = re.compile(
+    r"\\b(?:HSC|SSC|10th|12th|"
+    r"higher\\s+secondary|senior\\s+secondary|"
+    r"secondary\\s+school|secondary\\s+certificate|"
+    r"higher\\s+school\\s+certificate|matriculation)\\b",
+    re.IGNORECASE,
+)
+
 
 def clean(element):
     return " ".join(element.stripped_strings) if element else ""
