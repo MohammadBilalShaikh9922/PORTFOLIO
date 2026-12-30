@@ -244,7 +244,8 @@ document.addEventListener("DOMContentLoaded", () => {
     classroom: "assets/projects/9.png",
     fraudguard: "assets/projects/10.png",
     customeriq: "assets/projects/11.png",
-    appmarket: "assets/projects/12.png"
+    appmarket: "assets/projects/12.png",
+    datapilot: "assets/projects/datapilot.svg"
   };
 
   projectSelectors.forEach((project, index) => {
@@ -390,6 +391,18 @@ document.addEventListener("DOMContentLoaded", () => {
       link.rel = "noopener noreferrer";
       link.textContent = data.linkLabel || "Live Demo ↗";
       content.appendChild(link);
+    }
+
+    const validRepository = /^https:\/\//i.test(String(data.repo || "").trim());
+
+    if (validRepository) {
+      const repositoryLink = document.createElement("a");
+      repositoryLink.className = "project-details-demo";
+      repositoryLink.href = data.repo;
+      repositoryLink.target = "_blank";
+      repositoryLink.rel = "noopener noreferrer";
+      repositoryLink.textContent = "VIEW SOURCE CODE ↗";
+      content.appendChild(repositoryLink);
     }
 
     projectDetails.appendChild(content);
