@@ -245,7 +245,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fraudguard: "assets/projects/10.png",
     customeriq: "assets/projects/11.png",
     appmarket: "assets/projects/12.png",
-    datapilot: "assets/projects/datapilot.svg"
+    datapilot: "assets/projects/13.jpg"
   };
 
   projectSelectors.forEach((project, index) => {
