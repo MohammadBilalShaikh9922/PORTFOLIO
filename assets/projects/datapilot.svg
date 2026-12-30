@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">DataPilot AI project preview</title>
+  <desc id="desc">A dark green analytics dashboard illustration with data charts, metric cards and an AI insight panel.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07130e"/><stop offset="1" stop-color="#102b20"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00e58b"/><stop offset="1" stop-color="#168653"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="760" rx="38" fill="url(#bg)"/>
+  <circle cx="1030" cy="90" r="240" fill="#00d98b" opacity=".08"/>
+  <rect x="54" y="48" width="1092" height="664" rx="28" fill="#0b1b13" stroke="#28513b" stroke-width="2"/>
+  <rect x="54" y="48" width="1092" height="74" rx="28" fill="#10251a"/>
+  <circle cx="94" cy="85" r="9" fill="#00e58b"/><text x="120" y="96" fill="#f1fff7" font-family="Arial,sans-serif" font-size="27" font-weight="700">DataPilot AI</text>
+  <text x="1030" y="94" text-anchor="end" fill="#8db49d" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">DATA INTELLIGENCE</text>
+  <text x="92" y="178" fill="#8bd9ad" font-family="Arial,sans-serif" font-size="15" letter-spacing="4">CONVERSATIONAL ANALYTICS WORKSPACE</text>
+  <text x="92" y="228" fill="#f4fff8" font-family="Arial,sans-serif" font-size="42" font-weight="700">Turn data into decisions.</text>
+  <g>
+    <rect x="92" y="260" width="238" height="112" rx="16" fill="#142d20" stroke="#28513b"/>
+    <rect x="350" y="260" width="238" height="112" rx="16" fill="#142d20" stroke="#28513b"/>
+    <rect x="608" y="260" width="238" height="112" rx="16" fill="#142d20" stroke="#28513b"/>
+    <rect x="866" y="260" width="238" height="112" rx="16" fill="#142d20" stroke="#28513b"/>
+    <g fill="#8db49d" font-family="Arial,sans-serif" font-size="15"><text x="116" y="294">DATASET</text><text x="374" y="294">REVENUE</text><text x="632" y="294">TREND</text><text x="890" y="294">INSIGHTS</text></g>
+    <g fill="#f2fff7" font-family="Arial,sans-serif" font-size="28" font-weight="700"><text x="116" y="340">CSV / XLSX</text><text x="374" y="340">ANALYZE</text><text x="632" y="340">LIVE</text><text x="890" y="340">AI POWERED</text></g>
+  </g>
+  <rect x="92" y="400" width="650" height="260" rx="18" fill="#10251a" stroke="#28513b"/>
+  <text x="124" y="442" fill="#eafff1" font-family="Arial,sans-serif" font-size="20" font-weight="700">Revenue performance</text>
+  <g stroke="#284c38" stroke-width="1"><path d="M128 490H706M128 535H706M128 580H706M128 625H706"/></g>
+  <path d="M128 600 C190 575 222 590 270 540 S355 555 400 510 S485 535 530 480 S625 490 706 455" fill="none" stroke="#00e58b" stroke-width="6" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M128 600 C190 575 222 590 270 540 S355 555 400 510 S485 535 530 480 S625 490 706 455 L706 625 L128 625Z" fill="#00e58b" opacity=".09"/>
+  <g fill="#00e58b"><circle cx="270" cy="540" r="6"/><circle cx="400" cy="510" r="6"/><circle cx="530" cy="480" r="6"/><circle cx="706" cy="455" r="6"/></g>
+  <rect x="766" y="400" width="338" height="260" rx="18" fill="#10251a" stroke="#28513b"/>
+  <text x="800" y="442" fill="#eafff1" font-family="Arial,sans-serif" font-size="20" font-weight="700">AI Analyst</text>
+  <rect x="800" y="470" width="270" height="58" rx="12" fill="#183b28"/>
+  <text x="822" y="505" fill="#caffdf" font-family="Arial,sans-serif" font-size="17">Ask your data anything...</text>
+  <g fill="#9ec8ad" font-family="Arial,sans-serif" font-size="16"><text x="800" y="570">✓ Dataset overview</text><text x="800" y="606">✓ Category analysis</text><text x="800" y="642">✓ Revenue trends</text></g>
+  <rect x="92" y="680" width="210" height="6" rx="3" fill="url(#green)"/>
+</svg>
